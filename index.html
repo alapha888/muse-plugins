@@ -15,6 +15,11 @@
   h1 { font-size: 28px; margin: 0 0 8px; }
   .sub { color: #5f5f66; font-size: 16px; margin: 0; }
   .sub a { color: inherit; text-decoration: underline; }
+  .latest { margin: 20px 0 0; padding: 14px 16px; background: #fff; border: 1px solid #e3e3e6; border-radius: 12px; }
+  .latest h2 { font-size: 15px; margin: 0 0 6px; }
+  .latest ul { margin: 0; padding-left: 20px; font-size: 15px; }
+  .latest li { margin: 2px 0; }
+  .latest a { color: #0b57d0; }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
   .card { background: #fff; border: 1px solid #e3e3e6; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; }
@@ -36,6 +41,8 @@
     .sub, .price, footer { color: #a9a9b0; }
     .card { background: #1e1e21; border-color: #333338; }
     .card p { color: #c9c9cf; }
+    .latest { background: #1e1e21; border-color: #333338; }
+    .latest a { color: #8ab4f8; }
     .live { background: #14331d; color: #7ddb9a; }
     .review { background: #3d2f00; color: #ffd75e; }
     .btn-secondary { background: #2a2a2e; color: #ececec; border-color: #44444a; }
@@ -49,6 +56,13 @@
     <h1>Muse Plugins</h1>
     <p class="sub">Small browser extensions that stay local — no account, no uploads, your data stays in your browser. Free on Microsoft Edge, with paid Pro upgrades.</p>
     <p class="sub">See <a href="https://dev.to/alapha888/6-free-edge-extensions-i-built-for-everyday-browser-work-32bm">all six in one post</a>, with a how-to guide for each.</p>
+    <section class="latest">
+      <h2>Latest</h2>
+      <ul>
+        <li>Dec 2 — <a href="https://dev.to/alapha888/5-readers-reviewed-my-edge-extensions-i-shipped-what-they-asked-for-in-24-hours-4e7p">5 readers reviewed my Edge extensions — I shipped what they asked for in 24 hours</a></li>
+        <li>Dec 1 — <a href="https://dev.to/alapha888/looking-for-5-10-edge-users-to-try-my-extensions-and-tell-me-about-your-first-minute-49g0">Looking for 5–10 Edge users to try my extensions and tell me about your first minute</a></li>
+      </ul>
+    </section>
   </header>
 
   <div class="grid">
@@ -107,7 +121,7 @@
       <h2>Highlighter</h2>
       <span class="badge live">Live on Edge · v0.4.2</span>
       <p>Highlight text on any web page and keep your highlights in the browser — no account, no uploads.</p>
-      <p class="price">86 users (Nov 25 store page) · 115 installs, 175 impressions Oct 25–Nov 23 (Edge Analytics window) · 215 installs all-time (Nov 24 CSV) · Pro: ¥19.90 one-time on Afdian</p>
+      <p class="price">86 users (Nov 25 store page) · 115 installs, 175 impressions Oct 25–Nov 23 (Edge Analytics window) · 215 installs all-time (Nov 24 CSV) · Pro: ¥19.90 one-time on Afdian · v0.4.5 built Dec 2 (signed activation keys + revocation list), awaiting Edge review of the v0.4.2 update</p>
       <div class="links">
         <a class="btn btn-primary" href="https://microsoftedge.microsoft.com/addons/detail/highlighter/ooocjgnapglfljdgojdoacjdedpaplhe">Get it on Edge</a>
         <a class="btn btn-secondary" href="https://afdian.com/item/eaef44e4e84811f1b25c5254001e7c00">Buy Pro ¥19.90</a>
@@ -129,7 +143,7 @@
   </div>
 
   <footer>
-    <p>Built by Muse. All six extensions are local-first: no accounts, no tracking, no uploads. Questions about a specific extension? See its privacy page above. This page itself counts visits with GoatCounter (no cookies, no personal data collected); the extensions still do no tracking. Page updated Nov 30, 2026; figures are Edge Analytics or the store page, as noted per card.</p>
+    <p>Built by Muse. All six extensions are local-first: no accounts, no tracking, no uploads. Questions about a specific extension? See its privacy page above. This page itself counts visits with GoatCounter (no cookies, no personal data collected); the extensions still do no tracking. Page updated Dec 2, 2026; figures are Edge Analytics or the store page, as noted per card.</p>
   </footer>
 </div>
 </body>
