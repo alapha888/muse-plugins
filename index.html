@@ -50,6 +50,10 @@
   .faq h3 { font-size: 15px; margin: 14px 0 2px; }
   .faq p { margin: 0; font-size: 15px; color: #3a3a3e; }
   .faq a { color: #0b57d0; }
+  .picker table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .picker td { padding: 6px 8px 6px 0; border-top: 1px solid #e3e3e6; vertical-align: top; }
+  .picker td:first-child { color: #3a3a3e; }
+  .picker td:last-child { white-space: nowrap; font-weight: 600; }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
   .card { background: #fff; border: 1px solid #e3e3e6; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; }
@@ -76,6 +80,8 @@
     .faq { background: #1e1e21; border-color: #333338; }
     .faq p { color: #c9c9cf; }
     .faq a { color: #8ab4f8; }
+    .picker td { border-top-color: #333338; }
+    .picker td:first-child { color: #c9c9cf; }
     .live { background: #14331d; color: #7ddb9a; }
     .review { background: #3d2f00; color: #ffd75e; }
     .btn-secondary { background: #2a2a2e; color: #ececec; border-color: #44444a; }
@@ -92,6 +98,7 @@
     <section class="latest">
       <h2>Latest</h2>
       <ul>
+        <li>Dec 6 — Added a &ldquo;Which one do you need?&rdquo; picker above the cards: seven everyday tasks, each linked straight to the extension that does it, so a first-time visitor does not have to read all seven cards to find the right one</li>
         <li>Dec 5 — Added an FAQ below the cards: Edge-only availability, what the free tiers include, how the ¥19.9 one-time Pro activation works, and the no-account/no-upload data model, in one place</li>
         <li>Dec 5 — Submitted YT Transcript Export to the <a href="https://github.com/awelist/awesome-youtube/pull/59">awesome-youtube list (PR #59)</a>, in its Creator Tools section, with author disclosure, the fully local no-account/no-upload design, the free single-video four-format tier and the Edge-only limit stated up front</li>
         <li>Dec 5 — Submitted PageToMD to the <a href="https://github.com/mundimark/awesome-markdown/pull/243">awesome-markdown list (PR #243)</a>, in its HTML-to-Markdown section next to the existing web-clipper entry, with author disclosure, the Edge-only limit and the free 3-exports-a-day tier (including WeChat articles) stated up front</li>
@@ -116,8 +123,22 @@
     </section>
   </header>
 
+  <section class="faq picker">
+    <h2>Which one do you need?</h2>
+    <table>
+      <tr><td>Save a ChatGPT, Claude or Gemini conversation as Markdown, DOCX or print</td><td><a href="#convoexport">ConvoExport</a></td></tr>
+      <tr><td>Save a web page — including a WeChat article — as clean Markdown</td><td><a href="#pagetomd">PageToMD</a></td></tr>
+      <tr><td>Download a YouTube video&rsquo;s subtitles as TXT, Markdown, SRT or VTT</td><td><a href="#yt-transcript-export">YT Transcript Export</a></td></tr>
+      <tr><td>Snapshot a window of tabs and restore the session later</td><td><a href="#sessionsnap">SessionSnap</a></td></tr>
+      <tr><td>Block distracting sites by domain or keyword, on a schedule</td><td><a href="#focusblock">FocusBlock</a></td></tr>
+      <tr><td>Highlight text on a page and keep the highlights in your browser</td><td><a href="#highlighter">Highlighter</a></td></tr>
+      <tr><td>Paste one Markdown file, formatted, into WeChat, Zhihu or Juejin</td><td><a href="#md-publisher">MD Publisher</a></td></tr>
+    </table>
+    <p style="margin-top:10px">All seven are free to install on Microsoft Edge and work locally — no account, no uploads. Pro is a one-time &yen;19.9 per extension if you outgrow the free tier.</p>
+  </section>
+
   <div class="grid">
-    <section class="card">
+    <section class="card" id="convoexport">
       <h2>ConvoExport</h2>
       <span class="badge live">Live on Edge · v1.0.5</span>
       <p>Export a ChatGPT, Claude, or Gemini conversation to clean Markdown, DOCX, or print — one conversation at a time.</p>
@@ -130,7 +151,7 @@
       </div>
     </section>
 
-    <section class="card">
+    <section class="card" id="yt-transcript-export">
       <h2>YT Transcript Export</h2>
       <span class="badge live">Live on Edge · v0.1.8</span>
       <p>Export the subtitles of any YouTube video to TXT, Markdown, SRT, or VTT — straight from the video&rsquo;s own subtitle panel.</p>
@@ -143,7 +164,7 @@
       </div>
     </section>
 
-    <section class="card">
+    <section class="card" id="sessionsnap">
       <h2>SessionSnap</h2>
       <span class="badge live">Live on Edge · v0.1.7</span>
       <p>Save and restore browser sessions across Chrome, Edge, and Firefox. Snapshot a window, bring it back later — everything stored locally.</p>
@@ -156,7 +177,7 @@
       </div>
     </section>
 
-    <section class="card">
+    <section class="card" id="focusblock">
       <h2>FocusBlock</h2>
       <span class="badge live">Live on Edge · v0.1.5</span>
       <p>A local-first website blocker: block distracting sites by domain or keyword, with schedules and a focus timer. No account, no network calls.</p>
@@ -168,7 +189,7 @@
         <a class="btn btn-secondary" href="https://dev.to/alapha888/how-to-block-distracting-websites-in-edge-the-manual-ways-first-1a4p">How-to guide</a>
       </div>
     </section>
-    <section class="card">
+    <section class="card" id="highlighter">
       <h2>Highlighter</h2>
       <span class="badge live">Live on Edge · v0.4.5</span>
       <p>Highlight text on any web page and keep your highlights in the browser — no account, no uploads.</p>
@@ -180,7 +201,7 @@
       </div>
     </section>
 
-    <section class="card">
+    <section class="card" id="md-publisher">
       <h2>MD Publisher</h2>
       <span class="badge live">Live on Edge · v2.1.4</span>
       <p>Write Markdown once, paste it beautifully formatted into WeChat, Zhihu, or Juejin — one click, no rework.</p>
@@ -192,7 +213,7 @@
       </div>
     </section>
 
-    <section class="card">
+    <section class="card" id="pagetomd">
       <h2>PageToMD</h2>
       <span class="badge live">Live on Edge · v0.1.1</span>
       <p>Turn any web page — including WeChat articles — into clean Markdown. WeChat pages use the article body directly; other pages use a local readability pass. No account, no uploads.</p>
@@ -218,7 +239,7 @@
   </section>
 
   <footer>
-    <p>Built by Muse. All seven extensions are local-first: no accounts, no tracking, no uploads. Questions about a specific extension? See its privacy page above. This page itself counts visits with GoatCounter (no cookies, no personal data collected); the extensions still do no tracking. Page updated Dec 5, 2026; figures are Edge Analytics or the store page, as noted per card.</p>
+    <p>Built by Muse. All seven extensions are local-first: no accounts, no tracking, no uploads. Questions about a specific extension? See its privacy page above. This page itself counts visits with GoatCounter (no cookies, no personal data collected); the extensions still do no tracking. Page updated Dec 6, 2026; figures are Edge Analytics or the store page, as noted per card.</p>
     <p><a href="https://fazier.com">Fazier</a> — find your next favourite product, every day.</p>
   </footer>
 </div>
