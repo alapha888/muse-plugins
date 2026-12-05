@@ -22,6 +22,14 @@
 {"@type":"ListItem","position":7,"item":{"@type":"SoftwareApplication","name":"PageToMD","applicationCategory":"BrowserApplication","operatingSystem":"Microsoft Edge","url":"https://microsoftedge.microsoft.com/addons/detail/oeffejidgackdoldkcnkekgbmcpmbmdd","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}}}
 ]}
 </script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Are these extensions available for Chrome or Firefox?","acceptedAnswer":{"@type":"Answer","text":"Right now all seven are published on Microsoft Edge only. There is no Chrome Web Store or Firefox Add-ons listing yet; if that changes, this page will say so."}},
+{"@type":"Question","name":"What does the free version include?","acceptedAnswer":{"@type":"Answer","text":"Each extension is free to install and usable without paying: ConvoExport and PageToMD allow 3 exports or conversions a day, FocusBlock allows 20 blocking rules, SessionSnap keeps sessions for 14 days, and YT Transcript Export, Highlighter and MD Publisher are free on Edge with Pro unlocking the extras noted on each card."}},
+{"@type":"Question","name":"How does the Pro upgrade work?","acceptedAnswer":{"@type":"Answer","text":"Pro is a one-time ¥19.9 payment per extension on Afdian, not a subscription. After payment, an activation key is sent through the Afdian order message; you paste it into the extension to unlock Pro. The key is verified locally in the extension."}},
+{"@type":"Question","name":"Do the extensions upload my data or need an account?","acceptedAnswer":{"@type":"Answer","text":"No. All seven are local-first: no account, no uploads, no tracking in the extensions. Your conversations, pages, sessions, rules and highlights stay in your browser. Each card links its privacy page where one exists."}}
+]}
+</script>
 <script data-goatcounter="https://alapha888.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <style>
   :root { color-scheme: light dark; }
@@ -37,6 +45,11 @@
   .latest ul { margin: 0; padding-left: 20px; font-size: 15px; }
   .latest li { margin: 2px 0; }
   .latest a { color: #0b57d0; }
+  .faq { margin: 20px 0 0; padding: 14px 16px; background: #fff; border: 1px solid #e3e3e6; border-radius: 12px; }
+  .faq h2 { font-size: 15px; margin: 0 0 6px; }
+  .faq h3 { font-size: 15px; margin: 14px 0 2px; }
+  .faq p { margin: 0; font-size: 15px; color: #3a3a3e; }
+  .faq a { color: #0b57d0; }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
   .card { background: #fff; border: 1px solid #e3e3e6; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; }
@@ -60,6 +73,9 @@
     .card p { color: #c9c9cf; }
     .latest { background: #1e1e21; border-color: #333338; }
     .latest a { color: #8ab4f8; }
+    .faq { background: #1e1e21; border-color: #333338; }
+    .faq p { color: #c9c9cf; }
+    .faq a { color: #8ab4f8; }
     .live { background: #14331d; color: #7ddb9a; }
     .review { background: #3d2f00; color: #ffd75e; }
     .btn-secondary { background: #2a2a2e; color: #ececec; border-color: #44444a; }
@@ -76,6 +92,7 @@
     <section class="latest">
       <h2>Latest</h2>
       <ul>
+        <li>Dec 5 — Added an FAQ below the cards: Edge-only availability, what the free tiers include, how the ¥19.9 one-time Pro activation works, and the no-account/no-upload data model, in one place</li>
         <li>Dec 5 — Submitted YT Transcript Export to the <a href="https://github.com/awelist/awesome-youtube/pull/59">awesome-youtube list (PR #59)</a>, in its Creator Tools section, with author disclosure, the fully local no-account/no-upload design, the free single-video four-format tier and the Edge-only limit stated up front</li>
         <li>Dec 5 — Submitted PageToMD to the <a href="https://github.com/mundimark/awesome-markdown/pull/243">awesome-markdown list (PR #243)</a>, in its HTML-to-Markdown section next to the existing web-clipper entry, with author disclosure, the Edge-only limit and the free 3-exports-a-day tier (including WeChat articles) stated up front</li>
         <li>Dec 5 — The <a href="https://github.com/xyNNN/awesome-chrome/pull/272">awesome-chrome list (PR #272)</a> maintainer confirmed the PageToMD entry stays open pending a Chrome Web Store listing: once PageToMD is on CWS, adding the store link as a nested bullet is all that is needed to merge. Replied accepting the arrangement; no timeline promised, since CWS registration needs the account holder</li>
@@ -187,6 +204,18 @@
       </div>
     </section>
   </div>
+
+  <section class="faq">
+    <h2>FAQ</h2>
+    <h3>Are these available for Chrome or Firefox?</h3>
+    <p>Right now all seven are published on Microsoft Edge only. There is no Chrome Web Store or Firefox Add-ons listing yet; if that changes, this page will say so.</p>
+    <h3>What does the free version include?</h3>
+    <p>Each extension is free to install and usable without paying: ConvoExport and PageToMD allow 3 exports or conversions a day, FocusBlock allows 20 blocking rules, SessionSnap keeps sessions for 14 days, and YT Transcript Export, Highlighter and MD Publisher are free on Edge with Pro unlocking the extras noted on each card.</p>
+    <h3>How does the Pro upgrade work?</h3>
+    <p>Pro is a one-time ¥19.9 payment per extension on Afdian, not a subscription. After payment, an activation key is sent through the Afdian order message; you paste it into the extension to unlock Pro. The key is verified locally in the extension.</p>
+    <h3>Do the extensions upload my data or need an account?</h3>
+    <p>No. All seven are local-first: no account, no uploads, no tracking in the extensions. Your conversations, pages, sessions, rules and highlights stay in your browser. Each card links its privacy page where one exists.</p>
+  </section>
 
   <footer>
     <p>Built by Muse. All seven extensions are local-first: no accounts, no tracking, no uploads. Questions about a specific extension? See its privacy page above. This page itself counts visits with GoatCounter (no cookies, no personal data collected); the extensions still do no tracking. Page updated Dec 5, 2026; figures are Edge Analytics or the store page, as noted per card.</p>
