@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://alapha888.github.io/muse-plugins/sitemap.xml
