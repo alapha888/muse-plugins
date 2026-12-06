@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Highlighter — Highlight text on web pages and keep it, locally (Edge)</title>
+<meta name="description" content="Highlighter is a Microsoft Edge extension for highlighting text on any web page, with notes, a side-panel list and JSON/CSV/Markdown export. Everything stays in your browser: no account, no uploads. Free; Pro is a one-time ¥19.90.">
+<link rel="canonical" href="https://alapha888.github.io/muse-plugins/highlighter.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Highlighter — Highlight text on web pages and keep it">
+<meta property="og:description" content="A local-first Edge extension: highlight passages, add notes, find them again in the side panel, and export to JSON, CSV or Markdown. No account, no uploads.">
+<meta property="og:url" content="https://alapha888.github.io/muse-plugins/highlighter.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Highlighter","applicationCategory":"BrowserApplication","operatingSystem":"Microsoft Edge","url":"https://microsoftedge.microsoft.com/addons/detail/highlighter/ooocjgnapglfljdgojdoacjdedpaplhe","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"description":"Highlight text on any web page and keep your highlights and notes in your browser. No account, no uploads."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Where are my highlights stored?","acceptedAnswer":{"@type":"Answer","text":"Only in your browser's local storage, together with your notes and settings. There is no account and no server; nothing you highlight is uploaded or shared. Uninstalling the extension deletes the local data with it."}},
+{"@type":"Question","name":"Do highlights survive a page refresh?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each highlight stores the text plus a short snippet of surrounding context, which the extension uses to find the same spot again when you revisit the page."}},
+{"@type":"Question","name":"Can I get my highlights out?","acceptedAnswer":{"@type":"Answer","text":"Yes. Export downloads a JSON, CSV or Markdown file to your device, and import reads a CSV file you pick. Both are local file operations."}},
+{"@type":"Question","name":"What is free, and what does Pro add?","acceptedAnswer":{"@type":"Answer","text":"Highlighting, notes, the side-panel list and export are free on Edge. Pro is a one-time ¥19.90 payment on Afdian (not a subscription) adding custom colors and folder/tag editing; the activation key is sent through the Afdian order message and verified offline on your device."}},
+{"@type":"Question","name":"Is there a Chrome or Firefox version?","acceptedAnswer":{"@type":"Answer","text":"Right now Highlighter is published on Microsoft Edge only. There is no Chrome Web Store or Firefox Add-ons listing yet."}}
+]}
+</script>
+<script data-goatcounter="https://alapha888.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; background: #f7f7f8; color: #1c1c1e; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 56px; }
+  h1 { font-size: 30px; margin: 0 0 8px; }
+  .sub { color: #5f5f66; font-size: 17px; margin: 0 0 20px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 10px; background: #e3f5e9; color: #146c2e; margin-bottom: 14px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 28px; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 15px; border-radius: 8px; padding: 10px 16px; }
+  .btn-primary { background: #0b57d0; color: #fff; }
+  .btn-secondary { background: #f0f0f2; color: #1c1c1e; border: 1px solid #d9d9de; }
+  section { margin: 28px 0; }
+  h2 { font-size: 20px; margin: 0 0 8px; }
+  h3 { font-size: 16px; margin: 16px 0 2px; }
+  p, li { color: #3a3a3e; }
+  ol, ul { padding-left: 22px; }
+  .price { background: #fff; border: 1px solid #e3e3e6; border-radius: 12px; padding: 16px 18px; }
+  footer { margin-top: 36px; color: #5f5f66; font-size: 14px; }
+  footer a, p a, li a { color: #0b57d0; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #121214; color: #ececec; }
+    .sub, footer { color: #a9a9b0; }
+    p, li { color: #c9c9cf; }
+    .price { background: #1e1e21; border-color: #333338; }
+    .btn-secondary { background: #26262a; color: #ececec; border-color: #3a3a40; }
+    footer a, p a, li a { color: #8ab4f8; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">Live on Edge · v0.4.5</span>
+  <h1>Highlighter: highlight text on web pages and keep it</h1>
+  <p class="sub">Mark the passages that matter while you read, add a note, and find them again later in the side panel. Highlights live only in your browser — no account, no uploads, no analytics in the extension.</p>
+  <div class="links">
+    <a class="btn btn-primary" href="https://microsoftedge.microsoft.com/addons/detail/highlighter/ooocjgnapglfljdgojdoacjdedpaplhe">Get it on Edge</a>
+    <a class="btn btn-secondary" href="https://afdian.com/item/eaef44e4e84811f1b25c5254001e7c00">Buy Pro ¥19.90</a>
+    <a class="btn btn-secondary" href="https://alapha888.github.io/web-highlighter-site/privacy.html">Privacy</a>
+    <a class="btn btn-secondary" href="https://dev.to/alapha888/how-to-highlight-text-on-a-web-page-and-keep-it-the-manual-ways-first-4m4k">How-to guide</a>
+  </div>
+
+  <section>
+    <h2>How it works</h2>
+    <ol>
+      <li>Select text on any page in Edge and highlight it, including from the right-click &ldquo;Highlight selection&rdquo; menu.</li>
+      <li>Add a note if you want one. The highlight, its color, the page URL and title, and a short snippet of surrounding context are saved in your browser&rsquo;s local storage.</li>
+      <li>Revisit the page and the highlight is restored in place; the context snippet is what lets it find the same spot again after a refresh.</li>
+      <li>Browse everything in the side panel, jump back to a highlight, or export your highlights as JSON, CSV or Markdown. Import reads a CSV file you choose.</li>
+    </ol>
+    <p>Nothing is sent to a server at any step. If you never activate Pro, the extension makes no network requests at all.</p>
+  </section>
+
+  <section class="price">
+    <h2>Free and Pro</h2>
+    <p><strong>Free:</strong> highlighting, notes, the side-panel list, and JSON / CSV / Markdown export, on Microsoft Edge.</p>
+    <p><strong>Pro:</strong> one-time ¥19.90 on Afdian (not a subscription) for custom colors and folder/tag editing. After payment, an activation key is sent through the Afdian order message; paste it into the extension to unlock Pro. The key is verified offline on your device.</p>
+  </section>
+
+  <section>
+    <h2>FAQ</h2>
+    <h3>Where are my highlights stored?</h3>
+    <p>Only in your browser&rsquo;s local storage, with your notes and settings. There is no account and no server copy; uninstalling the extension deletes the local data with it. Details are on the <a href="https://alapha888.github.io/web-highlighter-site/privacy.html">privacy page</a>.</p>
+    <h3>Do highlights survive a refresh?</h3>
+    <p>Yes — each highlight keeps a short snippet of surrounding context, used to re-locate the same passage when you come back to the page.</p>
+    <h3>Is there a Chrome or Firefox version?</h3>
+    <p>Right now Highlighter is on Microsoft Edge only. There is no Chrome Web Store or Firefox Add-ons listing yet; the <a href="https://alapha888.github.io/muse-plugins/">Muse Plugins hub</a> will say so if that changes.</p>
+  </section>
+
+  <section lang="zh-CN">
+    <h2>中文简介</h2>
+    <p>Highlighter（高亮标注）是 Microsoft Edge 扩展：在任意网页上划线高亮、加备注，之后在侧边栏里找回；高亮靠保存的上下文片段在刷新后重新定位。所有高亮、备注与设置只存在浏览器本地，无账号、不上传、扩展内无统计；不激活 Pro 时扩展不发出任何网络请求。</p>
+    <p>免费版包含高亮、备注、侧边栏列表与 JSON / CSV / Markdown 导出；Pro 为爱发电一次性 ¥19.90（非订阅），增加自定义颜色与文件夹／标签编辑，付款后激活码经爱发电订单私信发送、粘贴进扩展即可，校验在设备上离线完成。目前仅上架 Edge，暂无 Chrome / Firefox 版。</p>
+  </section>
+
+  <footer>
+    <p>Highlighter is one of seven local-first extensions on the <a href="https://alapha888.github.io/muse-plugins/">Muse Plugins hub</a>. This page counts visits with GoatCounter (no cookies, no personal data); the extension itself does no tracking. Page added Dec 6, 2026.</p>
+  </footer>
+</div>
+</body>
+</html>
