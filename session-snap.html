@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SessionSnap — Save and restore browser sessions in Edge, fully local</title>
+<meta name="description" content="SessionSnap is a Microsoft Edge tab session manager: automatic snapshots of your windows, three restore modes, a recently-closed-tab log, search, and Session Buddy / OneTab import. Fully local: no account, no uploads, no analytics. Free with 14-day retention; Pro (365 days + daily backup) is a one-time ¥19.9.">
+<link rel="canonical" href="https://alapha888.github.io/muse-plugins/session-snap.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SessionSnap — Save and restore browser sessions in Edge">
+<meta property="og:description" content="Automatic local snapshots of your windows and tabs, three restore modes, closed-tab log and search. No account, no uploads, no analytics.">
+<meta property="og:url" content="https://alapha888.github.io/muse-plugins/session-snap.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SessionSnap","applicationCategory":"BrowserApplication","operatingSystem":"Microsoft Edge","url":"https://microsoftedge.microsoft.com/addons/detail/bcikbamcmjeogcpedknmhdhhkjbohpca","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"description":"Save and restore browser sessions: a tab session manager with snapshots, closed-tab log, search, import and export. Fully local."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What does SessionSnap save?","acceptedAnswer":{"@type":"Answer","text":"Snapshots of your open windows and tabs, taken automatically on a schedule you choose (15 minutes to 2 hours), once at browser startup, and whenever you take one manually. Tab groups and pinned tabs are recreated on restore. Browser-internal pages cannot be re-opened by an extension and are dropped from snapshots."}},
+{"@type":"Question","name":"How do I restore a session?","acceptedAnswer":{"@type":"Answer","text":"Three ways: restore a snapshot to its original window layout, merge it into a single window, or drop it into your current window."}},
+{"@type":"Question","name":"Can I bring in sessions from Session Buddy or OneTab?","acceptedAnswer":{"@type":"Answer","text":"Yes. SessionSnap imports Session Buddy and OneTab JSON exports, and can export any snapshot as JSON at any time."}},
+{"@type":"Question","name":"What is free, and what does Pro add?","acceptedAnswer":{"@type":"Answer","text":"Free keeps snapshots for 14 days and includes auto snapshots, all three restore modes, the closed-tab log, search and import/export. Pro is a one-time ¥19.9 payment on Afdian (not a subscription) that keeps snapshots for 365 days and adds a daily backup file; the activation key is sent through the Afdian order message and verified offline on your device."}},
+{"@type":"Question","name":"Does it need an account or upload my tabs?","acceptedAnswer":{"@type":"Answer","text":"No. There is no account, no analytics and no server, and the extension makes no network requests. Snapshots, settings and your license stay in your browser's local storage."}},
+{"@type":"Question","name":"Is there a Chrome or Firefox version?","acceptedAnswer":{"@type":"Answer","text":"Right now SessionSnap is published on Microsoft Edge only. There is no Chrome Web Store or Firefox Add-ons listing yet."}}
+]}
+</script>
+<script data-goatcounter="https://alapha888.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; background: #f7f7f8; color: #1c1c1e; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 56px; }
+  h1 { font-size: 30px; margin: 0 0 8px; }
+  .sub { color: #5f5f66; font-size: 17px; margin: 0 0 20px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 10px; background: #e3f5e9; color: #146c2e; margin-bottom: 14px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 28px; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 15px; border-radius: 8px; padding: 10px 16px; }
+  .btn-primary { background: #0b57d0; color: #fff; }
+  .btn-secondary { background: #f0f0f2; color: #1c1c1e; border: 1px solid #d9d9de; }
+  section { margin: 28px 0; }
+  h2 { font-size: 20px; margin: 0 0 8px; }
+  h3 { font-size: 16px; margin: 16px 0 2px; }
+  p, li { color: #3a3a3e; }
+  ol, ul { padding-left: 22px; }
+  .price { background: #fff; border: 1px solid #e3e3e6; border-radius: 12px; padding: 16px 18px; }
+  footer { margin-top: 36px; color: #5f5f66; font-size: 14px; }
+  footer a, p a, li a { color: #0b57d0; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #121214; color: #ececec; }
+    .sub, footer { color: #a9a9b0; }
+    p, li { color: #c9c9cf; }
+    .price { background: #1e1e21; border-color: #333338; }
+    .btn-secondary { background: #26262a; color: #ececec; border-color: #3a3a40; }
+    footer a, p a, li a { color: #8ab4f8; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">Live on Edge · v0.1.7</span>
+  <h1>SessionSnap: save and restore browser sessions in Edge, fully local</h1>
+  <p class="sub">SessionSnap automatically snapshots your open windows, so a crash, a closed window or a fresh start costs you seconds — not your research. Restore a snapshot to its original layout, merge it into one window, or drop it into the window you are in. Everything stays in your browser: no account, no uploads, no analytics, no network requests at all.</p>
+  <div class="links">
+    <a class="btn btn-primary" href="https://microsoftedge.microsoft.com/addons/detail/bcikbamcmjeogcpedknmhdhhkjbohpca">Get it on Edge</a>
+    <a class="btn btn-secondary" href="https://afdian.com/item/870e2762e74c11f1ae695254001e7c00">Buy Pro ¥19.9</a>
+    <a class="btn btn-secondary" href="https://alapha888.github.io/session-snap-privacy/">Privacy</a>
+    <a class="btn btn-secondary" href="https://dev.to/alapha888/how-to-save-and-restore-browser-sessions-in-edge-or-firefox-the-manual-ways-first-2800">How-to guide</a>
+  </div>
+
+  <section>
+    <h2>How it works</h2>
+    <ol>
+      <li>Install it and keep browsing. Your windows are snapshotted on a schedule you choose (15 minutes to 2 hours), once at browser startup, and whenever you take a manual snapshot.</li>
+      <li>Closed a tab by mistake? The recently-closed log keeps the last 50 closed tabs for 30 days, with one-click reopen.</li>
+      <li>Need a session back? Search every snapshot and the closed-tab log by title or URL, then restore — to the original window layout, merged into a single window, or into your current window. Tab groups and pinned tabs come back with it.</li>
+    </ol>
+    <p>Coming from another session manager? SessionSnap imports Session Buddy and OneTab JSON exports, and exports any snapshot as JSON whenever you want. Unlike session managers that sync to a cloud, it has no server to send anything to — and no sync across devices, by design.</p>
+  </section>
+
+  <section class="price">
+    <h2>Free and Pro</h2>
+    <p><strong>Free:</strong> snapshots kept 14 days, with auto and manual snapshots, all three restore modes, the closed-tab log, search, and import/export, on Microsoft Edge.</p>
+    <p><strong>Pro:</strong> one-time ¥19.9 on Afdian (not a subscription) to keep snapshots for 365 days, plus a daily backup file downloaded to your device. After payment, an activation key is sent through the Afdian order message; paste it into the extension to unlock Pro. The key is verified offline on your device — no network check, and the key is never transmitted anywhere.</p>
+  </section>
+
+  <section>
+    <h2>FAQ</h2>
+    <h3>Why not just use the browser&rsquo;s own restore?</h3>
+    <p>For the last session, you can — the <a href="https://dev.to/alapha888/how-to-save-and-restore-browser-sessions-in-edge-or-firefox-the-manual-ways-first-2800">how-to guide</a> walks through the manual ways first. The built-in restore only remembers the most recent session; SessionSnap keeps a searchable history of snapshots, so last Tuesday&rsquo;s research window is still there.</p>
+    <h3>Is anything uploaded?</h3>
+    <p>No. There is no account, no analytics and no server, and the extension never reads page content. See the <a href="https://alapha888.github.io/session-snap-privacy/">privacy page</a> for exactly what is stored locally and why each permission is needed.</p>
+    <h3>What are the limits?</h3>
+    <p>Browser-internal pages (settings, extension pages) cannot be re-opened by an extension, so they are dropped from snapshots. Tabs closed before you installed SessionSnap are not in the closed-tab log. There is no sync across browsers or devices.</p>
+    <h3>Is there a Chrome or Firefox version?</h3>
+    <p>Right now SessionSnap is on Microsoft Edge only. There is no Chrome Web Store or Firefox Add-ons listing yet; the <a href="https://alapha888.github.io/muse-plugins/">Muse Plugins hub</a> will say so if that changes.</p>
+  </section>
+
+  <section lang="zh-CN">
+    <h2>中文简介</h2>
+    <p>SessionSnap 是 Microsoft Edge 标签页会话管理器：按你选的间隔（15 分钟到 2 小时）自动快照打开的窗口，浏览器启动时也会快照一次，也可以手动快照；恢复有三种方式——按原窗口布局恢复、合并到一个窗口、或并入当前窗口，标签组与固定标签会一并还原。最近关闭的 50 个标签保留 30 天、一键重开；所有快照与关闭记录都可按标题或网址搜索；支持导入 Session Buddy / OneTab 的 JSON 导出，也可随时把快照导出为 JSON。全部数据只存在浏览器本地，没有账号、没有统计、没有服务器，扩展不发任何网络请求，也不读取页面内容。</p>
+    <p>免费版快照保留 14 天；Pro 为爱发电一次性 ¥19.9（非订阅），保留延长到 365 天并增加每日备份文件，付款后激活码经爱发电订单私信发送、粘贴进扩展即可，校验在本地离线完成。目前仅上架 Edge，暂无 Chrome / Firefox 版。</p>
+  </section>
+
+  <footer>
+    <p>SessionSnap is one of seven local-first extensions on the <a href="https://alapha888.github.io/muse-plugins/">Muse Plugins hub</a>. This page counts visits with GoatCounter (no cookies, no personal data); the extension itself does no tracking. Page added Dec 7, 2026.</p>
+  </footer>
+</div>
+</body>
+</html>
