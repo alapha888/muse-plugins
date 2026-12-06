@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FocusBlock — Website blocker for Edge: block distracting sites on a schedule, fully local</title>
+<meta name="description" content="FocusBlock is a Microsoft Edge website blocker: block distracting sites by domain or keyword, with schedules, a password lock, a focus timer and usage stats. Fully local: no account, no uploads, no network requests. Free for 20 rules; Pro is a one-time ¥19.9.">
+<link rel="canonical" href="https://alapha888.github.io/muse-plugins/focus-block.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FocusBlock — Block distracting websites in Edge, on your schedule">
+<meta property="og:description" content="A local-first website blocker for Microsoft Edge: domain and keyword rules, time-window schedules, password lock, focus timer and stats. No account, no uploads, no network requests.">
+<meta property="og:url" content="https://alapha888.github.io/muse-plugins/focus-block.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"FocusBlock","applicationCategory":"BrowserApplication","operatingSystem":"Microsoft Edge","url":"https://microsoftedge.microsoft.com/addons/detail/kdpeddhiegpfadpjiaieoaeiloebgdhp","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"description":"Website blocker for Microsoft Edge: block distracting sites by domain or keyword, with schedules, password lock, focus timer and usage stats. No account, no uploads, no network requests."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How does FocusBlock block a site?","acceptedAnswer":{"@type":"Answer","text":"You add a domain or keyword rule; visits that match are redirected to a local block page inside the extension. Keyword rules also catch subdomains and look-alike hosts. Blocking runs entirely in your browser."}},
+{"@type":"Question","name":"Is my browsing data uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. FocusBlock has no account, no analytics and no server, and makes no network requests at all. Your block list, schedules, password (stored only as a salted hash) and stats never leave your browser."}},
+{"@type":"Question","name":"Can blocking run only at certain times?","acceptedAnswer":{"@type":"Answer","text":"Yes, with Pro schedules: blocking runs only inside the time windows you set — work hours on, evenings off — and overnight windows such as 22:00–02:00 are supported. The free tier blocks around the clock."}},
+{"@type":"Question","name":"What is free, and what does Pro add?","acceptedAnswer":{"@type":"Answer","text":"Free allows up to 20 blocking rules. Pro is a one-time ¥19.9 payment on Afdian (not a subscription) for unlimited rules, schedules, a password lock, a focus timer and usage statistics; the activation key is sent through the Afdian order message and verified offline on your device, with no network check."}},
+{"@type":"Question","name":"Is there a Chrome or Firefox version?","acceptedAnswer":{"@type":"Answer","text":"Right now FocusBlock is published on Microsoft Edge only. There is no Chrome Web Store or Firefox Add-ons listing yet."}}
+]}
+</script>
+<script data-goatcounter="https://alapha888.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; background: #f7f7f8; color: #1c1c1e; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 56px; }
+  h1 { font-size: 30px; margin: 0 0 8px; }
+  .sub { color: #5f5f66; font-size: 17px; margin: 0 0 20px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 10px; background: #e3f5e9; color: #146c2e; margin-bottom: 14px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 28px; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 15px; border-radius: 8px; padding: 10px 16px; }
+  .btn-primary { background: #0b57d0; color: #fff; }
+  .btn-secondary { background: #f0f0f2; color: #1c1c1e; border: 1px solid #d9d9de; }
+  section { margin: 28px 0; }
+  h2 { font-size: 20px; margin: 0 0 8px; }
+  h3 { font-size: 16px; margin: 16px 0 2px; }
+  p, li { color: #3a3a3e; }
+  ol, ul { padding-left: 22px; }
+  .price { background: #fff; border: 1px solid #e3e3e6; border-radius: 12px; padding: 16px 18px; }
+  footer { margin-top: 36px; color: #5f5f66; font-size: 14px; }
+  footer a, p a, li a { color: #0b57d0; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #121214; color: #ececec; }
+    .sub, footer { color: #a9a9b0; }
+    p, li { color: #c9c9cf; }
+    .price { background: #1e1e21; border-color: #333338; }
+    .btn-secondary { background: #26262a; color: #ececec; border-color: #3a3a40; }
+    footer a, p a, li a { color: #8ab4f8; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">Live on Edge · v0.1.5</span>
+  <h1>FocusBlock: block distracting websites in Edge, on your schedule</h1>
+  <p class="sub">Add the sites that steal your attention once; every visit lands on a local block page instead. Schedules, a password lock and a focus timer keep the rules honest — and everything stays in your browser: no account, no uploads, no network requests at all.</p>
+  <div class="links">
+    <a class="btn btn-primary" href="https://microsoftedge.microsoft.com/addons/detail/kdpeddhiegpfadpjiaieoaeiloebgdhp">Get it on Edge</a>
+    <a class="btn btn-secondary" href="https://afdian.com/item/df4f2b96e25211f1843a52540025c377">Buy Pro ¥19.9</a>
+    <a class="btn btn-secondary" href="https://alapha888.github.io/focus-block-privacy/">Privacy</a>
+    <a class="btn btn-secondary" href="https://dev.to/alapha888/how-to-block-distracting-websites-in-edge-the-manual-ways-first-1a4p">How-to guide</a>
+  </div>
+
+  <section>
+    <h2>How it works</h2>
+    <ol>
+      <li>Add a rule: a domain (say, a social feed) or a keyword that should never appear in a host you visit. Keyword rules catch subdomains and look-alike hosts too.</li>
+      <li>Visits that match are redirected to FocusBlock&rsquo;s local block page — no page content is read, and nothing is sent anywhere.</li>
+      <li>With Pro, set the hours blocking runs (including overnight windows like 22:00–02:00), lock the rules behind a password, and use the focus timer and daily stats to see the minutes add up.</li>
+    </ol>
+    <p>Your block list, schedules, password and stats are kept only in local browser storage; the password itself is stored solely as a salted hash. Unlike blockers that sync your browsing data to a cloud, FocusBlock has no server to send anything to.</p>
+  </section>
+
+  <section class="price">
+    <h2>Free and Pro</h2>
+    <p><strong>Free:</strong> up to 20 blocking rules, active around the clock, on Microsoft Edge.</p>
+    <p><strong>Pro:</strong> one-time ¥19.9 on Afdian (not a subscription) for unlimited rules, time-window schedules, a password lock, a focus timer and usage statistics. After payment, an activation key is sent through the Afdian order message; paste it into the extension to unlock Pro. The key is verified offline on your device — no network check, and the key is never transmitted anywhere.</p>
+  </section>
+
+  <section>
+    <h2>FAQ</h2>
+    <h3>Why not just use willpower, or the hosts file?</h3>
+    <p>Willpower is exactly what a feed is engineered to outlast, and hosts-file edits are all-or-nothing, need admin rights, and have no schedules, lock or stats. FocusBlock is the middle path: rules you set once, enforced by the browser, only during the hours you choose. The <a href="https://dev.to/alapha888/how-to-block-distracting-websites-in-edge-the-manual-ways-first-1a4p">how-to guide</a> walks through the manual options first.</p>
+    <h3>Is my browsing uploaded?</h3>
+    <p>No. There is no account, no analytics and no server; the extension makes no network requests at all, including for Pro activation. See the <a href="https://alapha888.github.io/focus-block-privacy/">privacy page</a> for exactly what is stored locally and why each permission is needed.</p>
+    <h3>Can I still reach a blocked site outside work hours?</h3>
+    <p>Yes — that is what Pro schedules are for: blocking runs only inside your time windows, so evenings and weekends stay open. Overnight windows (for example 22:00–02:00) work too.</p>
+    <h3>Is there a Chrome or Firefox version?</h3>
+    <p>Right now FocusBlock is on Microsoft Edge only. There is no Chrome Web Store or Firefox Add-ons listing yet; the <a href="https://alapha888.github.io/muse-plugins/">Muse Plugins hub</a> will say so if that changes.</p>
+  </section>
+
+  <section lang="zh-CN">
+    <h2>中文简介</h2>
+    <p>FocusBlock 是 Microsoft Edge 网站屏蔽扩展：按域名或关键词屏蔽分心网站（关键词规则连子域名与仿冒主机一起拦），命中的访问会被重定向到扩展内的本地屏蔽页。它没有账号、没有统计、没有服务器，不发起任何网络请求；屏蔽名单、定时计划、密码（只存加盐哈希）与统计都只保存在你自己的浏览器里，不收集、不上传。</p>
+    <p>免费版可建 20 条规则、全天生效；Pro 为爱发电一次性 ¥19.9（非订阅），解锁无限规则、定时计划（含 22:00–02:00 这类跨夜时段）、密码锁、专注计时与使用统计，付款后激活码经爱发电订单私信发送、粘贴进扩展即可，校验在本地离线完成、不联网。目前仅上架 Edge，暂无 Chrome / Firefox 版。</p>
+  </section>
+
+  <footer>
+    <p>FocusBlock is one of seven local-first extensions on the <a href="https://alapha888.github.io/muse-plugins/">Muse Plugins hub</a>. This page counts visits with GoatCounter (no cookies, no personal data); the extension itself does no tracking. Page added Dec 7, 2026.</p>
+  </footer>
+</div>
+</body>
+</html>
