@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>网页划线标注怎么保存，并导出 Markdown 笔记（本地教程）</title>
+<meta name="description" content="在网页上划线高亮、加备注，刷新后仍能找回，并把标注导出为 Markdown、CSV 或 JSON：用 Edge 扩展 Highlighter 在浏览器本地保存，无账号、不上传。免费版含标注与导出，Pro 一次性 ¥19.90。">
+<link rel="canonical" href="https://alapha888.github.io/muse-plugins/web-highlight-export-markdown-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="网页划线标注保存并导出 Markdown 笔记">
+<meta property="og:description" content="本地保存、无账号、不上传：网页划线高亮加备注，侧边栏找回，导出 Markdown / CSV / JSON。">
+<meta property="og:url" content="https://alapha888.github.io/muse-plugins/web-highlight-export-markdown-guide.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HowTo","name":"保存网页划线标注并导出 Markdown 笔记","description":"用 Microsoft Edge 扩展 Highlighter 在网页上划线高亮、添加备注，在浏览器本地保存，并导出为 Markdown、CSV 或 JSON 文件。","step":[{"@type":"HowToStep","name":"安装扩展","text":"在 Microsoft Edge 商店安装 Highlighter。"},{"@type":"HowToStep","name":"划线标注","text":"在网页上选中文字并高亮，也可以从右键菜单选择 Highlight selection；需要时给这条标注添加备注。"},{"@type":"HowToStep","name":"在侧边栏找回","text":"打开侧边栏浏览全部标注并跳回原文位置；刷新或重访页面时，标注会靠保存的上下文片段重新定位。"},{"@type":"HowToStep","name":"导出笔记","text":"把标注导出为 Markdown、CSV 或 JSON 文件，保存到自己的笔记文件夹或 Obsidian 仓库。"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"网页划线标注存在哪里，需要登录吗？","acceptedAnswer":{"@type":"Answer","text":"只存在浏览器本地存储里，和备注、设置放在一起。没有账号、没有服务器，标注内容不会上传；卸载扩展时本地数据会随之删除，所以重要标注建议定期导出。"}},
+{"@type":"Question","name":"刷新页面后高亮还在吗？","acceptedAnswer":{"@type":"Answer","text":"在。每条标注除了选中文字，还保存一小段周围上下文，重访页面时用它重新找到同一位置。"}},
+{"@type":"Question","name":"标注能导出到 Obsidian 吗？","acceptedAnswer":{"@type":"Answer","text":"可以导出为 Markdown 文件，再放进 Obsidian 仓库或任意笔记文件夹；也支持 CSV 与 JSON 导出，导入则读取你选择的 CSV 文件，均为本地文件操作。"}},
+{"@type":"Question","name":"免费版和 Pro 有什么区别？","acceptedAnswer":{"@type":"Answer","text":"免费版包含划线高亮、备注、侧边栏列表与 JSON / CSV / Markdown 导出。Pro 为爱发电一次性 ¥19.90（非订阅），增加自定义颜色与文件夹／标签编辑，激活码经订单私信发送并在设备上离线校验。"}},
+{"@type":"Question","name":"有 Chrome 或 Firefox 版吗？","acceptedAnswer":{"@type":"Answer","text":"目前仅上架 Microsoft Edge，暂无 Chrome 应用商店或 Firefox Add-ons 版本。"}}
+]}
+</script>
+<script data-goatcounter="https://alapha888.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; background: #f7f7f8; color: #1c1c1e; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 56px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .sub { color: #5f5f66; font-size: 17px; margin: 0 0 20px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 10px; background: #e3f5e9; color: #146c2e; margin-bottom: 14px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 28px; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 15px; border-radius: 8px; padding: 10px 16px; }
+  .btn-primary { background: #0b57d0; color: #fff; }
+  .btn-secondary { background: #f0f0f2; color: #1c1c1e; border: 1px solid #d9d9de; }
+  section { margin: 28px 0; }
+  h2 { font-size: 20px; margin: 0 0 8px; }
+  h3 { font-size: 16px; margin: 16px 0 2px; }
+  p, li { color: #3a3a3e; }
+  ol, ul { padding-left: 22px; }
+  footer { margin-top: 36px; color: #5f5f66; font-size: 14px; }
+  footer a, p a, li a { color: #0b57d0; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #121214; color: #ececec; }
+    .sub, footer { color: #a9a9b0; }
+    p, li { color: #c9c9cf; }
+    .btn-secondary { background: #26262a; color: #ececec; border-color: #3a3a40; }
+    footer a, p a, li a { color: #8ab4f8; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">教程 · 本地保存</span>
+  <h1>网页划线标注怎么保存，并导出 Markdown 笔记</h1>
+  <p class="sub">读长文时划下的重点，关掉标签页就找不回来，复制到笔记里又丢了出处。下面这条本地路线把划线和备注留在浏览器里，刷新后仍回到原文位置，需要时再导出成 Markdown、CSV 或 JSON 文件——无账号、不上传。</p>
+  <div class="links">
+    <a class="btn btn-primary" href="https://microsoftedge.microsoft.com/addons/detail/highlighter/ooocjgnapglfljdgojdoacjdedpaplhe">在 Edge 商店安装 Highlighter</a>
+    <a class="btn btn-secondary" href="https://alapha888.github.io/muse-plugins/highlighter.html">Highlighter 产品页</a>
+  </div>
+
+  <section>
+    <h2>步骤</h2>
+    <ol>
+      <li><strong>安装扩展。</strong>在 Microsoft Edge 商店安装 <a href="https://alapha888.github.io/muse-plugins/highlighter.html">Highlighter</a>（目前仅 Edge 版）。</li>
+      <li><strong>划线标注。</strong>在网页上选中文字并高亮，也可以从右键菜单选择 “Highlight selection”；需要时给这条标注加备注。标注、颜色、页面地址与标题，以及一小段周围上下文，会一起保存在浏览器本地。</li>
+      <li><strong>找回标注。</strong>刷新或重访页面时，高亮会靠保存的上下文片段重新定位到同一处；也可以打开侧边栏浏览全部标注，跳回原文位置。</li>
+      <li><strong>导出笔记。</strong>把标注导出为 Markdown 文件，放进 Obsidian 仓库或任意笔记文件夹继续整理；CSV 适合表格处理，JSON 适合备份与二次加工。导入则读取你选择的 CSV 文件。</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>为什么用本地保存</h2>
+    <ul>
+      <li><strong>不上传：</strong>标注和备注只存在浏览器本地存储，没有账号、没有服务器副本，扩展内无统计；不激活 Pro 时扩展不发出任何网络请求。</li>
+      <li><strong>出处还在：</strong>每条标注带着页面地址与标题，导出后仍能回到原文核对，而不是一堆脱离上下文的摘抄。</li>
+      <li><strong>文件归自己：</strong>导出的 Markdown / CSV / JSON 是普通文件，换任何笔记软件都能打开。</li>
+    </ul>
+    <p>一个实际提醒：卸载扩展会连同本地数据一起删除。重要标注请定期导出备份，不要只留在浏览器里。</p>
+  </section>
+
+  <section>
+    <h2>免费与 Pro</h2>
+    <p>免费版已经包含划线高亮、备注、侧边栏列表与 JSON / CSV / Markdown 导出，日常阅读标注够用。Pro 为爱发电一次性 ¥19.90（非订阅），增加自定义颜色与文件夹／标签编辑；付款后激活码经爱发电订单私信发送，粘贴进扩展即可，校验在设备上离线完成。细则见 <a href="https://alapha888.github.io/muse-plugins/highlighter.html">产品页</a>。</p>
+  </section>
+
+  <section>
+    <h2>常见问题</h2>
+    <h3>页面改版后标注还能定位吗？</h3>
+    <p>定位靠选中文字加周围上下文片段。页面小改通常仍能找回；原文被删或大段重写时，标注仍保留在侧边栏列表里，可以导出查看，只是未必能贴回原位置。</p>
+    <h3>有 Chrome / Firefox 版吗？</h3>
+    <p>目前仅上架 Microsoft Edge，暂无 Chrome 应用商店或 Firefox Add-ons 版本；有变化会在 <a href="https://alapha888.github.io/muse-plugins/">Muse Plugins 合集页</a> 说明。</p>
+  </section>
+
+  <section lang="en">
+    <h2>English summary</h2>
+    <p>To save web highlights and export them as Markdown notes: install the Highlighter Edge extension, select text on any page and highlight it (or use the right-click “Highlight selection” menu), add a note if you want one, and find everything again in the side panel — highlights are restored in place after a refresh using a stored context snippet. Export to Markdown for Obsidian or any notes folder, or to CSV/JSON; import reads a CSV you pick. Everything stays in local browser storage with no account and no uploads, so export regularly before uninstalling. Highlighting, notes and export are free; Pro is a one-time ¥19.90 for custom colors and folder/tag editing. Edge only for now.</p>
+  </section>
+
+  <footer>
+    <p>Highlighter 是 <a href="https://alapha888.github.io/muse-plugins/">Muse Plugins</a> 七款本地优先扩展之一。本页用 GoatCounter 计数（无 cookie、无个人数据），扩展本身不做跟踪。页面发布于 2026 年 12 月 7 日。</p>
+  </footer>
+</div>
+</body>
+</html>
