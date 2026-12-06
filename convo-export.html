@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConvoExport — Export a ChatGPT, Claude or Gemini conversation to Markdown, DOCX or PDF (Edge)</title>
+<meta name="description" content="ConvoExport is a Microsoft Edge extension that exports one ChatGPT, Claude or Gemini conversation to clean Markdown, plain text, Word or PDF (via print). Fully local: no account, no network requests, no uploads. Free 3 exports a day; Pro is a one-time ¥19.9.">
+<link rel="canonical" href="https://alapha888.github.io/muse-plugins/convo-export.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ConvoExport — Save a ChatGPT, Claude or Gemini chat as Markdown, DOCX or PDF">
+<meta property="og:description" content="Export one AI conversation at a time to clean Markdown, text, Word or print/PDF — entirely in your browser. No account, no uploads, no network requests.">
+<meta property="og:url" content="https://alapha888.github.io/muse-plugins/convo-export.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ConvoExport","applicationCategory":"BrowserApplication","operatingSystem":"Microsoft Edge","url":"https://microsoftedge.microsoft.com/addons/detail/akkapiafnelednmcejjeihoggdccbhle","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"description":"Export a ChatGPT, Claude or Gemini conversation to Markdown, plain text, Word or PDF (via print). No account, no network requests, no uploads."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Which chat sites does it export from?","acceptedAnswer":{"@type":"Answer","text":"ChatGPT (chatgpt.com / chat.openai.com), Claude (claude.ai) and Gemini (gemini.google.com). It exports the one conversation open in the tab you click Export on — it does not bulk-export your whole account history."}},
+{"@type":"Question","name":"Is my conversation uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. ConvoExport has no account, no analytics and no server, and makes no network requests at all. The conversation is read inside your browser, converted on your device, and saved through the browser's download function only when you click Export."}},
+{"@type":"Question","name":"What formats can I export to?","acceptedAnswer":{"@type":"Answer","text":"Markdown, plain text, Word (DOCX), or PDF via the print view. The file is generated locally and downloaded to your device."}},
+{"@type":"Question","name":"What is free, and what does Pro add?","acceptedAnswer":{"@type":"Answer","text":"Free allows 3 exports a day. Pro is a one-time ¥19.9 payment on Afdian (not a subscription) for unlimited exports; the activation key is sent through the Afdian order message and verified offline on your device, with no network check."}},
+{"@type":"Question","name":"Is there a Chrome or Firefox version?","acceptedAnswer":{"@type":"Answer","text":"Right now ConvoExport is published on Microsoft Edge only. There is no Chrome Web Store or Firefox Add-ons listing yet."}}
+]}
+</script>
+<script data-goatcounter="https://alapha888.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; background: #f7f7f8; color: #1c1c1e; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 56px; }
+  h1 { font-size: 30px; margin: 0 0 8px; }
+  .sub { color: #5f5f66; font-size: 17px; margin: 0 0 20px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 10px; background: #e3f5e9; color: #146c2e; margin-bottom: 14px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 28px; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 15px; border-radius: 8px; padding: 10px 16px; }
+  .btn-primary { background: #0b57d0; color: #fff; }
+  .btn-secondary { background: #f0f0f2; color: #1c1c1e; border: 1px solid #d9d9de; }
+  section { margin: 28px 0; }
+  h2 { font-size: 20px; margin: 0 0 8px; }
+  h3 { font-size: 16px; margin: 16px 0 2px; }
+  p, li { color: #3a3a3e; }
+  ol, ul { padding-left: 22px; }
+  .price { background: #fff; border: 1px solid #e3e3e6; border-radius: 12px; padding: 16px 18px; }
+  footer { margin-top: 36px; color: #5f5f66; font-size: 14px; }
+  footer a, p a, li a { color: #0b57d0; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #121214; color: #ececec; }
+    .sub, footer { color: #a9a9b0; }
+    p, li { color: #c9c9cf; }
+    .price { background: #1e1e21; border-color: #333338; }
+    .btn-secondary { background: #26262a; color: #ececec; border-color: #3a3a40; }
+    footer a, p a, li a { color: #8ab4f8; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">Live on Edge · v1.0.5</span>
+  <h1>ConvoExport: save a ChatGPT, Claude or Gemini conversation as Markdown, DOCX or PDF</h1>
+  <p class="sub">Export the one conversation you are looking at to a clean file — Markdown for your notes, Word or print/PDF for sharing. Everything happens in your browser: no account, no uploads, and the extension makes no network requests at all.</p>
+  <div class="links">
+    <a class="btn btn-primary" href="https://microsoftedge.microsoft.com/addons/detail/akkapiafnelednmcejjeihoggdccbhle">Get it on Edge</a>
+    <a class="btn btn-secondary" href="https://afdian.com/item/cbe69798e4ae11f1ad295254001e7c00">Buy Pro ¥19.9</a>
+    <a class="btn btn-secondary" href="https://alapha888.github.io/convo-export-privacy/">Privacy</a>
+    <a class="btn btn-secondary" href="https://dev.to/alapha888/how-to-export-a-chatgpt-conversation-to-markdown-docx-or-print-the-manual-way-first-10bj">How-to guide</a>
+  </div>
+
+  <section>
+    <h2>How it works</h2>
+    <ol>
+      <li>Open the ChatGPT, Claude or Gemini conversation you want to keep, and let the page finish loading.</li>
+      <li>Click the ConvoExport icon and pick a format: Markdown, plain text, Word, or print/PDF.</li>
+      <li>The file is generated on your device and saved through the browser&rsquo;s download function. Nothing is sent anywhere.</li>
+    </ol>
+    <p>It exports one conversation at a time — the one in front of you — rather than bulk-downloading an account history. Only its own settings (format and filename preferences, the day&rsquo;s remaining free-export count, and a Pro key if you activate one) are kept in local browser storage; no conversation content is stored by the extension.</p>
+  </section>
+
+  <section class="price">
+    <h2>Free and Pro</h2>
+    <p><strong>Free:</strong> 3 exports a day, all formats, on Microsoft Edge.</p>
+    <p><strong>Pro:</strong> one-time ¥19.9 on Afdian (not a subscription) for unlimited exports. After payment, an activation key is sent through the Afdian order message; paste it into the extension to unlock Pro. The key is verified offline on your device — no network check, and the key is never transmitted anywhere.</p>
+  </section>
+
+  <section>
+    <h2>FAQ</h2>
+    <h3>Why not just copy and paste the chat?</h3>
+    <p>Copying a long conversation by hand loses the turn structure — who said what, where code blocks and headings start — and usually drags in page chrome. ConvoExport reads the conversation&rsquo;s structure and writes a clean file with each turn in order.</p>
+    <h3>Is my conversation uploaded?</h3>
+    <p>No. There is no account, no analytics and no server; the extension makes no network requests at all, including for Pro activation. See the <a href="https://alapha888.github.io/convo-export-privacy/">privacy page</a> for exactly what is stored locally and why each permission is needed.</p>
+    <h3>Does it export my whole chat history?</h3>
+    <p>No — one conversation at a time, the one open in the tab you export from. That is deliberate: it only ever reads the page you ask it to export.</p>
+    <h3>Is there a Chrome or Firefox version?</h3>
+    <p>Right now ConvoExport is on Microsoft Edge only. There is no Chrome Web Store or Firefox Add-ons listing yet; the <a href="https://alapha888.github.io/muse-plugins/">Muse Plugins hub</a> will say so if that changes.</p>
+  </section>
+
+  <section lang="zh-CN">
+    <h2>中文简介</h2>
+    <p>ConvoExport 是 Microsoft Edge 扩展：把当前打开的一条 ChatGPT / Claude / Gemini 对话导出为干净的 Markdown、纯文本、Word，或经打印视图导出 PDF，一次一条。它没有账号、没有统计、没有服务器，不发起任何网络请求；对话只在你自己的浏览器里被读取、在本机转换成文件，点击导出时经浏览器下载功能保存到你的设备，不收集、不上传。扩展只在本地保存自己的设置（格式与文件名偏好、当日剩余免费次数，以及激活后的 Pro 密钥），不保存对话内容。</p>
+    <p>免费版每天 3 次导出（全部格式）；Pro 为爱发电一次性 ¥19.9（非订阅），解锁无限次导出，付款后激活码经爱发电订单私信发送、粘贴进扩展即可，校验在本地离线完成、不联网。目前仅上架 Edge，暂无 Chrome / Firefox 版。</p>
+  </section>
+
+  <footer>
+    <p>ConvoExport is one of seven local-first extensions on the <a href="https://alapha888.github.io/muse-plugins/">Muse Plugins hub</a>. This page counts visits with GoatCounter (no cookies, no personal data); the extension itself does no tracking. Page added Dec 7, 2026.</p>
+  </footer>
+</div>
+</body>
+</html>
