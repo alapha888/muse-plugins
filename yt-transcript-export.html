@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YT Transcript Export — Download YouTube transcripts as TXT, Markdown, SRT or VTT in Edge</title>
+<meta name="description" content="YT Transcript Export is a Microsoft Edge extension that downloads the transcript of the YouTube video open in your browser to plain text, Markdown, SRT or VTT. Fully local: no account, no uploads, no analytics. Free for single videos; Pro (playlist batch + bilingual export) is a one-time ¥19.9.">
+<link rel="canonical" href="https://alapha888.github.io/muse-plugins/yt-transcript-export.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="YT Transcript Export — YouTube subtitles as TXT, Markdown, SRT or VTT">
+<meta property="og:description" content="One click downloads the transcript of the YouTube video you are watching, formatted on your own device. No account, no uploads, no analytics.">
+<meta property="og:url" content="https://alapha888.github.io/muse-plugins/yt-transcript-export.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"YT Transcript Export","applicationCategory":"BrowserApplication","operatingSystem":"Microsoft Edge","url":"https://microsoftedge.microsoft.com/addons/detail/glplffbabkidmgboinalcdjelenheall","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"description":"Download the transcript of the YouTube video open in your browser to plain text, Markdown, SRT or VTT. Fully local: no account, no uploads, no analytics."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How does YT Transcript Export get the transcript?","acceptedAnswer":{"@type":"Answer","text":"It reads the subtitle track of the YouTube watch or playlist page you export from, inside your own browser session, and formats it on your device. Nothing you export is uploaded anywhere."}},
+{"@type":"Question","name":"Which formats can I export?","acceptedAnswer":{"@type":"Answer","text":"Four: plain text (TXT) for archives, Markdown for notes and AI tools, and SRT or VTT for subtitles and video editing. You can copy the result or download it as a file, and send it to ChatGPT in one click."}},
+{"@type":"Question","name":"What is free, and what does Pro add?","acceptedAnswer":{"@type":"Answer","text":"Free covers single-video export in all four formats. Pro is a one-time ¥19.9 payment on Afdian (not a subscription) for playlist batch export (one ZIP, one file per video) and bilingual dual-language export; the activation key is sent through the Afdian order message and verified offline on your device."}},
+{"@type":"Question","name":"Does it need an account or upload my data?","acceptedAnswer":{"@type":"Answer","text":"No. There is no account, no analytics and no server. Transcripts are fetched from YouTube inside your own browser session and formatted locally; nothing leaves your browser."}},
+{"@type":"Question","name":"Is there a Chrome or Firefox version?","acceptedAnswer":{"@type":"Answer","text":"Right now YT Transcript Export is published on Microsoft Edge only. There is no Chrome Web Store or Firefox Add-ons listing yet."}}
+]}
+</script>
+<script data-goatcounter="https://alapha888.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; background: #f7f7f8; color: #1c1c1e; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 56px; }
+  h1 { font-size: 30px; margin: 0 0 8px; }
+  .sub { color: #5f5f66; font-size: 17px; margin: 0 0 20px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 10px; background: #e3f5e9; color: #146c2e; margin-bottom: 14px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 28px; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 15px; border-radius: 8px; padding: 10px 16px; }
+  .btn-primary { background: #0b57d0; color: #fff; }
+  .btn-secondary { background: #f0f0f2; color: #1c1c1e; border: 1px solid #d9d9de; }
+  section { margin: 28px 0; }
+  h2 { font-size: 20px; margin: 0 0 8px; }
+  h3 { font-size: 16px; margin: 16px 0 2px; }
+  p, li { color: #3a3a3e; }
+  ol, ul { padding-left: 22px; }
+  .price { background: #fff; border: 1px solid #e3e3e6; border-radius: 12px; padding: 16px 18px; }
+  footer { margin-top: 36px; color: #5f5f66; font-size: 14px; }
+  footer a, p a, li a { color: #0b57d0; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #121214; color: #ececec; }
+    .sub, footer { color: #a9a9b0; }
+    p, li { color: #c9c9cf; }
+    .price { background: #1e1e21; border-color: #333338; }
+    .btn-secondary { background: #26262a; color: #ececec; border-color: #3a3a40; }
+    footer a, p a, li a { color: #8ab4f8; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">Live on Edge · v0.1.8</span>
+  <h1>YT Transcript Export: download YouTube transcripts as TXT, Markdown, SRT or VTT</h1>
+  <p class="sub">Open a YouTube video, click once, and the transcript lands on your device in the format you actually need — plain text for archives, Markdown for notes and AI tools, SRT or VTT for subtitles and editing. Everything is fetched and formatted inside your own browser: no account, no uploads, no analytics.</p>
+  <div class="links">
+    <a class="btn btn-primary" href="https://microsoftedge.microsoft.com/addons/detail/glplffbabkidmgboinalcdjelenheall">Get it on Edge</a>
+    <a class="btn btn-secondary" href="https://afdian.com/item/b1184b22e48c11f18ad052540025c377">Buy Pro ¥19.9</a>
+    <a class="btn btn-secondary" href="https://alapha888.github.io/yt-transcript-export-privacy/">Privacy</a>
+    <a class="btn btn-secondary" href="https://dev.to/alapha888/how-to-download-a-youtube-transcript-as-txt-srt-or-vtt-the-manual-ways-first-31j6">How-to guide</a>
+  </div>
+
+  <section>
+    <h2>How it works</h2>
+    <ol>
+      <li>Open the YouTube watch page (or playlist) whose subtitles you want.</li>
+      <li>Click the extension and pick a format: TXT, Markdown, SRT or VTT. The transcript is read from the video&rsquo;s own subtitle track inside your browser session and formatted on your device.</li>
+      <li>Copy the result, download it as a file, or send it to ChatGPT in one click — for summarizing a talk, quoting a lecture, or feeding your notes.</li>
+    </ol>
+    <p>Unlike transcript sites that ask you to paste a URL into someone else&rsquo;s server, YT Transcript Export has no server at all: nothing you export ever leaves your browser, and it reads only the YouTube page you export from.</p>
+  </section>
+
+  <section class="price">
+    <h2>Free and Pro</h2>
+    <p><strong>Free:</strong> single-video export in all four formats, copy or download, one-click send to ChatGPT, on Microsoft Edge.</p>
+    <p><strong>Pro:</strong> one-time ¥19.9 on Afdian (not a subscription) for playlist batch export (one ZIP, one file per video) and bilingual dual-language export. After payment, an activation key is sent through the Afdian order message; paste it into the extension to unlock Pro. The key is verified offline on your device — no network check, and the key is never transmitted anywhere.</p>
+  </section>
+
+  <section>
+    <h2>FAQ</h2>
+    <h3>Why not just copy from YouTube&rsquo;s transcript panel?</h3>
+    <p>You can, for one short video — the <a href="https://dev.to/alapha888/how-to-download-a-youtube-transcript-as-txt-srt-or-vtt-the-manual-ways-first-31j6">how-to guide</a> walks through the manual ways first. The panel gives you timestamped lines to select and clean up by hand, and no SRT/VTT at all; the extension produces a clean file in the format you picked, and Pro does a whole playlist at once.</p>
+    <h3>Is anything uploaded?</h3>
+    <p>No. There is no account, no analytics and no server. See the <a href="https://alapha888.github.io/yt-transcript-export-privacy/">privacy page</a> for exactly what is stored locally and why each permission is needed.</p>
+    <h3>Can it export a whole playlist or two languages at once?</h3>
+    <p>Yes — that is what Pro adds: playlist batch export as one ZIP with one file per video, and bilingual (dual-language) export, for a one-time ¥19.9.</p>
+    <h3>Is there a Chrome or Firefox version?</h3>
+    <p>Right now YT Transcript Export is on Microsoft Edge only. There is no Chrome Web Store or Firefox Add-ons listing yet; the <a href="https://alapha888.github.io/muse-plugins/">Muse Plugins hub</a> will say so if that changes.</p>
+  </section>
+
+  <section lang="zh-CN">
+    <h2>中文简介</h2>
+    <p>YT Transcript Export 是 Microsoft Edge 扩展：一键把当前打开的 YouTube 视频字幕下载为纯文本（TXT）、Markdown、SRT 或 VTT——TXT 适合存档，Markdown 适合笔记与 AI 工具，SRT/VTT 适合字幕与视频剪辑。字幕在你自己的浏览器会话内从 YouTube 读取、在本机格式化，没有账号、没有统计、没有服务器，不上传任何内容；结果可复制、可下载，也可一键发给 ChatGPT。</p>
+    <p>免费版支持单视频四种格式导出；Pro 为爱发电一次性 ¥19.9（非订阅），解锁播放列表批量导出（一个 ZIP、每视频一个文件）与双语导出，付款后激活码经爱发电订单私信发送、粘贴进扩展即可，校验在本地离线完成。目前仅上架 Edge，暂无 Chrome / Firefox 版。</p>
+  </section>
+
+  <footer>
+    <p>YT Transcript Export is one of seven local-first extensions on the <a href="https://alapha888.github.io/muse-plugins/">Muse Plugins hub</a>. This page counts visits with GoatCounter (no cookies, no personal data); the extension itself does no tracking. Page added Dec 7, 2026.</p>
+  </footer>
+</div>
+</body>
+</html>
