@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MD Publisher — Paste Markdown, formatted, into WeChat, Zhihu or Juejin (Edge)</title>
+<meta name="description" content="MD Publisher is a Microsoft Edge extension that turns one Markdown file into formatted rich text you can paste into WeChat Official Accounts, Zhihu or Juejin. Local-first: no account, no uploads. Free; Pro is a one-time ¥19.90.">
+<link rel="canonical" href="https://alapha888.github.io/muse-plugins/md-publisher.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MD Publisher — One Markdown file, formatted for WeChat, Zhihu and Juejin">
+<meta property="og:description" content="Write in Markdown once, paste beautifully formatted into WeChat, Zhihu or Juejin — no rework. Local-first Edge extension: no account, no uploads.">
+<meta property="og:url" content="https://alapha888.github.io/muse-plugins/md-publisher.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MD Publisher","applicationCategory":"BrowserApplication","operatingSystem":"Microsoft Edge","url":"https://microsoftedge.microsoft.com/addons/detail/md-%E6%8E%92%E7%89%88%E5%8A%A9%E6%89%8B/ggimifkpgpbnpempalpkmnnlplklgkdi","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"description":"Turn one Markdown file into formatted rich text for WeChat Official Accounts, Zhihu or Juejin. No account, no uploads."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Which platforms does it format for?","acceptedAnswer":{"@type":"Answer","text":"WeChat Official Accounts, Zhihu and Juejin — the three editors whose paste handling usually breaks Markdown formatting. You write once in Markdown and paste the formatted result into each."}},
+{"@type":"Question","name":"Is my article uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Your article content, editor settings, theme configuration and Pro key stay in your browser's local storage. Third-party resources such as an image host or formula-rendering CDN load only when you actively use those features."}},
+{"@type":"Question","name":"What is free, and what does Pro add?","acceptedAnswer":{"@type":"Answer","text":"The Markdown-to-formatted-paste flow is free on Edge. Pro is a one-time ¥19.90 payment on Afdian (not a subscription); the activation key is sent through the Afdian order message and verified locally, without network checks."}},
+{"@type":"Question","name":"Is there a Chrome or Firefox version?","acceptedAnswer":{"@type":"Answer","text":"Right now MD Publisher is published on Microsoft Edge only. There is no Chrome Web Store or Firefox Add-ons listing yet."}}
+]}
+</script>
+<script data-goatcounter="https://alapha888.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; background: #f7f7f8; color: #1c1c1e; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 56px; }
+  h1 { font-size: 30px; margin: 0 0 8px; }
+  .sub { color: #5f5f66; font-size: 17px; margin: 0 0 20px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 10px; background: #e3f5e9; color: #146c2e; margin-bottom: 14px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 28px; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 15px; border-radius: 8px; padding: 10px 16px; }
+  .btn-primary { background: #0b57d0; color: #fff; }
+  .btn-secondary { background: #f0f0f2; color: #1c1c1e; border: 1px solid #d9d9de; }
+  section { margin: 28px 0; }
+  h2 { font-size: 20px; margin: 0 0 8px; }
+  h3 { font-size: 16px; margin: 16px 0 2px; }
+  p, li { color: #3a3a3e; }
+  ol, ul { padding-left: 22px; }
+  .price { background: #fff; border: 1px solid #e3e3e6; border-radius: 12px; padding: 16px 18px; }
+  footer { margin-top: 36px; color: #5f5f66; font-size: 14px; }
+  footer a, p a, li a { color: #0b57d0; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #121214; color: #ececec; }
+    .sub, footer { color: #a9a9b0; }
+    p, li { color: #c9c9cf; }
+    .price { background: #1e1e21; border-color: #333338; }
+    .btn-secondary { background: #26262a; color: #ececec; border-color: #3a3a40; }
+    footer a, p a, li a { color: #8ab4f8; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">Live on Edge · v2.1.4</span>
+  <h1>MD Publisher: one Markdown file, formatted for WeChat, Zhihu and Juejin</h1>
+  <p class="sub">Write in Markdown once, then paste it beautifully formatted into a WeChat Official Account, Zhihu or Juejin — one click, no manual rework in each editor. Everything stays in your browser: no account, no uploads.</p>
+  <div class="links">
+    <a class="btn btn-primary" href="https://microsoftedge.microsoft.com/addons/detail/md-%E6%8E%92%E7%89%88%E5%8A%A9%E6%89%8B/ggimifkpgpbnpempalpkmnnlplklgkdi">Get it on Edge</a>
+    <a class="btn btn-secondary" href="https://afdian.com/item/53f63166bdb311f1aa515254001e7c00">Buy Pro ¥19.90</a>
+    <a class="btn btn-secondary" href="https://alapha888.github.io/md-publisher-extension/privacy.html">Privacy</a>
+    <a class="btn btn-secondary" href="https://dev.to/alapha888/how-to-publish-one-markdown-file-to-wechat-zhihu-and-juejin-the-manual-ways-first-1393">How-to guide</a>
+  </div>
+
+  <section>
+    <h2>How it works</h2>
+    <ol>
+      <li>Write or paste your article in Markdown in the extension&rsquo;s editor, with your theme settings kept locally.</li>
+      <li>Pick the target platform — WeChat, Zhihu or Juejin — and copy the formatted rich text.</li>
+      <li>Paste into that platform&rsquo;s editor. Headings, quotes, code and spacing arrive already formatted instead of as raw Markdown symbols.</li>
+    </ol>
+    <p>Your article never leaves the browser for formatting. Image-host or formula-rendering resources load only when you actively use those features.</p>
+  </section>
+
+  <section class="price">
+    <h2>Free and Pro</h2>
+    <p><strong>Free:</strong> the Markdown-to-formatted-paste flow for WeChat, Zhihu and Juejin, on Microsoft Edge.</p>
+    <p><strong>Pro:</strong> one-time ¥19.90 on Afdian (not a subscription). After payment, an activation key is sent through the Afdian order message; paste it into the extension to unlock Pro. The key is verified locally on your device.</p>
+  </section>
+
+  <section>
+    <h2>FAQ</h2>
+    <h3>Why not just paste Markdown directly?</h3>
+    <p>WeChat, Zhihu and Juejin editors don&rsquo;t render Markdown — pasted raw, your headings and code show up as literal symbols and you reformat by hand every time. MD Publisher converts locally first, so the paste lands formatted.</p>
+    <h3>Is my article uploaded?</h3>
+    <p>No. Article content, editor settings, theme configuration and the Pro key live in local storage only; see the <a href="https://alapha888.github.io/md-publisher-extension/privacy.html">privacy page</a>.</p>
+    <h3>Is there a Chrome or Firefox version?</h3>
+    <p>Right now MD Publisher is on Microsoft Edge only. There is no Chrome Web Store or Firefox Add-ons listing yet; the <a href="https://alapha888.github.io/muse-plugins/">Muse Plugins hub</a> will say so if that changes.</p>
+  </section>
+
+  <section lang="zh-CN">
+    <h2>中文简介</h2>
+    <p>MD 排版助手（MD Publisher）是 Microsoft Edge 扩展：一份 Markdown 写好后，一键转成排版好的富文本，粘贴到微信公众号、知乎或掘金，不用在每个编辑器里手动重排。文章内容、编辑器设置、主题配置与 Pro 激活码只存在浏览器本地，不收集、不上传；图床、公式渲染等第三方资源仅在你主动使用相关功能时加载。</p>
+    <p>免费版包含 Markdown 转排版粘贴的核心流程；Pro 为爱发电一次性 ¥19.90（非订阅），付款后激活码经爱发电订单私信发送、粘贴进扩展即可，校验在本地完成、不联网。目前仅上架 Edge，暂无 Chrome / Firefox 版。</p>
+  </section>
+
+  <footer>
+    <p>MD Publisher is one of seven local-first extensions on the <a href="https://alapha888.github.io/muse-plugins/">Muse Plugins hub</a>. This page counts visits with GoatCounter (no cookies, no personal data); the extension itself does no tracking. Page added Dec 6, 2026.</p>
+  </footer>
+</div>
+</body>
+</html>
