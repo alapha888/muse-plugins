@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edge 标签页关了怎么恢复？保存并还原浏览器会话（本地教程）</title>
+<meta name="description" content="Edge 窗口或标签页误关、浏览器崩溃后想找回几天前的研究窗口：用本地扩展 SessionSnap 自动快照、搜索并按原布局恢复，无账号、不上传。免费保留 14 天，Pro 一次性 ¥19.9 保留 365 天。">
+<link rel="canonical" href="https://alapha888.github.io/muse-plugins/edge-session-restore-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Edge 标签页关了怎么恢复：保存并还原浏览器会话">
+<meta property="og:description" content="自动快照、关闭标签记录与搜索：误关窗口或崩溃后，按原布局、合并或并入当前窗口恢复。全部本地，无账号不上传。">
+<meta property="og:url" content="https://alapha888.github.io/muse-plugins/edge-session-restore-guide.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HowTo","name":"在 Edge 保存并恢复浏览器会话","description":"用 Microsoft Edge 扩展 SessionSnap 自动快照打开的窗口，误关或崩溃后搜索快照并恢复，全部数据保存在浏览器本地。","step":[{"@type":"HowToStep","name":"安装扩展","text":"在 Microsoft Edge 商店安装 SessionSnap。"},{"@type":"HowToStep","name":"选择快照间隔","text":"选择 15 分钟到 2 小时的自动快照间隔；浏览器启动时也会快照一次，也可随时手动快照。"},{"@type":"HowToStep","name":"搜索要找回的会话","text":"按标题或网址搜索历史快照与最近关闭标签记录。"},{"@type":"HowToStep","name":"选择恢复方式","text":"按原窗口布局恢复、合并到一个窗口，或并入当前窗口；标签组与固定标签一并还原。"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"浏览器自带的恢复不够吗？","acceptedAnswer":{"@type":"Answer","text":"自带恢复主要记住最近一次会话。SessionSnap 保留可搜索的历史快照，几天前的研究窗口也能找回；最近关闭的 50 个标签保留 30 天。"}},
+{"@type":"Question","name":"标签页会被上传吗？","acceptedAnswer":{"@type":"Answer","text":"不会。没有账号、没有统计、没有服务器，扩展不发网络请求，也不读取页面内容；快照、设置与激活码只存在浏览器本地。"}},
+{"@type":"Question","name":"免费版和 Pro 有什么区别？","acceptedAnswer":{"@type":"Answer","text":"免费版快照保留 14 天，含自动与手动快照、三种恢复、关闭记录、搜索和导入导出。Pro 为爱发电一次性 ¥19.9（非订阅），保留延长到 365 天并增加每日备份文件，激活码离线校验。"}},
+{"@type":"Question","name":"有 Chrome 或 Firefox 版吗？","acceptedAnswer":{"@type":"Answer","text":"目前仅上架 Microsoft Edge，暂无 Chrome 应用商店或 Firefox Add-ons 版本。"}}
+]}
+</script>
+<script data-goatcounter="https://alapha888.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; background: #f7f7f8; color: #1c1c1e; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 56px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .sub { color: #5f5f66; font-size: 17px; margin: 0 0 20px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 10px; background: #e3f5e9; color: #146c2e; margin-bottom: 14px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 28px; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 15px; border-radius: 8px; padding: 10px 16px; }
+  .btn-primary { background: #0b57d0; color: #fff; }
+  .btn-secondary { background: #f0f0f2; color: #1c1c1e; border: 1px solid #d9d9de; }
+  section { margin: 28px 0; }
+  h2 { font-size: 20px; margin: 0 0 8px; }
+  h3 { font-size: 16px; margin: 16px 0 2px; }
+  p, li { color: #3a3a3e; }
+  ol, ul { padding-left: 22px; }
+  footer { margin-top: 36px; color: #5f5f66; font-size: 14px; }
+  footer a, p a, li a { color: #0b57d0; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #121214; color: #ececec; }
+    .sub, footer { color: #a9a9b0; }
+    p, li { color: #c9c9cf; }
+    .btn-secondary { background: #26262a; color: #ececec; border-color: #3a3a40; }
+    footer a, p a, li a { color: #8ab4f8; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">教程 · 本地会话管理</span>
+  <h1>Edge 标签页关了怎么恢复？保存并还原浏览器会话</h1>
+  <p class="sub">误关一个窗口、浏览器崩溃、或者重启后只剩空白页——浏览器自带恢复通常只记得最近一次会话，几天前那组查资料的标签就找不回来了。下面这条本地路线提前留底：自动快照打开的窗口，需要时按标题或网址搜出来恢复，无账号、不上传。</p>
+  <div class="links">
+    <a class="btn btn-primary" href="https://microsoftedge.microsoft.com/addons/detail/bcikbamcmjeogcpedknmhdhhkjbohpca">在 Edge 商店安装 SessionSnap</a>
+    <a class="btn btn-secondary" href="https://alapha888.github.io/muse-plugins/session-snap.html">SessionSnap 产品页</a>
+  </div>
+  <section><h2>步骤</h2><ol>
+    <li><strong>安装扩展。</strong>在 Microsoft Edge 商店安装 <a href="https://alapha888.github.io/muse-plugins/session-snap.html">SessionSnap</a>（目前仅 Edge 版）。</li>
+    <li><strong>选快照间隔。</strong>自动快照间隔可选 15 分钟到 2 小时；浏览器启动时也会快照一次，重要窗口开好后也可手动快照。</li>
+    <li><strong>误关后先搜。</strong>单个标签误关，看最近关闭记录（保留最近 50 个、30 天，一键重开）；整组窗口不见了，按标题或网址搜索历史快照。</li>
+    <li><strong>选恢复方式。</strong>按原窗口布局恢复、合并到一个窗口、或并入当前窗口；标签组与固定标签会一并还原。</li>
+  </ol></section>
+  <section><h2>和浏览器自带恢复、云同步的区别</h2>
+  <p>自带恢复适合「刚关掉、马上找回」；它不保留可搜索的历史。云同步能跨设备，但标签记录要经过账号与服务器。SessionSnap 取中间路线：历史快照只存在本机浏览器里，可搜索、可导出 JSON 备份，也能导入 Session Buddy / OneTab 的 JSON 导出迁移过来；代价是没有跨设备同步，这是设计取舍，不是漏做。</p>
+  <p>边界也要说清：浏览器内部页（设置页、扩展页）扩展无法重新打开，会从快照中剔除；安装扩展之前关闭的标签不在关闭记录里。</p></section>
+  <section><h2>免费与 Pro</h2>
+  <p>免费版快照保留 14 天，含自动与手动快照、三种恢复方式、关闭标签记录、搜索与导入导出。Pro 为爱发电一次性 ¥19.9（非订阅），保留延长到 365 天并增加每日备份文件；付款后激活码经爱发电订单私信发送，粘贴进扩展即可，校验在设备上离线完成。细则见 <a href="https://alapha888.github.io/muse-plugins/session-snap.html">产品页</a> 与 <a href="https://alapha888.github.io/session-snap-privacy/">隐私页</a>。</p></section>
+  <section><h2>常见问题</h2>
+  <h3>标签页会被上传吗？</h3><p>不会。没有账号、没有统计、没有服务器，扩展不发任何网络请求，也不读取页面内容。</p>
+  <h3>有 Chrome / Firefox 版吗？</h3><p>目前仅上架 Microsoft Edge，暂无 Chrome 应用商店或 Firefox Add-ons 版本；有变化会在 <a href="https://alapha888.github.io/muse-plugins/">Muse Plugins 合集页</a> 说明。</p></section>
+  <section lang="en"><h2>English summary</h2>
+  <p>To recover Edge windows beyond the browser&rsquo;s last-session restore: install SessionSnap, pick an automatic snapshot interval (15 minutes to 2 hours, plus a startup snapshot and manual snapshots), then search past snapshots or the recently-closed log (last 50 tabs, 30 days) by title or URL and restore to the original layout, merged into one window, or into your current window, with tab groups and pinned tabs recreated. Everything stays local — no account, no uploads, no network requests — so there is no cross-device sync. Free keeps snapshots 14 days; Pro is a one-time ¥19.9 for 365 days plus a daily backup file, activated offline. Edge only for now.</p></section>
+  <footer><p>SessionSnap 是 <a href="https://alapha888.github.io/muse-plugins/">Muse Plugins</a> 七款本地优先扩展之一。本页用 GoatCounter 计数（无 cookie、无个人数据），扩展本身不做跟踪。页面发布于 2026 年 12 月 7 日。</p></footer>
+</div>
+</body>
+</html>
