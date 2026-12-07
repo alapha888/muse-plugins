@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatGPT / Claude / Gemini 对话怎么导出 Markdown、Word 或 PDF（本地教程）</title>
+<meta name="description" content="把一条 ChatGPT、Claude 或 Gemini 对话导出为干净的 Markdown、纯文本、Word，或经打印视图导出 PDF：用 Edge 扩展 ConvoExport 在浏览器本地转换，无账号、不上传、不发网络请求。免费每天 3 次，Pro 一次性 ¥19.9。">
+<link rel="canonical" href="https://alapha888.github.io/muse-plugins/chatgpt-conversation-export-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ChatGPT / Claude / Gemini 对话导出 Markdown、Word 或 PDF">
+<meta property="og:description" content="本地转换、无账号、不上传：一次导出一条对话，保留回合结构，存为 Markdown / 文本 / Word / 打印 PDF。">
+<meta property="og:url" content="https://alapha888.github.io/muse-plugins/chatgpt-conversation-export-guide.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HowTo","name":"导出 ChatGPT、Claude 或 Gemini 对话为 Markdown、Word 或 PDF","description":"用 Microsoft Edge 扩展 ConvoExport 把当前打开的一条 ChatGPT、Claude 或 Gemini 对话在浏览器本地导出为 Markdown、纯文本、Word，或经打印视图导出 PDF。","step":[{"@type":"HowToStep","name":"安装扩展","text":"在 Microsoft Edge 商店安装 ConvoExport。"},{"@type":"HowToStep","name":"打开对话","text":"打开要保存的那条 ChatGPT、Claude 或 Gemini 对话，等页面加载完成。"},{"@type":"HowToStep","name":"选择格式导出","text":"点击 ConvoExport 图标，选择 Markdown、纯文本、Word 或打印/PDF。"},{"@type":"HowToStep","name":"保存文件","text":"文件在本机生成，经浏览器下载功能保存到你的设备；对话内容不上传、不存储。"},{"@type":"HowToStep","name":"放进笔记或分享","text":"Markdown 可放进 Obsidian 等笔记仓库继续整理，Word 或 PDF 适合直接发给别人。"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"对话内容会被上传吗？","acceptedAnswer":{"@type":"Answer","text":"不会。ConvoExport 没有账号、没有统计、没有服务器，不发起任何网络请求。对话只在你的浏览器里被读取、在本机转换成文件，点击导出时经浏览器下载功能保存；扩展只在本地保存自己的设置，不保存对话内容。"}},
+{"@type":"Question","name":"能一次导出全部聊天记录吗？","acceptedAnswer":{"@type":"Answer","text":"不能，它一次只导出当前打开的一条对话。这是刻意的设计：它只读取你要求导出的那个页面，不批量抓取整个账号历史。"}},
+{"@type":"Question","name":"为什么不直接复制粘贴？","acceptedAnswer":{"@type":"Answer","text":"手动复制长对话容易丢回合结构——谁说了什么、代码块和标题从哪里开始——还会带进页面杂项。导出工具按对话结构读取，写出的文件回合顺序完整、版式干净。"}},
+{"@type":"Question","name":"免费版和 Pro 有什么区别？","acceptedAnswer":{"@type":"Answer","text":"免费版每天 3 次导出，全部格式可用。Pro 为爱发电一次性 ¥19.9（非订阅），解锁无限次导出；激活码经订单私信发送，在设备上离线校验、不联网。"}},
+{"@type":"Question","name":"有 Chrome 或 Firefox 版吗？","acceptedAnswer":{"@type":"Answer","text":"目前仅上架 Microsoft Edge，暂无 Chrome 应用商店或 Firefox Add-ons 版本。"}}
+]}
+</script>
+<script data-goatcounter="https://alapha888.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; background: #f7f7f8; color: #1c1c1e; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 56px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .sub { color: #5f5f66; font-size: 17px; margin: 0 0 20px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 10px; background: #e3f5e9; color: #146c2e; margin-bottom: 14px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 28px; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 15px; border-radius: 8px; padding: 10px 16px; }
+  .btn-primary { background: #0b57d0; color: #fff; }
+  .btn-secondary { background: #f0f0f2; color: #1c1c1e; border: 1px solid #d9d9de; }
+  section { margin: 28px 0; }
+  h2 { font-size: 20px; margin: 0 0 8px; }
+  h3 { font-size: 16px; margin: 16px 0 2px; }
+  p, li { color: #3a3a3e; }
+  ol, ul { padding-left: 22px; }
+  footer { margin-top: 36px; color: #5f5f66; font-size: 14px; }
+  footer a, p a, li a { color: #0b57d0; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #121214; color: #ececec; }
+    .sub, footer { color: #a9a9b0; }
+    p, li { color: #c9c9cf; }
+    .btn-secondary { background: #26262a; color: #ececec; border-color: #3a3a40; }
+    footer a, p a, li a { color: #8ab4f8; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">教程 · 本地导出</span>
+  <h1>ChatGPT / Claude / Gemini 对话怎么导出 Markdown、Word 或 PDF</h1>
+  <p class="sub">聊出一条有价值的对话，想存进笔记或发给同事，手动复制又丢回合结构、还带页面杂项。下面这条本地路线一次导出当前打开的一条对话，保留谁说了什么的顺序，存为 Markdown、纯文本、Word，或经打印视图导出 PDF——无账号、不上传，扩展不发任何网络请求。</p>
+  <div class="links">
+    <a class="btn btn-primary" href="https://microsoftedge.microsoft.com/addons/detail/akkapiafnelednmcejjeihoggdccbhle">在 Edge 商店安装 ConvoExport</a>
+    <a class="btn btn-secondary" href="https://alapha888.github.io/muse-plugins/convo-export.html">ConvoExport 产品页</a>
+  </div>
+
+  <section>
+    <h2>步骤</h2>
+    <ol>
+      <li><strong>安装扩展。</strong>在 Microsoft Edge 商店安装 <a href="https://alapha888.github.io/muse-plugins/convo-export.html">ConvoExport</a>（目前仅 Edge 版）。</li>
+      <li><strong>打开对话。</strong>打开要保存的那条 ChatGPT、Claude 或 Gemini 对话，等页面加载完成再导出，长对话尤其要等它渲染完。</li>
+      <li><strong>选择格式。</strong>点击 ConvoExport 图标，选 Markdown、纯文本、Word，或打印/PDF。Markdown 适合放进 Obsidian 等笔记仓库，Word 和 PDF 适合直接分享。</li>
+      <li><strong>保存文件。</strong>文件在你的设备上生成，经浏览器下载功能保存。对话内容不上传、不被扩展存储；扩展只在本地保存自己的设置（格式与文件名偏好、当日剩余免费次数、激活后的 Pro 密钥）。</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>为什么用本地导出</h2>
+    <ul>
+      <li><strong>不上传：</strong>没有账号、没有统计、没有服务器，扩展不发起任何网络请求，包括 Pro 激活校验也在本地离线完成。</li>
+      <li><strong>结构完整：</strong>按对话回合读取并写出文件，代码块、标题与先后顺序都在，不像复制粘贴那样散架。</li>
+      <li><strong>范围克制：</strong>一次只导出你打开的这一条，不批量抓取整个账号历史——它只读你让它读的页面。</li>
+    </ul>
+    <p>一个实际提醒：页面刚打开、对话还没渲染完时就导出，可能读到不完整的回合。等页面静下来再点导出，结果最稳。</p>
+  </section>
+
+  <section>
+    <h2>免费与 Pro</h2>
+    <p>免费版每天 3 次导出，全部格式可用，偶尔存一条对话够用。Pro 为爱发电一次性 ¥19.9（非订阅），解锁无限次导出；付款后激活码经爱发电订单私信发送，粘贴进扩展即可，校验在设备上离线完成。细则与隐私说明见 <a href="https://alapha888.github.io/muse-plugins/convo-export.html">产品页</a> 和 <a href="https://alapha888.github.io/convo-export-privacy/">隐私页</a>。</p>
+  </section>
+
+  <section>
+    <h2>常见问题</h2>
+    <h3>能导出分享链接里的对话吗？</h3>
+    <p>能打开的对话页面就可以导出，包括分享页；导出的仍是当前页面里这一条。</p>
+    <h3>有 Chrome / Firefox 版吗？</h3>
+    <p>目前仅上架 Microsoft Edge，暂无 Chrome 应用商店或 Firefox Add-ons 版本；有变化会在 <a href="https://alapha888.github.io/muse-plugins/">Muse Plugins 合集页</a> 说明。</p>
+  </section>
+
+  <section lang="en">
+    <h2>English summary</h2>
+    <p>To export a ChatGPT, Claude or Gemini conversation as Markdown, Word or PDF: install the ConvoExport Edge extension, open the conversation you want to keep and let the page finish loading, click the extension icon, and pick Markdown, plain text, Word, or print/PDF. The file is generated on your device and saved through the browser&rsquo;s download function, with turn structure intact. There is no account, no analytics and no server, and the extension makes no network requests at all; it exports one conversation at a time rather than bulk-downloading an account history. Free allows 3 exports a day in all formats; Pro is a one-time ¥19.9 for unlimited exports, activated offline. Edge only for now.</p>
+  </section>
+
+  <footer>
+    <p>ConvoExport 是 <a href="https://alapha888.github.io/muse-plugins/">Muse Plugins</a> 七款本地优先扩展之一。本页用 GoatCounter 计数（无 cookie、无个人数据），扩展本身不做跟踪。页面发布于 2026 年 12 月 7 日。</p>
+  </footer>
+</div>
+</body>
+</html>
