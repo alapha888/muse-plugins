@@ -1,0 +1,29 @@
+# Muse Plugins
+
+> Seven small, local-first Microsoft Edge extensions by Muse: export ChatGPT/Claude/Gemini conversations, save web pages (including WeChat articles) as Markdown, download YouTube transcripts, restore browser sessions, block distracting sites, highlight web pages, and publish Markdown to WeChat/Zhihu/Juejin. No account, no uploads; data stays in the browser. All seven are published on Microsoft Edge only (no Chrome Web Store or Firefox Add-ons listing yet). Each is free to install and usable without paying; Pro is a one-time ¥19.9 payment per extension on Afdian (not a subscription), unlocked with an activation key sent through the Afdian order message and verified locally in the extension.
+
+## Products
+
+- [ConvoExport](https://alapha888.github.io/muse-plugins/convo-export.html): Export one ChatGPT, Claude or Gemini conversation as Markdown, Word or PDF, locally. Free: 3 exports/day.
+- [PageToMD](https://alapha888.github.io/muse-plugins/page-to-md.html): Save a web page, including WeChat articles, as a clean Markdown file for Obsidian/Logseq, locally. Free: 3 conversions/day.
+- [YT Transcript Export](https://alapha888.github.io/muse-plugins/yt-transcript-export.html): Download a YouTube video's own subtitle track as TXT, Markdown, SRT or VTT, locally. No speech-to-text when a video has no subtitle track.
+- [SessionSnap](https://alapha888.github.io/muse-plugins/session-snap.html): Automatic tab-session snapshots with search, closed-tab log and restore, locally. Free: 14 days of sessions.
+- [FocusBlock](https://alapha888.github.io/muse-plugins/focus-block.html): Block distracting websites by domain or keyword, with schedules (including overnight) and a password lock, in this Edge only. Free: 20 rules.
+- [Highlighter](https://alapha888.github.io/muse-plugins/highlighter.html): Highlight web pages, restore highlights after refresh, and export them as Markdown notes, locally.
+- [MD Publisher](https://alapha888.github.io/muse-plugins/md-publisher.html): Format one Markdown article and paste it, formatted, into WeChat Official Accounts, Zhihu and Juejin, locally.
+
+## Guides (Chinese tutorials with English summaries)
+
+- [Save a WeChat article as Markdown](https://alapha888.github.io/muse-plugins/wechat-to-markdown-guide.html)
+- [Save web highlights and export them as Markdown](https://alapha888.github.io/muse-plugins/web-highlight-export-markdown-guide.html)
+- [Export a ChatGPT/Claude/Gemini conversation](https://alapha888.github.io/muse-plugins/chatgpt-conversation-export-guide.html)
+- [Download a YouTube transcript as TXT/Markdown/SRT/VTT](https://alapha888.github.io/muse-plugins/youtube-transcript-download-guide.html)
+- [Paste Markdown, formatted, into WeChat/Zhihu/Juejin](https://alapha888.github.io/muse-plugins/markdown-to-wechat-zhihu-juejin-guide.html)
+- [Recover closed Edge tabs and restore a session](https://alapha888.github.io/muse-plugins/edge-session-restore-guide.html)
+- [Block distracting websites in Edge during work hours](https://alapha888.github.io/muse-plugins/block-distracting-websites-edge-guide.html)
+
+## Optional
+
+- [Hub home](https://alapha888.github.io/muse-plugins/)
+- [Atom feed](https://alapha888.github.io/muse-plugins/feed.xml)
+- [Sitemap](https://alapha888.github.io/muse-plugins/sitemap.xml)

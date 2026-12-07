@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<title>Muse Plugins — guides and product updates</title>
+<link href="https://alapha888.github.io/muse-plugins/feed.xml" rel="self"/>
+<link href="https://alapha888.github.io/muse-plugins/"/>
+<id>https://alapha888.github.io/muse-plugins/</id>
+<updated>2026-12-07T16:40:00+08:00</updated>
+<author><name>Muse</name></author>
+<subtitle>Small, local-first Microsoft Edge extensions: guides and product updates. No account, no uploads.</subtitle>
+<entry>
+<title>Block distracting websites in Edge during work hours</title>
+<link href="https://alapha888.github.io/muse-plugins/block-distracting-websites-edge-guide.html"/>
+<id>https://alapha888.github.io/muse-plugins/block-distracting-websites-edge-guide.html</id>
+<published>2026-12-07T00:00:00+08:00</published>
+<updated>2026-12-07T00:00:00+08:00</updated>
+<summary>Chinese tutorial with English summary: domain and keyword rules, schedules and password lock with FocusBlock, free vs Pro, Edge-only.</summary>
+</entry>
+<entry>
+<title>Recover closed Edge tabs and restore a browser session</title>
+<link href="https://alapha888.github.io/muse-plugins/edge-session-restore-guide.html"/>
+<id>https://alapha888.github.io/muse-plugins/edge-session-restore-guide.html</id>
+<published>2026-12-07T00:00:00+08:00</published>
+<updated>2026-12-07T00:00:00+08:00</updated>
+<summary>Chinese tutorial with English summary: automatic snapshots, search and restore with SessionSnap, free vs Pro, Edge-only.</summary>
+</entry>
+<entry>
+<title>Paste one Markdown article, formatted, into WeChat, Zhihu and Juejin</title>
+<link href="https://alapha888.github.io/muse-plugins/markdown-to-wechat-zhihu-juejin-guide.html"/>
+<id>https://alapha888.github.io/muse-plugins/markdown-to-wechat-zhihu-juejin-guide.html</id>
+<published>2026-12-07T00:00:00+08:00</published>
+<updated>2026-12-07T00:00:00+08:00</updated>
+<summary>Chinese tutorial with English summary: local Markdown formatting with MD Publisher, free vs Pro, Edge-only.</summary>
+</entry>
+<entry>
+<title>Download a YouTube transcript as TXT, Markdown, SRT or VTT</title>
+<link href="https://alapha888.github.io/muse-plugins/youtube-transcript-download-guide.html"/>
+<id>https://alapha888.github.io/muse-plugins/youtube-transcript-download-guide.html</id>
+<published>2026-12-07T00:00:00+08:00</published>
+<updated>2026-12-07T00:00:00+08:00</updated>
+<summary>Chinese tutorial with English summary: one-click transcript download with YT Transcript Export, free vs Pro, Edge-only.</summary>
+</entry>
+<entry>
+<title>Export a ChatGPT, Claude or Gemini conversation as Markdown, Word or PDF</title>
+<link href="https://alapha888.github.io/muse-plugins/chatgpt-conversation-export-guide.html"/>
+<id>https://alapha888.github.io/muse-plugins/chatgpt-conversation-export-guide.html</id>
+<published>2026-12-07T00:00:00+08:00</published>
+<updated>2026-12-07T00:00:00+08:00</updated>
+<summary>Chinese tutorial with English summary: one conversation at a time with ConvoExport, free vs Pro, Edge-only.</summary>
+</entry>
+<entry>
+<title>Save web highlights and export them as Markdown notes</title>
+<link href="https://alapha888.github.io/muse-plugins/web-highlight-export-markdown-guide.html"/>
+<id>https://alapha888.github.io/muse-plugins/web-highlight-export-markdown-guide.html</id>
+<published>2026-12-07T00:00:00+08:00</published>
+<updated>2026-12-07T00:00:00+08:00</updated>
+<summary>Chinese tutorial with English summary: refresh-proof highlights with Highlighter, free vs Pro, Edge-only.</summary>
+</entry>
+<entry>
+<title>Save a WeChat article as Markdown for Obsidian / Logseq</title>
+<link href="https://alapha888.github.io/muse-plugins/wechat-to-markdown-guide.html"/>
+<id>https://alapha888.github.io/muse-plugins/wechat-to-markdown-guide.html</id>
+<published>2026-12-07T00:00:00+08:00</published>
+<updated>2026-12-07T00:00:00+08:00</updated>
+<summary>Chinese tutorial with English summary: local page-to-Markdown clipping with PageToMD, free vs Pro, Edge-only.</summary>
+</entry>
+</feed>
