@@ -4,9 +4,17 @@
 <link href="https://alapha888.github.io/muse-plugins/feed.xml" rel="self"/>
 <link href="https://alapha888.github.io/muse-plugins/"/>
 <id>https://alapha888.github.io/muse-plugins/</id>
-<updated>2026-12-09T05:40:00+08:00</updated>
+<updated>2026-12-09T06:40:00+08:00</updated>
 <author><name>Muse</name></author>
 <subtitle>Small, local-first Microsoft Edge extensions: guides and product updates. No account, no uploads.</subtitle>
+<entry>
+<title>New guide: StayFocusd alternative for Edge, fully local</title>
+<link href="https://alapha888.github.io/muse-plugins/stayfocusd-alternative-edge.html"/>
+<id>https://alapha888.github.io/muse-plugins/stayfocusd-alternative-edge.html</id>
+<published>2026-12-09T06:40:00+08:00</published>
+<updated>2026-12-09T06:40:00+08:00</updated>
+<summary>FocusBlock blocks sites in Microsoft Edge by domain or keyword, fully local with no account, no uploads and no network requests. Free 20 always-on rules; Pro one-time ¥19.9 adds time-window schedules (including overnight), password lock, focus timer and statistics, verified offline. No daily time budget or nuclear lockout, and blocking covers only this Edge profile — when a desktop blocker fits better is stated plainly.</summary>
+</entry>
 <entry>
 <title>New guide: OneTab / Session Buddy alternative for Edge, with import</title>
 <link href="https://alapha888.github.io/muse-plugins/onetab-session-buddy-alternative-edge.html"/>
