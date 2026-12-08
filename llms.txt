@@ -37,3 +37,4 @@
 - [Hub home](https://alapha888.github.io/muse-plugins/)
 - [Atom feed](https://alapha888.github.io/muse-plugins/feed.xml)
 - [Sitemap](https://alapha888.github.io/muse-plugins/sitemap.xml)
+- [Pocket alternative for keepers: save the article itself as Markdown](https://alapha888.github.io/muse-plugins/pocket-alternative-save-articles-markdown.html): Pocket shut down in 2025; PageToMD is for keepers, not a reading queue — local page-to-Markdown, free tier, one-time Pro, Edge-only.

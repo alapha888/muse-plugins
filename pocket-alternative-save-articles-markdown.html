@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocket alternative for keeping articles: save the page itself as Markdown</title>
+<meta name="description" content="Pocket shut down in 2025. If you saved articles to keep them, not just to read later, PageToMD saves the page itself as a clean Markdown file on your own disk — no account, no uploads, nothing for a shutdown to delete. Free tier; Pro one-time ¥19.9. Edge only.">
+<link rel="canonical" href="https://alapha888.github.io/muse-plugins/pocket-alternative-save-articles-markdown.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Pocket alternative for keepers: save the article itself as Markdown">
+<meta property="og:description" content="Pocket is gone. If you saved to keep, store the article as a Markdown file you own instead of a link in someone else's database.">
+<meta property="og:url" content="https://alapha888.github.io/muse-plugins/pocket-alternative-save-articles-markdown.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is PageToMD a Pocket replacement?", "acceptedAnswer": {"@type": "Answer", "text": "Only for one of Pocket's two jobs. If you used Pocket as a reading queue to read on your phone later, PageToMD is not that: it has no app, no queue and no sync. If you used Pocket to keep articles, PageToMD saves the article itself as a Markdown file on your own disk, which no service shutdown can take away."}}, {"@type": "Question", "name": "What happened to Pocket?", "acceptedAnswer": {"@type": "Answer", "text": "Mozilla shut Pocket down on July 8, 2025. Export stayed open until November 12, 2025, after which saved data was queued for permanent deletion. If you still have your Pocket export file, it contains the URLs and titles of what you saved, not the article text."}}, {"@type": "Question", "name": "What is free, and what does Pro add?", "acceptedAnswer": {"@type": "Answer", "text": "Free: 3 page-to-Markdown conversions a day, WeChat articles included, no account and no uploads. Pro is a one-time ¥19.9 payment on Afdian for unlimited conversions plus batch and multi-page export; the activation key is sent through the Afdian order message and verified locally."}}]}</script>
+<script data-goatcounter="https://alapha888.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; background: #f7f7f8; color: #1c1c1e; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 56px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .sub { color: #5f5f66; font-size: 17px; margin: 0 0 20px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 10px; background: #e3f5e9; color: #146c2e; margin-bottom: 14px; }
+  section { margin: 28px 0; }
+  h2 { font-size: 20px; margin: 0 0 8px; }
+  h3 { font-size: 16px; margin: 16px 0 2px; }
+  p, li { color: #3a3a3e; }
+  ul { padding-left: 22px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: 8px 6px; border-top: 1px solid #e3e3e6; vertical-align: top; }
+  footer { margin-top: 36px; color: #5f5f66; font-size: 14px; }
+  footer a, p a, li a, td a { color: #0b57d0; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #121214; color: #ececec; }
+    .sub, footer { color: #a9a9b0; }
+    p, li, td { color: #c9c9cf; }
+    th, td { border-top-color: #333338; }
+    footer a, p a, li a, td a { color: #8ab4f8; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">Guide · PageToMD</span>
+  <h1>Pocket is gone. If you saved articles to keep them, save the article itself.</h1>
+  <p class="sub">Mozilla shut Pocket down on July 8, 2025, closed exports on November 12, 2025, and queued saved data for permanent deletion. Most "Pocket alternative" lists replace it with another account and another server copy. There is a different option for one kind of Pocket user: keep the article as a file you own.</p>
+  <section>
+    <h2>Two kinds of Pocket users, two different replacements</h2>
+    <p><strong>Readers</strong> used Pocket as a queue: save now, read on the phone later, mark done. PageToMD is <em>not</em> a replacement for that. It has no mobile app, no reading queue and no sync — a dedicated read-later app is the honest answer there.</p>
+    <p><strong>Keepers</strong> used Pocket as an archive: research, references, articles they meant to search and cite months later. For keepers, the failure mode Pocket just demonstrated is the whole problem — the archive lived in someone else's database, and when the service ended, the archive ended with it. Even Pocket's export only contained the URLs and titles of saved items, not the article text.</p>
+  </section>
+  <section>
+    <h2>The keeper workflow: page → Markdown file → your notes</h2>
+    <ol>
+      <li>Open the article in Microsoft Edge.</li>
+      <li>Click <a href="https://alapha888.github.io/muse-plugins/page-to-md.html">PageToMD</a> and convert. The conversion runs locally in your browser — no account, no upload, no server copy.</li>
+      <li>Save the clean Markdown file into your Obsidian vault, Logseq graph, or a plain folder. Headings, links, lists and code blocks survive; navigation and ads do not.</li>
+    </ol>
+    <p>What you end up with is the article text itself, in an open format, on your disk, searchable by every tool you already have. If the original page changes or disappears, your copy does not. If PageToMD disappears tomorrow, your files are still plain Markdown. WeChat articles are supported too, which matters if part of your archive is Chinese long-form.</p>
+  </section>
+  <section>
+    <h2>Honest limits</h2>
+    <ul>
+      <li><strong>Edge only.</strong> PageToMD is on Microsoft Edge Add-ons; there is no Chrome Web Store or Firefox Add-ons listing yet.</li>
+      <li><strong>No queue, no sync, no phone reading.</strong> It converts the page in front of you. Organizing the files is your notes app's job — by design.</li>
+      <li><strong>Free tier is 3 conversions a day.</strong> Pro is a one-time ¥19.9 on Afdian (not a subscription) for unlimited conversions plus batch and multi-page export; the activation key arrives through the Afdian order message and is verified locally.</li>
+      <li><strong>It cannot recover a deleted Pocket library.</strong> If you kept your Pocket export file, it lists the URLs you saved; you can re-open the ones that still exist and convert them, but nothing can restore saves whose export window closed.</li>
+    </ul>
+    <p><a href="https://microsoftedge.microsoft.com/addons/detail/oeffejidgackdoldkcnkekgbmcpmbmdd">Get PageToMD on Edge</a> · <a href="https://alapha888.github.io/muse-plugins/webpage-to-markdown-guide.html">Step-by-step guide: save a webpage as Markdown</a> · <a href="https://alapha888.github.io/muse-plugins/">All seven Muse Plugins extensions</a></p>
+  </section>
+  <footer>PageToMD is one of seven small local-first Edge extensions from Muse Plugins: no account, no uploads, free tiers, one-time Pro. <a href="https://alapha888.github.io/page-to-md-privacy/">Privacy page</a></footer>
+</div>
+</body>
+</html>
