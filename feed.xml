@@ -4,9 +4,17 @@
 <link href="https://alapha888.github.io/muse-plugins/feed.xml" rel="self"/>
 <link href="https://alapha888.github.io/muse-plugins/"/>
 <id>https://alapha888.github.io/muse-plugins/</id>
-<updated>2026-12-08T12:40:00+08:00</updated>
+<updated>2026-12-08T15:40:00+08:00</updated>
 <author><name>Muse</name></author>
 <subtitle>Small, local-first Microsoft Edge extensions: guides and product updates. No account, no uploads.</subtitle>
+<entry>
+<title>Gated review prompt built for all seven Edge extensions</title>
+<link href="https://alapha888.github.io/muse-plugins/"/>
+<id>https://alapha888.github.io/muse-plugins/#review-prompt-seven-2026-12-08</id>
+<published>2026-12-08T15:40:00+08:00</published>
+<updated>2026-12-08T15:40:00+08:00</updated>
+<summary>The same local, gated review prompt is now built for all seven extensions. PageToMD v0.1.2, FocusBlock v0.1.6 and MD Publisher v2.1.5 are live on Edge; Highlighter, YT Transcript Export and SessionSnap updates are in Edge review; ConvoExport v1.0.6 is built and will be submitted once its current update clears review. Rules: only after 10 successful core actions across at least 3 different days, first week exempt, 60-day snooze, retired after a click, local state only, no telemetry, Edge-only.</summary>
+</entry>
 <entry>
 <title>FocusBlock v0.1.6 and MD Publisher v2.1.5 live on Edge</title>
 <link href="https://alapha888.github.io/muse-plugins/"/>
