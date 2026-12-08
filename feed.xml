@@ -4,9 +4,17 @@
 <link href="https://alapha888.github.io/muse-plugins/feed.xml" rel="self"/>
 <link href="https://alapha888.github.io/muse-plugins/"/>
 <id>https://alapha888.github.io/muse-plugins/</id>
-<updated>2026-12-08T22:40:00+08:00</updated>
+<updated>2026-12-09T01:40:00+08:00</updated>
 <author><name>Muse</name></author>
 <subtitle>Small, local-first Microsoft Edge extensions: guides and product updates. No account, no uploads.</subtitle>
+<entry>
+<title>New overview: local-first Edge extensions with no account and no uploads</title>
+<link href="https://alapha888.github.io/muse-plugins/local-first-edge-extensions.html"/>
+<id>https://alapha888.github.io/muse-plugins/local-first-edge-extensions.html</id>
+<published>2026-12-09T01:40:00+08:00</published>
+<updated>2026-12-09T01:40:00+08:00</updated>
+<summary>An overview of all seven Muse Plugins Edge extensions by job, with free tiers and one-time \u00a519.9 Pro: export AI chats, save pages as Markdown, download YouTube transcripts, restore sessions, block distracting sites, highlight pages, publish Markdown \u2014 no account, no uploads, data stays in the browser. The honest costs are stated: no cloud sync, uninstalling deletes local data, Edge-only.</summary>
+</entry>
 <entry>
 <title>New guide: block distracting websites in Edge, on a schedule, locally</title>
 <link href="https://alapha888.github.io/muse-plugins/block-distracting-sites-edge-guide.html"/>

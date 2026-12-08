@@ -12,6 +12,8 @@
 - [Highlighter](https://alapha888.github.io/muse-plugins/highlighter.html): Highlight web pages, restore highlights after refresh, and export them as Markdown notes, locally.
 - [MD Publisher](https://alapha888.github.io/muse-plugins/md-publisher.html): Format one Markdown article and paste it, formatted, into WeChat Official Accounts, Zhihu and Juejin, locally.
 
+- [Local-first Edge extensions overview](https://alapha888.github.io/muse-plugins/local-first-edge-extensions.html): All seven by job, free tiers, one-time Pro, and the honest limits of local-first.
+
 ## Guides (Chinese tutorials with English summaries)
 
 - [Convert a webpage to Markdown for Obsidian (English guide)](https://alapha888.github.io/muse-plugins/webpage-to-markdown-guide.html)
