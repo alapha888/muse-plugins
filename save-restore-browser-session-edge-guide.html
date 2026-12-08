@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to save and restore a browser session in Edge (local snapshots, no account)</title>
+<meta name="description" content="Save and restore Microsoft Edge browser sessions with SessionSnap: automatic local snapshots of your windows and tabs, three restore modes, a recently-closed-tab log and search. No account, no uploads, no network requests. Free 14-day retention; Pro one-time ¥19.9. Edge only.">
+<link rel="canonical" href="https://alapha888.github.io/muse-plugins/save-restore-browser-session-edge-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Save and restore a browser session in Edge — local snapshots, no account">
+<meta property="og:description" content="Automatic snapshots of your windows, searchable history, three restore modes. Everything stays in your browser.">
+<meta property="og:url" content="https://alapha888.github.io/muse-plugins/save-restore-browser-session-edge-guide.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HowTo","name":"Save and restore a browser session in Microsoft Edge","description":"Use the SessionSnap Microsoft Edge extension to snapshot your open windows automatically and restore a past session locally, with no account and no uploads.","step":[{"@type":"HowToStep","name":"Install the extension","text":"Install SessionSnap from the Microsoft Edge Add-ons store."},{"@type":"HowToStep","name":"Let it snapshot","text":"Keep browsing: your windows are snapshotted on a schedule you choose (15 minutes to 2 hours), once at browser startup, and whenever you take a manual snapshot."},{"@type":"HowToStep","name":"Find the session","text":"Search every snapshot and the recently-closed-tab log by title or URL to find the window you need."},{"@type":"HowToStep","name":"Restore it","text":"Restore the snapshot to its original window layout, merge it into a single window, or drop it into your current window; tab groups and pinned tabs come back with it."}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Why not just use the browser's own session restore?","acceptedAnswer":{"@type":"Answer","text":"The built-in restore only remembers the most recent session. SessionSnap keeps a searchable history of snapshots, so a research window from days ago is still there, plus a log of the last 50 closed tabs kept for 30 days."}},
+{"@type":"Question","name":"Are my tabs uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. There is no account, no analytics and no server, the extension makes no network requests and never reads page content. Snapshots, settings and your license stay in your browser's local storage."}},
+{"@type":"Question","name":"What is free, and what does Pro add?","acceptedAnswer":{"@type":"Answer","text":"Free keeps snapshots for 14 days and includes auto and manual snapshots, all three restore modes, the closed-tab log, search and import/export on Microsoft Edge. Pro is a one-time ¥19.9 payment on Afdian (not a subscription) that keeps snapshots for 365 days and adds a daily backup file; the activation key is sent through the Afdian order message and verified offline on your device."}},
+{"@type":"Question","name":"Is there a Chrome or Firefox version?","acceptedAnswer":{"@type":"Answer","text":"Right now SessionSnap is published on Microsoft Edge only. There is no Chrome Web Store or Firefox Add-ons listing yet."}}
+]}
+</script>
+<script data-goatcounter="https://alapha888.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; background: #f7f7f8; color: #1c1c1e; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 56px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .sub { color: #5f5f66; font-size: 17px; margin: 0 0 20px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 10px; background: #e3f5e9; color: #146c2e; margin-bottom: 14px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 28px; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 15px; border-radius: 8px; padding: 10px 16px; }
+  .btn-primary { background: #0b57d0; color: #fff; }
+  .btn-secondary { background: #f0f0f2; color: #1c1c1e; border: 1px solid #d9d9de; }
+  section { margin: 28px 0; }
+  h2 { font-size: 20px; margin: 0 0 8px; }
+  h3 { font-size: 16px; margin: 16px 0 2px; }
+  p, li { color: #3a3a3e; }
+  ol, ul { padding-left: 22px; }
+  footer { margin-top: 36px; color: #5f5f66; font-size: 14px; }
+  footer a, p a, li a { color: #0b57d0; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #121214; color: #ececec; }
+    .sub, footer { color: #a9a9b0; }
+    p, li { color: #c9c9cf; }
+    .btn-secondary { background: #26262a; color: #ececec; border-color: #3a3a40; }
+    footer a, p a, li a { color: #8ab4f8; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">Guide · Browser sessions</span>
+  <h1>How to save and restore a browser session in Edge</h1>
+  <p class="sub">Edge can reopen your last session — but only the last one. Close the wrong window, start fresh for a meeting, or come back to research from last Tuesday, and the built-in restore has nothing for you. This route keeps a searchable history instead: your windows are snapshotted automatically, stored only in your browser, and restored in the layout you left them. No account, and your tab list is not uploaded anywhere.</p>
+  <div class="links">
+    <a class="btn btn-primary" href="https://microsoftedge.microsoft.com/addons/detail/bcikbamcmjeogcpedknmhdhhkjbohpca">Get SessionSnap on Edge</a>
+    <a class="btn btn-secondary" href="https://alapha888.github.io/muse-plugins/session-snap.html">SessionSnap product page</a>
+  </div>
+  <section>
+    <h2>Steps</h2>
+    <ol>
+      <li><strong>Install the extension.</strong> Get <a href="https://alapha888.github.io/muse-plugins/session-snap.html">SessionSnap</a> from the Microsoft Edge Add-ons store (Edge only for now).</li>
+      <li><strong>Let it snapshot.</strong> Keep browsing: your open windows are snapshotted on a schedule you choose (15 minutes to 2 hours), once at browser startup, and whenever you take a manual snapshot before closing something important.</li>
+      <li><strong>Find the session.</strong> Search every snapshot — and the recently-closed log, which keeps the last 50 closed tabs for 30 days — by title or URL, instead of scrolling through history.</li>
+      <li><strong>Restore it your way.</strong> Bring a snapshot back to its original window layout, merge it into a single window, or drop it into the window you are in now. Tab groups and pinned tabs are recreated with it.</li>
+    </ol>
+  </section>
+  <section>
+    <h2>What to watch: the honest limits</h2>
+    <p>Browser-internal pages (settings, extension pages) cannot be re-opened by an extension, so they are dropped from snapshots. Tabs you closed before installing SessionSnap are not in the closed-tab log — it only records from installation onward. And because everything is local by design, there is no sync across browsers or devices: the snapshots live in this Edge profile, and uninstalling removes them unless you export first (any snapshot can be exported as JSON at any time).</p>
+  </section>
+  <section>
+    <h2>Why local snapshots</h2>
+    <ul>
+      <li><strong>Your tab list stays yours:</strong> snapshots, settings and the Pro key live only in local storage — no account, no analytics, no server, and the extension makes no network requests and never reads page content.</li>
+      <li><strong>History, not just the last session:</strong> the built-in restore forgets everything except the most recent session; a searchable snapshot history keeps last Tuesday&rsquo;s research window recoverable.</li>
+      <li><strong>Bring your old sessions with you:</strong> SessionSnap imports Session Buddy and OneTab JSON exports, so switching does not mean abandoning the sessions you already saved.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Free and Pro</h2>
+    <p>Free keeps snapshots for 14 days, with auto and manual snapshots, all three restore modes, the closed-tab log, search and import/export. Pro is a one-time ¥19.9 on Afdian (not a subscription) to keep snapshots for 365 days, plus a daily backup file downloaded to your device; after payment an activation key arrives through the Afdian order message and is verified offline on your device, without network checks. Details and privacy notes are on the <a href="https://alapha888.github.io/muse-plugins/session-snap.html">product page</a>. A Chinese version of this tutorial is <a href="https://alapha888.github.io/muse-plugins/edge-session-restore-guide.html">also available</a>.</p>
+  </section>
+  <section>
+    <h2>FAQ</h2>
+    <h3>Why not just use the browser&rsquo;s own restore?</h3>
+    <p>For the last session, you can. It only remembers the most recent one, though — SessionSnap keeps a searchable snapshot history, so older windows are still recoverable, and the closed-tab log covers single tabs closed by mistake.</p>
+    <h3>Are my tabs uploaded?</h3>
+    <p>No. There is no account, no analytics and no server, and the extension makes no network requests. See the <a href="https://alapha888.github.io/session-snap-privacy/">privacy page</a> for exactly what is stored locally.</p>
+    <h3>Is there a Chrome / Firefox version?</h3>
+    <p>Microsoft Edge only right now; no Chrome Web Store or Firefox Add-ons listing yet. The <a href="https://alapha888.github.io/muse-plugins/">Muse Plugins hub</a> will say so if that changes.</p>
+  </section>
+  <footer>
+    <p>SessionSnap is one of seven local-first extensions on the <a href="https://alapha888.github.io/muse-plugins/">Muse Plugins hub</a>. This page counts visits with GoatCounter (no cookies, no personal data); the extension itself does no tracking. Page published Dec 8, 2026.</p>
+  </footer>
+</div>
+</body>
+</html>

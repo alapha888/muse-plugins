@@ -24,6 +24,7 @@
 - [Download a YouTube transcript as TXT/Markdown/SRT/VTT](https://alapha888.github.io/muse-plugins/youtube-transcript-download-guide.html)
 - [Publish one Markdown article to WeChat, Zhihu and Juejin, formatted (English guide)](https://alapha888.github.io/muse-plugins/publish-markdown-wechat-zhihu-juejin-guide.html)
 - [Paste Markdown, formatted, into WeChat/Zhihu/Juejin](https://alapha888.github.io/muse-plugins/markdown-to-wechat-zhihu-juejin-guide.html)
+- [Save and restore a browser session in Edge (English guide)](https://alapha888.github.io/muse-plugins/save-restore-browser-session-edge-guide.html)
 - [Recover closed Edge tabs and restore a session](https://alapha888.github.io/muse-plugins/edge-session-restore-guide.html)
 - [Block distracting websites in Edge during work hours](https://alapha888.github.io/muse-plugins/block-distracting-websites-edge-guide.html)
 
