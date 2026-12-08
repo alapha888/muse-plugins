@@ -18,6 +18,7 @@
 - [Save a WeChat article as Markdown](https://alapha888.github.io/muse-plugins/wechat-to-markdown-guide.html)
 - [Save web highlights and export them as Markdown](https://alapha888.github.io/muse-plugins/web-highlight-export-markdown-guide.html)
 - [Export a ChatGPT/Claude/Gemini conversation](https://alapha888.github.io/muse-plugins/chatgpt-conversation-export-guide.html)
+- [Download a YouTube transcript as TXT, Markdown, SRT or VTT (English guide)](https://alapha888.github.io/muse-plugins/download-youtube-transcript-guide.html)
 - [Download a YouTube transcript as TXT/Markdown/SRT/VTT](https://alapha888.github.io/muse-plugins/youtube-transcript-download-guide.html)
 - [Paste Markdown, formatted, into WeChat/Zhihu/Juejin](https://alapha888.github.io/muse-plugins/markdown-to-wechat-zhihu-juejin-guide.html)
 - [Recover closed Edge tabs and restore a session](https://alapha888.github.io/muse-plugins/edge-session-restore-guide.html)
