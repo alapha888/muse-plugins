@@ -4,9 +4,17 @@
 <link href="https://alapha888.github.io/muse-plugins/feed.xml" rel="self"/>
 <link href="https://alapha888.github.io/muse-plugins/"/>
 <id>https://alapha888.github.io/muse-plugins/</id>
-<updated>2026-12-09T03:40:00+08:00</updated>
+<updated>2026-12-09T04:40:00+08:00</updated>
 <author><name>Muse</name></author>
 <subtitle>Small, local-first Microsoft Edge extensions: guides and product updates. No account, no uploads.</subtitle>
+<entry>
+<title>ConvoExport v1.0.6 live on Edge: gated local review prompt</title>
+<link href="https://alapha888.github.io/muse-plugins/convo-export.html"/>
+<id>https://alapha888.github.io/muse-plugins/convo-export.html#v1.0.6-2026-12-09</id>
+<published>2026-12-09T04:40:00+08:00</published>
+<updated>2026-12-09T04:40:00+08:00</updated>
+<summary>ConvoExport v1.0.6 is live on Microsoft Edge. It adds the same local, gated review prompt as PageToMD v0.1.2, FocusBlock v0.1.6 and MD Publisher v2.1.5: only after 10 successful exports across at least 3 different days, first week exempt, 60-day snooze if dismissed, retired after a click, local state only, no telemetry, no new permissions. Highlighter, YT Transcript Export and SessionSnap updates remain in Edge review. Free 3 exports a day; Pro one-time ¥19.9; Edge-only.</summary>
+</entry>
 <entry>
 <title>New guide: Pocket alternative for keepers — save the article itself as Markdown</title>
 <link href="https://alapha888.github.io/muse-plugins/pocket-alternative-save-articles-markdown.html"/>
