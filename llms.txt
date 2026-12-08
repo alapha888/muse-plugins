@@ -14,6 +14,7 @@
 
 ## Guides (Chinese tutorials with English summaries)
 
+- [Convert a webpage to Markdown for Obsidian (English guide)](https://alapha888.github.io/muse-plugins/webpage-to-markdown-guide.html)
 - [Save a WeChat article as Markdown](https://alapha888.github.io/muse-plugins/wechat-to-markdown-guide.html)
 - [Save web highlights and export them as Markdown](https://alapha888.github.io/muse-plugins/web-highlight-export-markdown-guide.html)
 - [Export a ChatGPT/Claude/Gemini conversation](https://alapha888.github.io/muse-plugins/chatgpt-conversation-export-guide.html)
