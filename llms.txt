@@ -13,6 +13,7 @@
 - [MD Publisher](https://alapha888.github.io/muse-plugins/md-publisher.html): Format one Markdown article and paste it, formatted, into WeChat Official Accounts, Zhihu and Juejin, locally.
 
 - [Local-first Edge extensions overview](https://alapha888.github.io/muse-plugins/local-first-edge-extensions.html): All seven by job, free tiers, one-time Pro, and the honest limits of local-first.
+- [本地优先的 Edge 扩展总览（中文）](https://alapha888.github.io/muse-plugins/local-first-edge-extensions-zh.html): Chinese version of the same overview — seven by job, free tiers, one-time Pro, honest limits.
 
 ## Guides (Chinese tutorials with English summaries)
 
