@@ -16,6 +16,7 @@
 
 - [Convert a webpage to Markdown for Obsidian (English guide)](https://alapha888.github.io/muse-plugins/webpage-to-markdown-guide.html)
 - [Save a WeChat article as Markdown](https://alapha888.github.io/muse-plugins/wechat-to-markdown-guide.html)
+- [Highlight text on a webpage and keep it after refresh (English guide)](https://alapha888.github.io/muse-plugins/highlight-text-on-webpage-guide.html)
 - [Save web highlights and export them as Markdown](https://alapha888.github.io/muse-plugins/web-highlight-export-markdown-guide.html)
 - [Export a ChatGPT/Claude/Gemini conversation](https://alapha888.github.io/muse-plugins/chatgpt-conversation-export-guide.html)
 - [Export a ChatGPT, Claude or Gemini conversation to Markdown, Word or PDF (English guide)](https://alapha888.github.io/muse-plugins/export-chatgpt-conversation-guide.html)
