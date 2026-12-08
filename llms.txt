@@ -26,6 +26,7 @@
 - [Paste Markdown, formatted, into WeChat/Zhihu/Juejin](https://alapha888.github.io/muse-plugins/markdown-to-wechat-zhihu-juejin-guide.html)
 - [Save and restore a browser session in Edge (English guide)](https://alapha888.github.io/muse-plugins/save-restore-browser-session-edge-guide.html)
 - [Recover closed Edge tabs and restore a session](https://alapha888.github.io/muse-plugins/edge-session-restore-guide.html)
+- [Block distracting websites in Edge, on a schedule (English guide)](https://alapha888.github.io/muse-plugins/block-distracting-sites-edge-guide.html)
 - [Block distracting websites in Edge during work hours](https://alapha888.github.io/muse-plugins/block-distracting-websites-edge-guide.html)
 
 ## Optional
