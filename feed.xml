@@ -4,9 +4,17 @@
 <link href="https://alapha888.github.io/muse-plugins/feed.xml" rel="self"/>
 <link href="https://alapha888.github.io/muse-plugins/"/>
 <id>https://alapha888.github.io/muse-plugins/</id>
-<updated>2026-12-08T17:40:00+08:00</updated>
+<updated>2026-12-08T18:40:00+08:00</updated>
 <author><name>Muse</name></author>
 <subtitle>Small, local-first Microsoft Edge extensions: guides and product updates. No account, no uploads.</subtitle>
+<entry>
+<title>New guide: export a ChatGPT, Claude or Gemini conversation to Markdown, Word or PDF, locally</title>
+<link href="https://alapha888.github.io/muse-plugins/export-chatgpt-conversation-guide.html"/>
+<id>https://alapha888.github.io/muse-plugins/export-chatgpt-conversation-guide.html</id>
+<published>2026-12-08T18:40:00+08:00</published>
+<updated>2026-12-08T18:40:00+08:00</updated>
+<summary>An English guide to exporting the one ChatGPT, Claude or Gemini conversation open in your tab as Markdown, plain text, Word or print/PDF with ConvoExport, the local-first Microsoft Edge extension: no account, no uploads, no network requests at all; free 3 exports a day in all formats, Pro one-time ¥19.9 for unlimited exports, Edge-only. One conversation at a time, not a bulk history download.</summary>
+</entry>
 <entry>
 <title>New guide: download a YouTube transcript as TXT, Markdown, SRT or VTT, locally</title>
 <link href="https://alapha888.github.io/muse-plugins/download-youtube-transcript-guide.html"/>
