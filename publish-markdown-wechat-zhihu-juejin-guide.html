@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to publish one Markdown article to WeChat, Zhihu and Juejin, formatted (local, no uploads)</title>
+<meta name="description" content="Write one Markdown article and paste it, formatted, into WeChat Official Accounts, Zhihu or Juejin with the MD Publisher Microsoft Edge extension: conversion happens locally in your browser, no account, no uploads. Free core flow; Pro one-time ¥19.90. Edge only.">
+<link rel="canonical" href="https://alapha888.github.io/muse-plugins/publish-markdown-wechat-zhihu-juejin-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Publish one Markdown article to WeChat, Zhihu and Juejin — formatted, locally">
+<meta property="og:description" content="Write in Markdown once, paste formatted into each editor instead of reformatting by hand. No account, no uploads.">
+<meta property="og:url" content="https://alapha888.github.io/muse-plugins/publish-markdown-wechat-zhihu-juejin-guide.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HowTo","name":"Publish one Markdown article to WeChat, Zhihu and Juejin, formatted","description":"Use the MD Publisher Microsoft Edge extension to convert one Markdown article into formatted rich text locally, then paste it into a WeChat Official Account, Zhihu or Juejin editor.","step":[{"@type":"HowToStep","name":"Install the extension","text":"Install MD Publisher from the Microsoft Edge Add-ons store."},{"@type":"HowToStep","name":"Write in Markdown","text":"Write or paste your article in Markdown in the extension editor; theme settings are kept locally."},{"@type":"HowToStep","name":"Pick the target and copy","text":"Pick WeChat, Zhihu or Juejin and copy the formatted rich text."},{"@type":"HowToStep","name":"Paste and check","text":"Paste into that platform's editor and check headings, quotes, code and spacing before publishing."}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Why not paste Markdown directly into WeChat?","acceptedAnswer":{"@type":"Answer","text":"WeChat, Zhihu and Juejin editors do not render Markdown syntax: pasted raw, headings and code markers show up as literal symbols and you reformat by hand in every editor. MD Publisher converts locally first, so the paste lands formatted."}},
+{"@type":"Question","name":"Is my article uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Article content, editor settings, theme configuration and the Pro key stay in your browser's local storage. Third-party resources such as an image host or formula-rendering CDN load only when you actively use those features."}},
+{"@type":"Question","name":"What is free, and what does Pro add?","acceptedAnswer":{"@type":"Answer","text":"The Markdown-to-formatted-paste flow for WeChat, Zhihu and Juejin is free on Microsoft Edge. Pro is a one-time ¥19.90 payment on Afdian (not a subscription); the activation key is sent through the Afdian order message and verified locally, without network checks."}},
+{"@type":"Question","name":"Is there a Chrome or Firefox version?","acceptedAnswer":{"@type":"Answer","text":"Right now MD Publisher is published on Microsoft Edge only. There is no Chrome Web Store or Firefox Add-ons listing yet."}}
+]}
+</script>
+<script data-goatcounter="https://alapha888.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; background: #f7f7f8; color: #1c1c1e; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 56px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .sub { color: #5f5f66; font-size: 17px; margin: 0 0 20px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 10px; background: #e3f5e9; color: #146c2e; margin-bottom: 14px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 28px; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 15px; border-radius: 8px; padding: 10px 16px; }
+  .btn-primary { background: #0b57d0; color: #fff; }
+  .btn-secondary { background: #f0f0f2; color: #1c1c1e; border: 1px solid #d9d9de; }
+  section { margin: 28px 0; }
+  h2 { font-size: 20px; margin: 0 0 8px; }
+  h3 { font-size: 16px; margin: 16px 0 2px; }
+  p, li { color: #3a3a3e; }
+  ol, ul { padding-left: 22px; }
+  footer { margin-top: 36px; color: #5f5f66; font-size: 14px; }
+  footer a, p a, li a { color: #0b57d0; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #121214; color: #ececec; }
+    .sub, footer { color: #a9a9b0; }
+    p, li { color: #c9c9cf; }
+    .btn-secondary { background: #26262a; color: #ececec; border-color: #3a3a40; }
+    footer a, p a, li a { color: #8ab4f8; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">Guide · Markdown publishing</span>
+  <h1>How to publish one Markdown article to WeChat, Zhihu and Juejin, formatted</h1>
+  <p class="sub">You write in Markdown because it is fast and portable — then WeChat, Zhihu and Juejin each make you reformat the same article by hand, because none of their editors render Markdown. This route converts once, locally: one Markdown file becomes formatted rich text you paste into each editor. No account, and your article is not uploaded for formatting.</p>
+  <div class="links">
+    <a class="btn btn-primary" href="https://microsoftedge.microsoft.com/addons/detail/md-%E6%8E%92%E7%89%88%E5%8A%A9%E6%89%8B/ggimifkpgpbnpempalpkmnnlplklgkdi">Get MD Publisher on Edge</a>
+    <a class="btn btn-secondary" href="https://alapha888.github.io/muse-plugins/md-publisher.html">MD Publisher product page</a>
+  </div>
+  <section>
+    <h2>Steps</h2>
+    <ol>
+      <li><strong>Install the extension.</strong> Get <a href="https://alapha888.github.io/muse-plugins/md-publisher.html">MD Publisher</a> from the Microsoft Edge Add-ons store (Edge only for now).</li>
+      <li><strong>Write in Markdown.</strong> Write or paste your article in the extension's editor. Your theme settings are kept in the browser's local storage, so the next article starts from the same look.</li>
+      <li><strong>Pick the target and copy.</strong> Choose WeChat Official Accounts, Zhihu or Juejin, and copy the formatted rich text for that platform. Repeat per platform from the same Markdown source — no separate copies to keep in sync.</li>
+      <li><strong>Paste and check.</strong> Paste into that platform's editor: headings, quotes, code and spacing arrive already formatted instead of as raw Markdown symbols. Give it a quick visual check, especially images and formulas, before publishing.</li>
+    </ol>
+  </section>
+  <section>
+    <h2>What to watch: images and formulas</h2>
+    <p>The conversion itself is local. Two features reach outside only when you actively use them: an image host (so pasted images have a URL the target platform can load) and formula rendering. If your article is text, headings and code, nothing leaves the browser; if it leans on hosted images or math, check those spots after pasting, since each platform handles external resources its own way.</p>
+  </section>
+  <section>
+    <h2>Why convert locally</h2>
+    <ul>
+      <li><strong>Your draft stays yours:</strong> article content, editor settings, theme configuration and the Pro key live only in local storage — no account, no upload, no server copy of an unpublished piece.</li>
+      <li><strong>One source, three editors:</strong> fix a typo in the Markdown and re-copy for each platform, instead of hunting the same typo in three reformatted drafts.</li>
+      <li><strong>Built on an open-source editor:</strong> MD Publisher packages the open-source doocs/md editor as an extension with multi-platform tabs, and is listed in the WeChat Official Account section of awesome-markdown.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Free and Pro</h2>
+    <p>The Markdown-to-formatted-paste flow for WeChat, Zhihu and Juejin is free. Pro is a one-time ¥19.90 on Afdian (not a subscription); after payment an activation key arrives through the Afdian order message and is verified locally on your device, without network checks. Details and privacy notes are on the <a href="https://alapha888.github.io/muse-plugins/md-publisher.html">product page</a>. A Chinese version of this tutorial is <a href="https://alapha888.github.io/muse-plugins/markdown-to-wechat-zhihu-juejin-guide.html">also available</a>.</p>
+  </section>
+  <section>
+    <h2>FAQ</h2>
+    <h3>Why not just paste Markdown directly?</h3>
+    <p>Those editors don't render Markdown — pasted raw, your headings and code show up as literal symbols and you reformat by hand every time. Converting locally first makes the paste land formatted.</p>
+    <h3>Is my article uploaded?</h3>
+    <p>No. It stays in local storage; image-host or formula resources load only when you actively use those features.</p>
+    <h3>Is there a Chrome / Firefox version?</h3>
+    <p>Microsoft Edge only right now; no Chrome Web Store or Firefox Add-ons listing yet. The <a href="https://alapha888.github.io/muse-plugins/">Muse Plugins hub</a> will say so if that changes.</p>
+  </section>
+  <footer>
+    <p>MD Publisher is one of seven local-first extensions on the <a href="https://alapha888.github.io/muse-plugins/">Muse Plugins hub</a>. This page counts visits with GoatCounter (no cookies, no personal data); the extension itself does no tracking. Page published Dec 8, 2026.</p>
+  </footer>
+</div>
+</body>
+</html>
