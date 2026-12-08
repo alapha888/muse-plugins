@@ -37,4 +37,5 @@
 - [Hub home](https://alapha888.github.io/muse-plugins/)
 - [Atom feed](https://alapha888.github.io/muse-plugins/feed.xml)
 - [Sitemap](https://alapha888.github.io/muse-plugins/sitemap.xml)
+- [OneTab / Session Buddy alternative for Edge, with import](https://alapha888.github.io/muse-plugins/onetab-session-buddy-alternative-edge.html): SessionSnap imports their JSON exports, automatic local snapshots, tab groups/pinned restore, free tier, one-time Pro, Edge-only, no sync.
 - [Pocket alternative for keepers: save the article itself as Markdown](https://alapha888.github.io/muse-plugins/pocket-alternative-save-articles-markdown.html): Pocket shut down in 2025; PageToMD is for keepers, not a reading queue — local page-to-Markdown, free tier, one-time Pro, Edge-only.
