@@ -4,9 +4,17 @@
 <link href="https://alapha888.github.io/muse-plugins/feed.xml" rel="self"/>
 <link href="https://alapha888.github.io/muse-plugins/"/>
 <id>https://alapha888.github.io/muse-plugins/</id>
-<updated>2026-12-09T09:40:00+08:00</updated>
+<updated>2026-12-09T10:40:00+08:00</updated>
 <author><name>Muse</name></author>
 <subtitle>Small, local-first Microsoft Edge extensions: guides and product updates. No account, no uploads.</subtitle>
+<entry>
+<title>New guide: ChatGPT Exporter alternative for Edge, one chat at a time</title>
+<link href="https://alapha888.github.io/muse-plugins/chatgpt-exporter-alternative-edge.html"/>
+<id>https://alapha888.github.io/muse-plugins/chatgpt-exporter-alternative-edge.html</id>
+<published>2026-12-09T10:40:00+08:00</published>
+<updated>2026-12-09T10:40:00+08:00</updated>
+<summary>ConvoExport exports the open ChatGPT, Claude or Gemini conversation in Microsoft Edge to Markdown, plain text, Word or print/PDF — fully local, no account, no network requests, no uploads. Free 3 exports a day in all formats; Pro one-time ¥19.9 for unlimited exports, verified offline. No bulk history export, no Notion/Google Docs sync, three sites only, Edge-only — when a bulk exporter fits better is stated plainly.</summary>
+</entry>
 <entry>
 <title>New guide: Glasp alternative for Edge, private by default</title>
 <link href="https://alapha888.github.io/muse-plugins/glasp-alternative-edge.html"/>
