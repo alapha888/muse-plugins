@@ -4,9 +4,17 @@
 <link href="https://alapha888.github.io/muse-plugins/feed.xml" rel="self"/>
 <link href="https://alapha888.github.io/muse-plugins/"/>
 <id>https://alapha888.github.io/muse-plugins/</id>
-<updated>2026-12-09T06:40:00+08:00</updated>
+<updated>2026-12-09T08:40:00+08:00</updated>
 <author><name>Muse</name></author>
 <subtitle>Small, local-first Microsoft Edge extensions: guides and product updates. No account, no uploads.</subtitle>
+<entry>
+<title>New guide: DownSub alternative for Edge, fully local</title>
+<link href="https://alapha888.github.io/muse-plugins/downsub-alternative-edge.html"/>
+<id>https://alapha888.github.io/muse-plugins/downsub-alternative-edge.html</id>
+<published>2026-12-09T08:40:00+08:00</published>
+<updated>2026-12-09T08:40:00+08:00</updated>
+<summary>YT Transcript Export formats a YouTube video's own subtitle track locally in Microsoft Edge as TXT, Markdown, SRT or VTT — no account, no pasting the URL into a website. Free single-video export in all formats; Pro one-time ¥19.9 adds playlist batch export (one ZIP) and bilingual export, verified offline. YouTube-only, no audio transcription, Edge-only — when DownSub or yt-dlp fits better is stated plainly.</summary>
+</entry>
 <entry>
 <title>New guide: StayFocusd alternative for Edge, fully local</title>
 <link href="https://alapha888.github.io/muse-plugins/stayfocusd-alternative-edge.html"/>
