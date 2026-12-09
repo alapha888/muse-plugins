@@ -18,7 +18,7 @@
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Which chat sites does it export from?","acceptedAnswer":{"@type":"Answer","text":"ChatGPT (chatgpt.com / chat.openai.com), Claude (claude.ai) and Gemini (gemini.google.com). It exports the one conversation open in the tab you click Export on — it does not bulk-export your whole account history."}},
 {"@type":"Question","name":"Is my conversation uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. ConvoExport has no account, no analytics and no server, and makes no network requests at all. The conversation is read inside your browser, converted on your device, and saved through the browser's download function only when you click Export."}},
-{"@type":"Question","name":"What formats can I export to?","acceptedAnswer":{"@type":"Answer","text":"Markdown, plain text, Word (DOCX), or PDF via the print view. The file is generated locally and downloaded to your device."}},
+{"@type":"Question","name":"What formats can I export to?","acceptedAnswer":{"@type":"Answer","text":"Markdown, plain text, Word (DOCX), or PDF via the print view. The file is generated locally and downloaded to your device; Markdown can also be copied straight to the clipboard (Copy Markdown, since v1.0.7)."}},
 {"@type":"Question","name":"What is free, and what does Pro add?","acceptedAnswer":{"@type":"Answer","text":"Free allows 3 exports a day. Pro is a one-time ¥19.9 payment on Afdian (not a subscription) for unlimited exports; the activation key is sent through the Afdian order message and verified offline on your device, with no network check."}},
 {"@type":"Question","name":"Is there a Chrome or Firefox version?","acceptedAnswer":{"@type":"Answer","text":"Right now ConvoExport is published on Microsoft Edge only. There is no Chrome Web Store or Firefox Add-ons listing yet."}}
 ]}
@@ -56,7 +56,7 @@
 </head>
 <body>
 <div class="wrap">
-  <span class="badge">Live on Edge · v1.0.6</span>
+  <span class="badge">Live on Edge · v1.0.7</span>
   <h1>ConvoExport: save a ChatGPT, Claude or Gemini conversation as Markdown, DOCX or PDF</h1>
   <p class="sub">Export the one conversation you are looking at to a clean file — Markdown for your notes, Word or print/PDF for sharing. Everything happens in your browser: no account, no uploads, and the extension makes no network requests at all.</p>
   <div class="links">
@@ -71,7 +71,7 @@
     <ol>
       <li>Open the ChatGPT, Claude or Gemini conversation you want to keep, and let the page finish loading.</li>
       <li>Click the ConvoExport icon and pick a format: Markdown, plain text, Word, or print/PDF.</li>
-      <li>The file is generated on your device and saved through the browser&rsquo;s download function. Nothing is sent anywhere.</li>
+      <li>The file is generated on your device and saved through the browser&rsquo;s download function — or, for Markdown, use <strong>Copy Markdown</strong> (new in v1.0.7) to put it straight on your clipboard for pasting into notes. Nothing is sent anywhere either way.</li>
     </ol>
     <p>It exports one conversation at a time — the one in front of you — rather than bulk-downloading an account history. Only its own settings (format and filename preferences, the day&rsquo;s remaining free-export count, and a Pro key if you activate one) are kept in local browser storage; no conversation content is stored by the extension.</p>
   </section>
@@ -97,6 +97,7 @@
   <section lang="zh-CN">
     <h2>中文简介</h2>
     <p>ConvoExport 是 Microsoft Edge 扩展：把当前打开的一条 ChatGPT / Claude / Gemini 对话导出为干净的 Markdown、纯文本、Word，或经打印视图导出 PDF，一次一条。它没有账号、没有统计、没有服务器，不发起任何网络请求；对话只在你自己的浏览器里被读取、在本机转换成文件，点击导出时经浏览器下载功能保存到你的设备，不收集、不上传。扩展只在本地保存自己的设置（格式与文件名偏好、当日剩余免费次数，以及激活后的 Pro 密钥），不保存对话内容。</p>
+    <p>v1.0.7 新增「Copy Markdown」：Markdown 可直接复制到剪贴板粘贴进笔记，不必先下载文件；同一次打开里复制与导出只计一次免费次数。</p>
     <p>免费版每天 3 次导出（全部格式）；Pro 为爱发电一次性 ¥19.9（非订阅），解锁无限次导出，付款后激活码经爱发电订单私信发送、粘贴进扩展即可，校验在本地离线完成、不联网。目前仅上架 Edge，暂无 Chrome / Firefox 版。</p>
     <p>中文教程：<a href="https://alapha888.github.io/muse-plugins/chatgpt-conversation-export-guide.html">ChatGPT / Claude / Gemini 对话怎么导出 Markdown、Word 或 PDF</a>。</p>
   </section>

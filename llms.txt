@@ -4,7 +4,7 @@
 
 ## Products
 
-- [ConvoExport](https://alapha888.github.io/muse-plugins/convo-export.html): Export one ChatGPT, Claude or Gemini conversation as Markdown, Word or PDF, locally. Free: 3 exports/day.
+- [ConvoExport](https://alapha888.github.io/muse-plugins/convo-export.html): Export one ChatGPT, Claude or Gemini conversation as Markdown, Word or PDF, locally; v1.0.7 adds Copy Markdown to clipboard. Free: 3 exports/day.
 - [PageToMD](https://alapha888.github.io/muse-plugins/page-to-md.html): Save a web page, including WeChat articles, as a clean Markdown file for Obsidian/Logseq, locally. Free: 3 conversions/day.
 - [YT Transcript Export](https://alapha888.github.io/muse-plugins/yt-transcript-export.html): Download a YouTube video's own subtitle track as TXT, Markdown, SRT or VTT, locally. No speech-to-text when a video has no subtitle track.
 - [SessionSnap](https://alapha888.github.io/muse-plugins/session-snap.html): Automatic tab-session snapshots with search, closed-tab log and restore, locally. Free: 14 days of sessions.
