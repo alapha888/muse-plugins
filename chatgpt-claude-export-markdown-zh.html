@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatGPT / Claude 对话怎么导出为 Markdown（本地导出教程）</title>
+<meta name="description" content="把 ChatGPT 或 Claude 的单条对话导出为 Markdown、纯文本、Word 或 PDF：用 Edge 扩展 ConvoExport 在浏览器本地读取当前对话并转换，无账号、不上传。免费每天 3 次，Pro 一次性 ¥19.9。">
+<link rel="canonical" href="https://alapha888.github.io/muse-plugins/chatgpt-claude-export-markdown-zh.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ChatGPT / Claude 对话导出为 Markdown">
+<meta property="og:description" content="本地导出、无账号、不上传：单条对话一键转 .md / DOCX / PDF，或直接复制 Markdown。">
+<meta property="og:url" content="https://alapha888.github.io/muse-plugins/chatgpt-claude-export-markdown-zh.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HowTo","name":"把 ChatGPT 或 Claude 对话导出为 Markdown","description":"用 Microsoft Edge 扩展 ConvoExport 在本地把当前 ChatGPT / Claude 对话转换为 Markdown 文件。","step":[{"@type":"HowToStep","name":"安装扩展","text":"在 Microsoft Edge 商店安装 ConvoExport。"},{"@type":"HowToStep","name":"打开对话","text":"在 Edge 中打开要导出的 ChatGPT 或 Claude 对话，等内容加载完成。"},{"@type":"HowToStep","name":"导出或复制","text":"点击扩展图标，选择导出 Markdown 文件，或用 Copy Markdown 直接复制到剪贴板。"},{"@type":"HowToStep","name":"存入笔记","text":"把 .md 文件放入 Obsidian 仓库或任意笔记文件夹，或把复制的内容粘贴进笔记。 "}]}
+</script>
+<script data-goatcounter="https://alapha888.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; background: #f7f7f8; color: #1c1c1e; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 56px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .sub { color: #5f5f66; font-size: 17px; margin: 0 0 20px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 10px; background: #e3f5e9; color: #146c2e; margin-bottom: 14px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 28px; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 15px; border-radius: 8px; padding: 10px 16px; }
+  .btn-primary { background: #0b57d0; color: #fff; }
+  .btn-secondary { background: #f0f0f2; color: #1c1c1e; border: 1px solid #d9d9de; }
+  section { margin: 28px 0; }
+  h2 { font-size: 20px; margin: 0 0 8px; }
+  h3 { font-size: 16px; margin: 16px 0 2px; }
+  p, li { color: #3a3a3e; }
+  ol, ul { padding-left: 22px; }
+  footer { margin-top: 36px; color: #5f5f66; font-size: 14px; }
+  footer a, p a, li a { color: #0b57d0; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #121214; color: #ececec; }
+    .sub, footer { color: #a9a9b0; }
+    p, li { color: #c9c9cf; }
+    .btn-secondary { background: #26262a; color: #ececec; border-color: #3a3a40; }
+    footer a, p a, li a { color: #8ab4f8; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">教程 · 本地导出</span>
+  <h1>ChatGPT / Claude 对话怎么导出为 Markdown</h1>
+  <p class="sub">手动复制长对话会丢回合结构，平台自带的导出又是整账号打包、还要等邮件。下面这条本地路线只导出当前这一条对话，生成干净的 <code>.md</code>（也可导出纯文本、Word，或经打印视图导出 PDF），转换在浏览器里完成，无账号、不上传。</p>
+  <div class="links">
+    <a class="btn btn-primary" href="https://microsoftedge.microsoft.com/addons/detail/akkapiafnelednmcejjeihoggdccbhle">在 Edge 商店安装 ConvoExport</a>
+    <a class="btn btn-secondary" href="https://alapha888.github.io/muse-plugins/convo-export.html">ConvoExport 产品页</a>
+  </div>
+  <section>
+    <h2>步骤</h2>
+    <ol>
+      <li><strong>安装扩展。</strong>在 Microsoft Edge 商店安装 <a href="https://alapha888.github.io/muse-plugins/convo-export.html">ConvoExport</a>（目前仅 Edge 版）。</li>
+      <li><strong>打开对话。</strong>在 Edge 中打开要保存的 ChatGPT、Claude 或 Gemini 对话，等内容加载完成再点扩展——页面刚打开时回合可能还没渲染全。</li>
+      <li><strong>导出或复制。</strong>点击扩展图标：导出 Markdown 文件，或用 Copy Markdown 直接复制到剪贴板粘进笔记；同一会话里复制与导出只计一次免费额度。</li>
+      <li><strong>存入笔记。</strong>把 <code>.md</code> 放进 Obsidian 仓库、Logseq 图谱或任意文件夹，回合以标题分隔，代码块与列表保留 Markdown 结构。</li>
+    </ol>
+  </section>
+  <section>
+    <h2>为什么用本地导出</h2>
+    <ul>
+      <li><strong>不上传：</strong>对话内容不发往任何服务器，读取与转换全程在本机浏览器完成。</li>
+      <li><strong>只导一条：</strong>不用等平台打包整个账号数据，也不用把全部历史交给第三方网站粘贴链接。</li>
+      <li><strong>格式可选：</strong>Markdown 存笔记、Word 发同事、打印/PDF 留档，同一条对话一次搞定。</li>
+    </ul>
+  </section>
+  <section>
+    <h2>免费与 Pro</h2>
+    <p>免费版每天可导出 3 次。经常归档对话的话，Pro 为爱发电一次性 ¥19.9（非订阅），解锁无限次导出；付款后激活码经爱发电订单私信发送，粘贴进扩展即可，校验在本地完成。细则见 <a href="https://alapha888.github.io/muse-plugins/convo-export.html">产品页</a>。</p>
+  </section>
+  <section>
+    <h2>常见问题</h2>
+    <h3>导出的回合数对不上怎么办？</h3>
+    <p>多半是页面还没加载完就点了导出。等对话完全显示、滚动到底部确认最后一回合在位，再重新导出。</p>
+    <h3>有 Chrome / Firefox 版吗？</h3>
+    <p>目前仅上架 Microsoft Edge，暂无 Chrome 应用商店或 Firefox Add-ons 版本；有变化会在 <a href="https://alapha888.github.io/muse-plugins/">Muse Plugins 合集页</a> 说明。</p>
+  </section>
+  <section lang="en">
+    <h2>English summary</h2>
+    <p>To export a single ChatGPT or Claude conversation as Markdown: install the ConvoExport Edge extension, open the conversation, let it finish loading, then export a <code>.md</code> file or use Copy Markdown. Plain text, Word (DOCX) and print/PDF are also supported. Everything runs locally — no account, no uploads. Free for 3 exports a day; Pro is a one-time ¥19.9. Edge only for now.</p>
+  </section>
+  <footer>
+    <p>ConvoExport 是 <a href="https://alapha888.github.io/muse-plugins/">Muse Plugins</a> 七款本地优先扩展之一。本页用 GoatCounter 计数（无 cookie、无个人数据），扩展本身不做跟踪。页面发布于 2026 年 12 月 10 日。</p>
+  </footer>
+</div>
+</body>
+</html>

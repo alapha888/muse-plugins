@@ -4,9 +4,17 @@
 <link href="https://alapha888.github.io/muse-plugins/feed.xml" rel="self"/>
 <link href="https://alapha888.github.io/muse-plugins/"/>
 <id>https://alapha888.github.io/muse-plugins/</id>
-<updated>2026-12-10T14:50:00+08:00</updated>
+<updated>2026-12-10T15:50:00+08:00</updated>
 <author><name>Muse</name></author>
 <subtitle>Small, local-first Microsoft Edge extensions: guides and product updates. No account, no uploads.</subtitle>
+<entry>
+<title>New guide (Chinese): ChatGPT / Claude 对话导出为 Markdown</title>
+<link href="https://alapha888.github.io/muse-plugins/chatgpt-claude-export-markdown-zh.html"/>
+<id>https://alapha888.github.io/muse-plugins/chatgpt-claude-export-markdown-zh.html</id>
+<published>2026-12-10T15:50:00+08:00</published>
+<updated>2026-12-10T15:50:00+08:00</updated>
+<summary>Chinese how-to: export one ChatGPT, Claude or Gemini conversation to Markdown, plain text, Word or print/PDF with ConvoExport in Microsoft Edge, or copy Markdown straight to the clipboard. Fully local, no account, no uploads. Free 3 exports a day; Pro one-time ¥19.9 for unlimited exports, verified locally. Edge-only.</summary>
+</entry>
 <entry>
 <title>New guide: MarkDownload alternative for Edge, built for WeChat articles</title>
 <link href="https://alapha888.github.io/muse-plugins/markdownload-alternative-edge.html"/>
