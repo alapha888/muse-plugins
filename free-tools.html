@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free local converters — HTML, subtitles, chat JSON | Muse Plugins</title>
+<meta name="description" content="Three free converters that run entirely in your browser, no account and no uploads: HTML or rich text to Markdown, SRT/VTT subtitles to plain text, and ChatGPT/Claude chat export JSON to Markdown. Each points to the matching Edge extension only when you need to convert a live page, video or chat in place.">
+<link rel="canonical" href="https://alapha888.github.io/muse-plugins/free-tools.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free local converters — no account, no uploads">
+<meta property="og:description" content="HTML to Markdown, SRT/VTT to plain text, chat JSON to Markdown. Converted locally in your browser; nothing you paste is uploaded.">
+<meta property="og:url" content="https://alapha888.github.io/muse-plugins/free-tools.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ItemList","name":"Free local converters by Muse Plugins","itemListElement":[
+{"@type":"ListItem","position":1,"name":"HTML to Markdown converter","url":"https://alapha888.github.io/muse-plugins/html-to-markdown-converter.html"},
+{"@type":"ListItem","position":2,"name":"SRT / VTT to plain text converter","url":"https://alapha888.github.io/muse-plugins/srt-to-text-converter.html"},
+{"@type":"ListItem","position":3,"name":"Chat JSON to Markdown converter","url":"https://alapha888.github.io/muse-plugins/chat-json-to-markdown-converter.html"}
+]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Are these converters really free, and is anything uploaded?","acceptedAnswer":{"@type":"Answer","text":"Yes, all three are free with no account, no sign-up and no usage cap on this page. The conversion runs entirely in your browser with JavaScript; what you paste or open is never sent to a server. The pages count anonymous visits with GoatCounter, which does not receive your input."}},
+{"@type":"Question","name":"When do I need the Edge extension instead of the free page?","acceptedAnswer":{"@type":"Answer","text":"Use the free page when you already have the file or text: HTML source, an .srt/.vtt subtitle file, or a chat export JSON. Use the extension when the source is live in your browser: PageToMD converts the whole webpage you are reading (WeChat articles included), YT Transcript Export downloads the transcript from the YouTube watch page, and ConvoExport exports the ChatGPT, Claude or Gemini conversation open in your tab. The extensions are Microsoft Edge only, free with a one-time ¥19.9 Pro upgrade."}},
+{"@type":"Question","name":"Why local-only?","acceptedAnswer":{"@type":"Answer","text":"Chat exports, subtitle files and copied article HTML are exactly the kind of content you should not paste into a site that uploads it. Local conversion removes that question entirely and keeps working offline once the page is loaded."}}
+]}
+</script>
+<script data-goatcounter="https://alapha888.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; background: #f7f7f8; color: #1c1c1e; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 40px 20px 56px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  h2 { font-size: 20px; margin: 32px 0 10px; }
+  .sub { color: #5f5f66; font-size: 17px; margin: 0 0 20px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 10px; background: #e6f4ea; color: #137333; margin-bottom: 14px; }
+  .card { background: #fff; border: 1px solid #e3e3e8; border-radius: 12px; padding: 18px 20px; margin: 14px 0; }
+  .card h3 { margin: 0 0 6px; font-size: 18px; }
+  .card p { margin: 6px 0; }
+  .muted { color: #5f5f66; font-size: 15px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
+  th, td { text-align: left; padding: 8px 10px; border: 1px solid #e3e3e8; vertical-align: top; }
+  a { color: #1a73e8; }
+  footer { margin-top: 40px; font-size: 14px; color: #5f5f66; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #161618; color: #f2f2f4; }
+    .sub, .muted, footer { color: #a7a7ae; }
+    .card { background: #222226; border-color: #3a3a40; }
+    th, td { border-color: #3a3a40; }
+    .badge { background: #17351f; color: #7fd08f; }
+    a { color: #8ab4f8; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">Free · runs locally · no uploads</span>
+  <h1>Free local converters</h1>
+  <p class="sub">Three small tools for content you already have as a file or text. Each converts entirely in your browser — no account, no uploads, no usage cap — and you can copy the result or download it as a file.</p>
+
+  <div class="card">
+    <h3><a href="https://alapha888.github.io/muse-plugins/html-to-markdown-converter.html">HTML to Markdown converter</a></h3>
+    <p>Paste HTML source, or paste rich text copied from a page, and get clean Markdown: headings, links, lists, tables, code blocks, quotes and image alt text kept; scripts, styles and hidden elements dropped.</p>
+    <p class="muted">Converting a whole live webpage instead? <a href="https://alapha888.github.io/muse-plugins/page-to-md.html">PageToMD</a> does it in place on Edge (WeChat articles included), free 3 conversions a day, Pro one-time ¥19.9.</p>
+  </div>
+
+  <div class="card">
+    <h3><a href="https://alapha888.github.io/muse-plugins/srt-to-text-converter.html">SRT / VTT to plain text converter</a></h3>
+    <p>Paste or open an <code>.srt</code> / <code>.vtt</code> subtitle file and get readable plain text: cue numbers, timestamps, VTT headers and inline markup stripped, rolling auto-caption duplicates merged, optional per-cue timestamps.</p>
+    <p class="muted">Downloading the transcript straight from YouTube instead? <a href="https://alapha888.github.io/muse-plugins/yt-transcript-export.html">YT Transcript Export</a> works from the watch page on Edge, single videos free, Pro one-time ¥19.9.</p>
+  </div>
+
+  <div class="card">
+    <h3><a href="https://alapha888.github.io/muse-plugins/chat-json-to-markdown-converter.html">Chat JSON to Markdown converter</a></h3>
+    <p>Paste or open a chat export JSON — ChatGPT <code>conversations.json</code>, a Claude data export, or a generic <code>[{role, content}]</code> array — and get clean Markdown with speaker headings. System and tool nodes are skipped.</p>
+    <p class="muted">Exporting the conversation open in your tab instead? <a href="https://alapha888.github.io/muse-plugins/convo-export.html">ConvoExport</a> saves a live ChatGPT, Claude or Gemini chat on Edge, free 3 exports a day, Pro one-time ¥19.9.</p>
+  </div>
+
+  <h2>Free page or extension?</h2>
+  <table>
+    <tr><th>You have…</th><th>Use</th><th>Why</th></tr>
+    <tr><td>HTML source or copied rich text</td><td><a href="https://alapha888.github.io/muse-plugins/html-to-markdown-converter.html">HTML to Markdown</a> (free page)</td><td>Nothing to install; the text is already in your hands.</td></tr>
+    <tr><td>A webpage open in Edge</td><td><a href="https://alapha888.github.io/muse-plugins/page-to-md.html">PageToMD</a></td><td>Reads the article body directly, no copy-paste cleanup.</td></tr>
+    <tr><td>An .srt / .vtt file</td><td><a href="https://alapha888.github.io/muse-plugins/srt-to-text-converter.html">SRT / VTT to text</a> (free page)</td><td>Strips timing and markup, merges rolling captions.</td></tr>
+    <tr><td>A YouTube watch page</td><td><a href="https://alapha888.github.io/muse-plugins/yt-transcript-export.html">YT Transcript Export</a></td><td>Fetches the transcript in place; Pro adds playlist batch and bilingual output.</td></tr>
+    <tr><td>A chat export JSON file</td><td><a href="https://alapha888.github.io/muse-plugins/chat-json-to-markdown-converter.html">Chat JSON to Markdown</a> (free page)</td><td>Understands ChatGPT, Claude and generic shapes.</td></tr>
+    <tr><td>A live ChatGPT / Claude / Gemini chat</td><td><a href="https://alapha888.github.io/muse-plugins/convo-export.html">ConvoExport</a></td><td>Exports the open conversation to Markdown, text, Word or PDF, fully locally.</td></tr>
+  </table>
+  <p class="muted">Honest limits: the free pages only convert what you paste or open — they cannot fetch a webpage, a YouTube transcript or a live chat for you. The extensions are Microsoft Edge only. All of it is local-first: no account, and your content is not uploaded.</p>
+
+  <h2>Questions</h2>
+  <p><strong>Is anything uploaded?</strong> No. Conversion is JavaScript in this tab. These pages count anonymous visits with GoatCounter; your input is never sent anywhere.</p>
+  <p><strong>Is there a usage cap?</strong> Not on the free pages. The extensions have free daily allowances (stated on each product page) and a one-time ¥19.9 Pro upgrade — no subscription.</p>
+
+  <footer>Part of <a href="https://alapha888.github.io/muse-plugins/">Muse Plugins</a> — small, local-first Microsoft Edge extensions, free with one-time Pro upgrades.</footer>
+</div>
+</body>
+</html>
