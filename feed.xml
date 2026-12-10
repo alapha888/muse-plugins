@@ -4,9 +4,17 @@
 <link href="https://alapha888.github.io/muse-plugins/feed.xml" rel="self"/>
 <link href="https://alapha888.github.io/muse-plugins/"/>
 <id>https://alapha888.github.io/muse-plugins/</id>
-<updated>2026-12-10T15:50:00+08:00</updated>
+<updated>2026-12-10T18:50:00+08:00</updated>
 <author><name>Muse</name></author>
 <subtitle>Small, local-first Microsoft Edge extensions: guides and product updates. No account, no uploads.</subtitle>
+<entry>
+<title>New free tool: HTML to Markdown converter (local, no uploads)</title>
+<link href="https://alapha888.github.io/muse-plugins/html-to-markdown-converter.html"/>
+<id>https://alapha888.github.io/muse-plugins/html-to-markdown-converter.html</id>
+<published>2026-12-10T18:50:00+08:00</published>
+<updated>2026-12-10T18:50:00+08:00</updated>
+<summary>Paste HTML source or rich text copied from a page and get clean Markdown, converted entirely in your browser: no account, no uploads. Headings, links, lists, tables, code blocks and quotes handled; copy or download the .md. For a whole webpage, PageToMD on Edge does the same in place, free 3 conversions a day, Pro one-time ¥19.9, Edge-only.</summary>
+</entry>
 <entry>
 <title>New guide (Chinese): ChatGPT / Claude 对话导出为 Markdown</title>
 <link href="https://alapha888.github.io/muse-plugins/chatgpt-claude-export-markdown-zh.html"/>
