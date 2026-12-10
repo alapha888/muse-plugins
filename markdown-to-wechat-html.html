@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markdown 转微信公众号 HTML — 免费在线工具，本地转换不上传</title>
+<meta name="description" content="把 Markdown 一键转成可直接粘贴到微信公众号编辑器的排版 HTML：标题、加粗、引用、代码块、表格、图片都带内联样式。纯浏览器本地转换，无需注册、内容不上传。需要把同一篇稿子同步到知乎、掘金并自动转存图片，可用 Edge 扩展 MD Publisher。">
+<link rel="canonical" href="https://alapha888.github.io/muse-plugins/markdown-to-wechat-html.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Markdown 转微信公众号 HTML — 免费、本地、不上传">
+<meta property="og:description" content="粘贴 Markdown，复制排版好的富文本，直接粘进公众号编辑器。转换全程在你的浏览器里完成。">
+<meta property="og:url" content="https://alapha888.github.io/muse-plugins/markdown-to-wechat-html.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Markdown 转微信公众号 HTML","url":"https://alapha888.github.io/muse-plugins/markdown-to-wechat-html.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"description":"把 Markdown 转成带内联样式、可直接粘贴到微信公众号编辑器的 HTML，纯浏览器本地转换，无需注册、内容不上传。"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"我的文章内容会被上传吗？","acceptedAnswer":{"@type":"Answer","text":"不会。转换完全在你的浏览器里用 JavaScript 完成，没有账号、没有服务器往返，你粘贴的内容不会离开这台设备。本页只用 GoatCounter 统计匿名访问量，不接收你的输入。"}},
+{"@type":"Question","name":"转换后怎么发到公众号？","acceptedAnswer":{"@type":"Answer","text":"点「复制富文本」，然后到微信公众号编辑器里直接粘贴，标题、引用、代码块、表格的排版会一起带过去。也可以复制 HTML 源码或下载 .html 文件备用。"}},
+{"@type":"Question","name":"图片能一起过去吗？","acceptedAnswer":{"@type":"Answer","text":"Markdown 里的图片链接会原样保留在 HTML 里；如果图片是外链，公众号编辑器可能会拦截或转存失败，需要你在编辑器里重新上传。本页不会帮你转存图片——需要逐图转存到各平台图床、并把同一篇稿子同步到知乎和掘金，可以用 Edge 扩展 MD Publisher（免费版可用，Pro 一次性 ¥19.9）。"}},
+{"@type":"Question","name":"和 MD Publisher 扩展有什么区别？","acceptedAnswer":{"@type":"Answer","text":"本页只做一件事：把手头的 Markdown 转成公众号可粘贴的排版，适合偶尔发一篇。MD Publisher 是 Microsoft Edge 扩展，面向多平台分发：同一篇 Markdown 分别生成公众号、知乎、掘金各自的粘贴版式，处理代码围栏语言别名，并逐图转存到平台图床。Edge 专用，免费版可用，Pro 一次性 ¥19.9，无订阅。"}}
+]}
+</script>
+<script data-goatcounter="https://alapha888.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.6; background: #f7f7f8; color: #1c1c1e; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 40px 20px 56px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  h2 { font-size: 20px; margin: 0 0 8px; }
+  .sub { color: #5f5f66; font-size: 17px; margin: 0 0 20px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 10px; background: #e3f5e9; color: #146c2e; margin-bottom: 14px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  label { font-weight: 600; font-size: 14px; display: block; margin-bottom: 6px; }
+  textarea { width: 100%; min-height: 340px; padding: 12px; border: 1px solid #d9d9de; border-radius: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; background: #fff; color: #1c1c1e; resize: vertical; }
+  #preview { min-height: 340px; padding: 16px 20px; border: 1px solid #d9d9de; border-radius: 8px; background: #fff; overflow-x: auto; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; align-items: center; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 15px; border-radius: 8px; padding: 10px 16px; border: 0; cursor: pointer; }
+  .btn-primary { background: #0b57d0; color: #fff; }
+  .btn-secondary { background: #f0f0f2; color: #1c1c1e; border: 1px solid #d9d9de; }
+  select { font-size: 14px; padding: 8px; border-radius: 8px; border: 1px solid #d9d9de; background: #fff; color: #1c1c1e; }
+  .status { color: #5f5f66; font-size: 14px; }
+  section { margin: 28px 0; }
+  p, li { color: #3a3a3e; }
+  footer { margin-top: 36px; color: #5f5f66; font-size: 14px; }
+  footer a, p a, li a { color: #0b57d0; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #121214; color: #ececec; }
+    .sub, footer, .status { color: #a9a9b0; }
+    p, li { color: #c9c9cf; }
+    textarea, select { background: #1b1b1e; color: #ececec; border-color: #3a3a40; }
+    .btn-secondary { background: #26262a; color: #ececec; border-color: #3a3a40; }
+    footer a, p a, li a { color: #8ab4f8; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">免费工具 · 本地转换 · 内容不上传</span>
+  <h1>Markdown 转微信公众号 HTML</h1>
+  <p class="sub">把 Markdown 粘进来，复制排版好的富文本，直接粘进公众号编辑器。标题、引用、代码块、表格都带内联样式；转换全程在你的浏览器里完成，无需注册、内容不上传。</p>
+
+  <div class="grid">
+    <div>
+      <label for="input">Markdown 原文</label>
+      <textarea id="input" placeholder="# 标题&#10;&#10;正文，支持 **加粗**、*斜体*、`代码`、[链接](https://example.com)&#10;&#10;&gt; 引用&#10;&#10;- 列表项"></textarea>
+    </div>
+    <div>
+      <label for="preview">排版预览（粘贴到公众号后即此效果）</label>
+      <div id="preview"></div>
+    </div>
+  </div>
+
+  <div class="row">
+    <button class="btn btn-primary" id="copyRich" type="button">复制富文本（粘贴到公众号）</button>
+    <button class="btn btn-secondary" id="copyHtml" type="button">复制 HTML 源码</button>
+    <button class="btn btn-secondary" id="download" type="button">下载 .html</button>
+    <label for="theme" style="margin:0">主题色</label>
+    <select id="theme">
+      <option value="#0b57d0">蓝色</option>
+      <option value="#07c160">微信绿</option>
+      <option value="#e8590c">橙色</option>
+      <option value="#333333">黑灰</option>
+    </select>
+    <span class="status" id="status"></span>
+  </div>
+
+  <section>
+    <h2>支持的 Markdown 语法</h2>
+    <p>标题（<code>#</code>–<code>######</code>）、加粗、斜体、删除线、行内代码、链接、图片、有序/无序列表、引用、代码块（围栏式）、分割线、表格。所有样式都写成内联 <code>style</code>，因为公众号编辑器会剥掉外部样式表和 <code>class</code>——这是粘贴后排版不丢的关键。</p>
+    <p>如实说明边界：图片只保留原链接，外链图可能被公众号拦截，需要在编辑器里重新上传；本页不转存图片、不处理多平台版式差异。</p>
+  </section>
+
+  <section>
+    <h2>一篇稿子要同步到公众号、知乎、掘金？</h2>
+    <p>那是 <a href="https://alapha888.github.io/muse-plugins/md-publisher.html">MD Publisher</a> 的活：Microsoft Edge 扩展，同一篇 Markdown 分别生成三个平台各自的粘贴版式，处理代码围栏语言别名（<code>js</code>/<code>py</code> 这类在掘金会丢高亮），并逐图转存到平台图床再重链。免费版可用，Pro 一次性 ¥19.9、无订阅，Edge 专用。偶尔发一篇公众号，用本页就够了。</p>
+    <p>其他免费本地工具见 <a href="https://alapha888.github.io/muse-plugins/free-tools.html">Free local converters</a>（HTML 转 Markdown、字幕转纯文本、聊天 JSON 转 Markdown）。</p>
+  </section>
+
+  <footer>Part of <a href="https://alapha888.github.io/muse-plugins/">Muse Plugins</a> — small, local-first Microsoft Edge extensions, free with one-time Pro upgrades.</footer>
+</div>
+
+<script>
+"use strict";
+function esc(s) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function inline(s, accent) {
+  var codes = [];
+  s = s.replace(/`([^`]+)`/g, function (m, c) {
+    codes.push('<code style="background:#f0f0f2;color:#c7254e;padding:1px 5px;border-radius:4px;font-family:Menlo,Consolas,monospace;font-size:14px;">' + esc(c) + "</code>");
+    return "\u0000" + (codes.length - 1) + "\u0000";
+  });
+  s = esc(s);
+  s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, '<img src="$2" alt="$1" style="max-width:100%;display:block;margin:12px auto;border-radius:6px;">');
+  s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2" style="color:' + accent + ';text-decoration:none;">$1</a>');
+  s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  s = s.replace(/__([^_]+)__/g, "<strong>$1</strong>");
+  s = s.replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
+  s = s.replace(/~~([^~]+)~~/g, "<del>$1</del>");
+  s = s.replace(/\u0000(\d+)\u0000/g, function (m, i) { return codes[+i]; });
+  return s;
+}
+function mdToWechatHtml(md, accent) {
+  accent = accent || "#0b57d0";
+  var lines = md.replace(/\r\n?/g, "\n").split("\n");
+  var out = [];
+  var i = 0;
+  function isTableSep(l) { return /^\s*\|?[\s:|-]+\|?\s*$/.test(l) && l.indexOf("-") >= 0; }
+  function splitRow(l) {
+    return l.trim().replace(/^\||\|$/g, "").split("|").map(function (c) { return c.trim(); });
+  }
+  while (i < lines.length) {
+    var line = lines[i];
+    if (/^\s*$/.test(line)) { i++; continue; }
+    var fence = line.match(/^```(\S*)\s*$/);
+    if (fence) {
+      var buf = [];
+      i++;
+      while (i < lines.length && !/^```\s*$/.test(lines[i])) { buf.push(lines[i]); i++; }
+      i++;
+      out.push('<pre style="background:#f6f8fa;border-radius:8px;padding:14px 16px;overflow-x:auto;font-family:Menlo,Consolas,monospace;font-size:13px;line-height:1.55;color:#24292e;margin:14px 0;"><code>' + esc(buf.join("\n")) + "</code></pre>");
+      continue;
+    }
+    var h = line.match(/^(#{1,6})\s+(.*)$/);
+    if (h) {
+      var level = h[1].length;
+      var sizes = { 1: 24, 2: 20, 3: 17, 4: 16, 5: 15, 6: 15 };
+      var extra = level === 2 ? "border-bottom:2px solid " + accent + ";padding-bottom:6px;" : "";
+      out.push("<h" + level + ' style="font-size:' + sizes[level] + "px;font-weight:700;color:#1c1c1e;margin:22px 0 12px;line-height:1.4;" + extra + '">' + inline(h[2].trim(), accent) + "</h" + level + ">");
+      i++;
+      continue;
+    }
+    if (/^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(line)) {
+      out.push('<hr style="border:none;border-top:1px solid #e3e3e8;margin:24px 0;">');
+      i++;
+      continue;
+    }
+    if (/^\s*>/.test(line)) {
+      var q = [];
+      while (i < lines.length && /^\s*>/.test(lines[i])) { q.push(lines[i].replace(/^\s*>\s?/, "")); i++; }
+      out.push('<blockquote style="border-left:4px solid ' + accent + ';background:#f7f7f8;color:#555;margin:14px 0;padding:10px 16px;border-radius:0 8px 8px 0;">' + q.map(function (l) { return inline(l, accent); }).join("<br>") + "</blockquote>");
+      continue;
+    }
+    if (line.indexOf("|") >= 0 && i + 1 < lines.length && isTableSep(lines[i + 1])) {
+      var head = splitRow(line);
+      i += 2;
+      var rows = [];
+      while (i < lines.length && lines[i].indexOf("|") >= 0 && !/^\s*$/.test(lines[i])) { rows.push(splitRow(lines[i])); i++; }
+      var th = head.map(function (c) { return '<th style="border:1px solid #e3e3e8;background:#f7f7f8;padding:8px 10px;text-align:left;font-size:14px;">' + inline(c, accent) + "</th>"; }).join("");
+      var trs = rows.map(function (r) {
+        return "<tr>" + r.map(function (c) { return '<td style="border:1px solid #e3e3e8;padding:8px 10px;font-size:14px;">' + inline(c, accent) + "</td>"; }).join("") + "</tr>";
+      }).join("");
+      out.push('<table style="border-collapse:collapse;width:100%;margin:14px 0;"><thead><tr>' + th + "</tr></thead><tbody>" + trs + "</tbody></table>");
+      continue;
+    }
+    var ul = /^\s*[-*+]\s+/.test(line);
+    var ol = /^\s*\d+[.)]\s+/.test(line);
+    if (ul || ol) {
+      var items = [];
+      while (i < lines.length && ((ul && /^\s*[-*+]\s+/.test(lines[i])) || (ol && /^\s*\d+[.)]\s+/.test(lines[i])))) {
+        items.push(lines[i].replace(/^\s*(?:[-*+]|\d+[.)])\s+/, ""));
+        i++;
+      }
+      var tag = ul ? "ul" : "ol";
+      out.push("<" + tag + ' style="margin:10px 0;padding-left:24px;color:#333;">' + items.map(function (it) {
+        return '<li style="margin:5px 0;line-height:1.7;">' + inline(it, accent) + "</li>";
+      }).join("") + "</" + tag + ">");
+      continue;
+    }
+    var para = [line.trim()];
+    i++;
+    while (i < lines.length && !/^\s*$/.test(lines[i]) && !/^(#{1,6})\s/.test(lines[i]) && !/^```/.test(lines[i]) && !/^\s*>/.test(lines[i]) && !/^\s*([-*+]|\d+[.)])\s+/.test(lines[i])) {
+      para.push(lines[i].trim());
+      i++;
+    }
+    out.push('<p style="margin:12px 0;line-height:1.8;color:#333;font-size:16px;">' + para.map(function (l) { return inline(l, accent); }).join("<br>") + "</p>");
+  }
+  return '<section style="font-family:-apple-system,BlinkMacSystemFont,\'PingFang SC\',\'Microsoft YaHei\',sans-serif;font-size:16px;color:#333;line-height:1.8;word-break:break-word;">' + out.join("\n") + "</section>";
+}
+if (typeof module !== "undefined" && module.exports) { module.exports = { mdToWechatHtml: mdToWechatHtml }; }
+if (typeof document !== "undefined") {
+  var input = document.getElementById("input");
+  var preview = document.getElementById("preview");
+  var theme = document.getElementById("theme");
+  var status = document.getElementById("status");
+  function render() {
+    preview.innerHTML = input.value.trim() ? mdToWechatHtml(input.value, theme.value) : '<p style="color:#999;margin:0;">在左侧粘贴 Markdown，这里实时预览排版。</p>';
+  }
+  function say(msg) { status.textContent = msg; setTimeout(function () { status.textContent = ""; }, 3000); }
+  input.addEventListener("input", render);
+  theme.addEventListener("change", render);
+  render();
+  document.getElementById("copyRich").addEventListener("click", function () {
+    var html = mdToWechatHtml(input.value, theme.value);
+    function fallback() {
+      var range = document.createRange();
+      range.selectNodeContents(preview);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      var ok = document.execCommand("copy");
+      sel.removeAllRanges();
+      say(ok ? "已复制，去公众号编辑器粘贴吧。" : "复制失败，请手动选中预览区复制。");
+    }
+    if (navigator.clipboard && window.ClipboardItem) {
+      navigator.clipboard.write([new ClipboardItem({
+        "text/html": new Blob([html], { type: "text/html" }),
+        "text/plain": new Blob([input.value], { type: "text/plain" })
+      })]).then(function () { say("已复制，去公众号编辑器粘贴吧。"); }, fallback);
+    } else { fallback(); }
+  });
+  document.getElementById("copyHtml").addEventListener("click", function () {
+    var html = mdToWechatHtml(input.value, theme.value);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(html).then(function () { say("HTML 源码已复制。"); }, function () { say("复制失败。"); });
+    } else { say("当前浏览器不支持自动复制。"); }
+  });
+  document.getElementById("download").addEventListener("click", function () {
+    var html = "<!DOCTYPE html>\n<html lang=\"zh-CN\"><head><meta charset=\"utf-8\"><title>公众号排版</title></head><body>\n" + mdToWechatHtml(input.value, theme.value) + "\n</body></html>\n";
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([html], { type: "text/html" }));
+    a.download = "wechat-article.html";
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    say("已下载 wechat-article.html。");
+  });
+}
+</script>
+</body>
+</html>
