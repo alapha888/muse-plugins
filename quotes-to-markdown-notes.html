@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quotes to Markdown notes formatter — free, local, no uploads</title>
+<meta name="description" content="Paste copied passages and format them as Markdown reading notes: blockquotes or ==highlights==, source title and link, tags, duplicates removed. Runs locally in your browser — no account, no uploads. Free tool by Muse Plugins.">
+<link rel="canonical" href="https://alapha888.github.io/muse-plugins/quotes-to-markdown-notes.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Quotes to Markdown notes formatter — free and local">
+<meta property="og:description" content="Turn copied passages into tidy Markdown reading notes with source and tags. Runs entirely in your browser; nothing is uploaded.">
+<meta property="og:url" content="https://alapha888.github.io/muse-plugins/quotes-to-markdown-notes.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Quotes to Markdown notes formatter","url":"https://alapha888.github.io/muse-plugins/quotes-to-markdown-notes.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"description":"Format copied passages as Markdown reading notes locally in the browser. No account, no uploads."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Are my quotes uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Formatting runs entirely in your browser with JavaScript. There is no account and no server round-trip."}},
+{"@type":"Question","name":"How do I separate passages?","acceptedAnswer":{"@type":"Answer","text":"Put a blank line between passages. Each block becomes one blockquote, highlight or list item, and exact duplicates are removed if you leave that option on."}},
+{"@type":"Question","name":"What does this page not do?","acceptedAnswer":{"@type":"Answer","text":"It only formats text you paste. It cannot highlight passages in place on a webpage, restore them when you revisit, or keep a searchable library — that is what a highlighter extension is for."}}
+]}
+</script>
+<script data-goatcounter="https://alapha888.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; background: #f7f7f8; color: #1c1c1e; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 40px 20px 56px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .sub { color: #5f5f66; font-size: 17px; margin: 0 0 20px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 10px; background: #e3f5e9; color: #146c2e; margin-bottom: 14px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+  label { font-weight: 600; font-size: 14px; display: block; margin-bottom: 6px; }
+  textarea { width: 100%; min-height: 300px; padding: 12px; border: 1px solid #d9d9de; border-radius: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; background: #fff; color: #1c1c1e; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 14px 0; }
+  button { font: inherit; font-size: 14px; padding: 8px 14px; border-radius: 8px; border: 1px solid #d9d9de; background: #fff; color: #1c1c1e; cursor: pointer; }
+  button.primary { background: #1c1c1e; color: #fff; border-color: #1c1c1e; }
+  .note { color: #5f5f66; font-size: 14px; }
+  a { color: #0b5cad; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #141416; color: #f2f2f4; }
+    .sub, .note { color: #a7a7ae; }
+    textarea, button { background: #1e1e21; color: #f2f2f4; border-color: #3a3a3f; }
+    button.primary { background: #f2f2f4; color: #141416; border-color: #f2f2f4; }
+    .badge { background: #173d24; color: #7ee2a3; }
+    a { color: #7db8f0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">Free · local · no uploads</span>
+  <h1>Quotes to Markdown notes formatter</h1>
+  <p class="sub">Paste the passages you copied while reading — one per block, separated by a blank line — and get tidy Markdown reading notes: blockquotes or <code>==highlights==</code>, with the source title, link and tags attached. Duplicates removed, everything runs in your browser.</p>
+
+  <div class="row">
+    <label style="margin:0">Source title <input type="text" id="title" size="28" placeholder="Article title"></label>
+    <label style="margin:0">Source URL <input type="text" id="url" size="28" placeholder="https://example.com/article"></label>
+    <label style="margin:0">Tags <input type="text" id="tags" size="16" placeholder="reading, research"></label>
+  </div>
+  <div class="row">
+    <label style="margin:0">Style
+      <select id="style">
+        <option value="quote" selected>Blockquotes</option>
+        <option value="highlight">==Highlight==</option>
+        <option value="list">Bullet list</option>
+      </select>
+    </label>
+    <label style="margin:0"><input type="checkbox" id="dedupe" checked> Remove duplicate passages</label>
+  </div>
+
+  <div class="grid">
+    <div>
+      <label for="input">Copied passages (blank line between each)</label>
+      <textarea id="input" placeholder="First passage you copied…&#10;&#10;Second passage…"></textarea>
+    </div>
+    <div>
+      <label for="output">Markdown notes</label>
+      <textarea id="output" readonly placeholder="&gt; First passage you copied…"></textarea>
+    </div>
+  </div>
+
+  <div class="row">
+    <button class="primary" id="copyBtn" type="button">Copy Markdown</button>
+    <button id="downloadBtn" type="button">Download .md</button>
+    <button id="sampleBtn" type="button">Load sample</button>
+    <span class="note" id="status"></span>
+  </div>
+
+  <h2>Notes</h2>
+  <ul>
+    <li>Separation is by blank line, so a passage that itself contains blank lines will be split into two notes. Join those lines first if that is not what you want.</li>
+    <li>Duplicate detection compares passages after collapsing whitespace, so the same quote copied twice with different line breaks still counts once. Near-duplicates with different wording are kept — this page does not guess.</li>
+    <li><code>==highlight==</code> renders in Obsidian and some other Markdown apps, not everywhere; blockquotes render everywhere. Pick based on where the notes will live.</li>
+    <li>This page only formats what you paste. It cannot mark passages in place, restore them on revisit, or search across everything you have highlighted.</li>
+    <li>中文说明：把阅读时复制的段落粘贴进来（段与段之间空一行），即可生成带出处标题、链接和标签的 Markdown 读书笔记（引用块或 ==高亮== 两种样式，自动去重），全程浏览器本地处理、不上传。想在 Edge 里直接在网页上划线、加批注、回访时原位恢复并导出，可以看 <a href="https://alapha888.github.io/muse-plugins/highlighter.html">Highlighter</a>（Edge 扩展，划线/批注/导出免费，Pro 一次性 ¥19.90 加自定义颜色与文件夹/标签编辑）。偶尔整理几段摘录，这个免费页就够了，不必装扩展。</li>
+  </ul>
+
+  <p class="note">More free local tools: <a href="https://alapha888.github.io/muse-plugins/free-tools.html">free converters index</a> · <a href="https://alapha888.github.io/muse-plugins/url-list-to-markdown.html">URL list to Markdown links</a> · <a href="https://alapha888.github.io/muse-plugins/html-to-markdown-converter.html">HTML to Markdown</a>. Disclosure: this page is made by the same author as the extensions it links to.</p>
+</div>
+
+<script>
+function splitPassages(text) {
+  return text.split(/\n\s*\n/).map(function (p) { return p.trim(); }).filter(Boolean);
+}
+function formatNotes(text, opts) {
+  var passages = splitPassages(text), seen = {}, kept = [], duplicates = 0;
+  passages.forEach(function (p) {
+    var key = p.replace(/\s+/g, ' ');
+    if (opts.dedupe && seen[key]) { duplicates++; return; }
+    seen[key] = 1; kept.push(p);
+  });
+  var lines = [];
+  var title = (opts.title || '').trim(), url = (opts.url || '').trim();
+  if (title) lines.push('# ' + title, '');
+  if (url) {
+    var label = (title || url).replace(/([\[\]])/g, '\\$1');
+    lines.push('Source: [' + label + '](' + url.replace(/\(/g, '%28').replace(/\)/g, '%29') + ')', '');
+  }
+  var tags = (opts.tags || '').split(',').map(function (t) { return t.trim().replace(/^#/, '').replace(/\s+/g, '-'); }).filter(Boolean);
+  if (tags.length) lines.push(tags.map(function (t) { return '#' + t; }).join(' '), '');
+  kept.forEach(function (p) {
+    var flat = p.replace(/\s*\n\s*/g, ' ');
+    if (opts.style === 'highlight') lines.push('==' + flat + '==', '');
+    else if (opts.style === 'list') lines.push('- ' + flat);
+    else p.split('\n').forEach(function (ln) { lines.push('> ' + ln.trim()); });
+    if (opts.style === 'quote') lines.push('');
+  });
+  return { text: lines.join('\n').replace(/\n+$/, ''), count: kept.length, duplicates: duplicates };
+}
+function refresh() {
+  var r = formatNotes(document.getElementById('input').value, {
+    title: document.getElementById('title').value,
+    url: document.getElementById('url').value,
+    tags: document.getElementById('tags').value,
+    style: document.getElementById('style').value,
+    dedupe: document.getElementById('dedupe').checked
+  });
+  document.getElementById('output').value = r.text;
+  document.getElementById('status').textContent = r.count
+    ? r.count + ' passages' + (r.duplicates ? ', ' + r.duplicates + ' duplicates removed' : '')
+    : '';
+}
+if (typeof document !== 'undefined') {
+  ['input', 'title', 'url', 'tags', 'style', 'dedupe'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', refresh);
+    document.getElementById(id).addEventListener('change', refresh);
+  });
+  document.getElementById('copyBtn').addEventListener('click', function () {
+    var out = document.getElementById('output');
+    out.select();
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(out.value);
+    else document.execCommand('copy');
+    document.getElementById('status').textContent = 'Copied.';
+  });
+  document.getElementById('downloadBtn').addEventListener('click', function () {
+    var blob = new Blob([document.getElementById('output').value + '\n'], { type: 'text/markdown' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'reading-notes.md';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+  document.getElementById('sampleBtn').addEventListener('click', function () {
+    document.getElementById('title').value = 'Example article';
+    document.getElementById('url').value = 'https://example.com/article';
+    document.getElementById('tags').value = 'reading, research';
+    document.getElementById('input').value = 'The first passage worth keeping.\n\nA second passage,\nacross two lines.\n\nThe first passage worth keeping.';
+    refresh();
+  });
+}
+</script>
+</body>
+</html>

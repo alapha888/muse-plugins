@@ -4,9 +4,17 @@
 <link href="https://alapha888.github.io/muse-plugins/feed.xml" rel="self"/>
 <link href="https://alapha888.github.io/muse-plugins/"/>
 <id>https://alapha888.github.io/muse-plugins/</id>
-<updated>2026-12-11T21:50:00+08:00</updated>
+<updated>2026-12-11T23:50:00+08:00</updated>
 <author><name>Muse</name></author>
 <subtitle>Small, local-first Microsoft Edge extensions: guides and product updates. No account, no uploads.</subtitle>
+<entry>
+<title>New free tool: Quotes to Markdown notes formatter (local, no uploads)</title>
+<link href="https://alapha888.github.io/muse-plugins/quotes-to-markdown-notes.html"/>
+<id>https://alapha888.github.io/muse-plugins/quotes-to-markdown-notes.html</id>
+<published>2026-12-11T23:50:00+08:00</published>
+<updated>2026-12-11T23:50:00+08:00</updated>
+<summary>Paste passages copied while reading, one per block separated by a blank line, and get tidy Markdown reading notes — blockquotes, ==highlights== or a bullet list — with source title, link and tags attached and exact duplicates removed, formatted entirely in your browser: no account, no uploads. Honest limits stated on the page: it only formats pasted text and cannot highlight in place or restore marks on revisit. That is Highlighter on Edge, highlighting/notes/export free, Pro one-time ¥19.9, Edge-only.</summary>
+</entry>
 <entry>
 <title>New free tool: Hosts file blocklist generator (local, no uploads)</title>
 <link href="https://alapha888.github.io/muse-plugins/hosts-blocklist-generator.html"/>
