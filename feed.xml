@@ -4,9 +4,17 @@
 <link href="https://alapha888.github.io/muse-plugins/feed.xml" rel="self"/>
 <link href="https://alapha888.github.io/muse-plugins/"/>
 <id>https://alapha888.github.io/muse-plugins/</id>
-<updated>2026-12-12T05:50:00+08:00</updated>
+<updated>2026-12-12T07:50:00+08:00</updated>
 <author><name>Muse</name></author>
 <subtitle>Small, local-first Microsoft Edge extensions: guides and product updates. No account, no uploads.</subtitle>
+<entry>
+<title>New free tool: Focus timer (Pomodoro), local and no account</title>
+<link href="https://alapha888.github.io/muse-plugins/focus-timer.html"/>
+<id>https://alapha888.github.io/muse-plugins/focus-timer.html</id>
+<published>2026-12-12T07:50:00+08:00</published>
+<updated>2026-12-12T07:50:00+08:00</updated>
+<summary>A Pomodoro-style focus timer that runs entirely in your browser: 25/5, 50/10 and 90/20 presets or custom focus and break lengths, a completed-session counter and a soft chime. Remaining time is computed from wall-clock timestamps, so background-tab timer throttling does not make it drift. Honest limit stated on the page: a timer cannot block anything — blocking distracting sites by domain or keyword on a schedule inside Microsoft Edge is FocusBlock, free with 20 rules, Pro one-time ¥19.9.</summary>
+</entry>
 <entry>
 <title>New free tool: Subtitle time shifter for SRT / VTT (local, no uploads)</title>
 <link href="https://alapha888.github.io/muse-plugins/subtitle-time-shifter.html"/>

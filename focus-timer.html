@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Focus timer (Pomodoro) — free, local, no account</title>
+<meta name="description" content="A free Pomodoro-style focus timer in your browser: 25/5 and 50/10 presets or custom focus and break lengths, cycle counter and a soft chime. No account, no uploads. To also block distracting sites on a schedule in Edge, see FocusBlock.">
+<link rel="canonical" href="https://alapha888.github.io/muse-plugins/focus-timer.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Focus timer (Pomodoro) — free, local, no account">
+<meta property="og:description" content="25/5, 50/10 or custom focus and break lengths, with a cycle counter and soft chime. Runs entirely in your browser.">
+<meta property="og:url" content="https://alapha888.github.io/muse-plugins/focus-timer.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Focus timer","url":"https://alapha888.github.io/muse-plugins/focus-timer.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"description":"Pomodoro-style focus timer with presets, custom lengths, cycle counter and chime, running locally in the browser. No account, no uploads."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Does the timer keep running if I switch tabs?","acceptedAnswer":{"@type":"Answer","text":"Yes. The countdown is computed from wall-clock timestamps, not by counting ticks, so a background tab that throttles timers still shows the correct remaining time when you return, and the phase change is applied then. The chime may only sound once the tab is audible again, which is a browser autoplay rule, not a timer error."}},
+{"@type":"Question","name":"Is anything uploaded or tracked?","acceptedAnswer":{"@type":"Answer","text":"No account and no uploads. Your settings and cycle count stay in this page. The page counts anonymous visits with GoatCounter, which receives nothing about your sessions."}},
+{"@type":"Question","name":"How is this different from FocusBlock?","acceptedAnswer":{"@type":"Answer","text":"This page only times focus and break phases; it cannot block anything. FocusBlock is a Microsoft Edge extension that blocks distracting sites by domain or keyword, on schedules, with a password lock, its own focus timer and usage statistics, all locally. Free with 20 rules; Pro is a one-time ¥19.9. Edge only."}}
+]}
+</script>
+<script data-goatcounter="https://alapha888.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; background: #f7f7f8; color: #1c1c1e; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 40px 20px 56px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .sub { color: #5f5f66; font-size: 17px; margin: 0 0 20px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 10px; background: #e3f5e9; color: #146c2e; margin-bottom: 14px; }
+  .clock { text-align: center; padding: 28px 12px; border: 1px solid #d9d9de; border-radius: 12px; background: #fff; }
+  .phase { font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #5f5f66; }
+  .time { font-size: 76px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .cycles { color: #5f5f66; font-size: 14px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; align-items: center; justify-content: center; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 15px; border-radius: 8px; padding: 10px 16px; border: 0; cursor: pointer; }
+  .btn-primary { background: #0b57d0; color: #fff; }
+  .btn-secondary { background: #f0f0f2; color: #1c1c1e; border: 1px solid #d9d9de; }
+  .opt { font-size: 14px; display: inline-flex; gap: 6px; align-items: center; margin-right: 6px; }
+  .opt input { width: 72px; padding: 8px; border: 1px solid #d9d9de; border-radius: 8px; font-size: 15px; background: #fff; color: #1c1c1e; }
+  section { margin: 28px 0; }
+  h2 { font-size: 20px; margin: 0 0 8px; }
+  p, li { color: #3a3a3e; }
+  footer { margin-top: 36px; color: #5f5f66; font-size: 14px; }
+  footer a, p a, li a { color: #0b57d0; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #121214; color: #ececec; }
+    .sub, footer, .phase, .cycles { color: #a9a9b0; }
+    p, li { color: #c9c9cf; }
+    .clock, .opt input { background: #1b1b1e; color: #ececec; border-color: #3a3a40; }
+    .btn-secondary { background: #26262a; color: #ececec; border-color: #3a3a40; }
+    footer a, p a, li a { color: #8ab4f8; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">Free tool · runs locally</span>
+  <h1>Focus timer (Pomodoro)</h1>
+  <p class="sub">Work in timed sprints with real breaks: 25 minutes on, 5 off — or 50/10, or your own lengths. The countdown is computed from the wall clock, so switching tabs does not make it drift. No account, nothing uploaded.</p>
+  <div class="clock">
+    <div class="phase" id="phase">Focus</div>
+    <div class="time" id="time">25:00</div>
+    <div class="cycles" id="cycles">Completed focus sessions: 0</div>
+  </div>
+  <div class="row">
+    <button class="btn btn-primary" id="toggle">Start</button>
+    <button class="btn btn-secondary" id="skip">Skip phase</button>
+    <button class="btn btn-secondary" id="reset">Reset</button>
+  </div>
+  <div class="row">
+    <button class="btn btn-secondary" data-preset="25,5">25 / 5</button>
+    <button class="btn btn-secondary" data-preset="50,10">50 / 10</button>
+    <button class="btn btn-secondary" data-preset="90,20">90 / 20</button>
+    <span class="opt"><label for="focusMin">Focus (min)</label><input type="number" id="focusMin" value="25" min="1" max="480"></span>
+    <span class="opt"><label for="breakMin">Break (min)</label><input type="number" id="breakMin" value="5" min="1" max="480"></span>
+    <span class="opt"><label><input type="checkbox" id="chime" checked style="width:auto"> Chime</label></span>
+  </div>
+  <section>
+    <h2>Honest limits</h2>
+    <p>This page only times phases — it cannot block a site, close a tab, or stop you opening a new one. If the timer alone is not enough and you want the distracting sites actually unreachable during work hours, that is what <a href="https://alapha888.github.io/muse-plugins/focus-block.html">FocusBlock</a> does inside Microsoft Edge: block by domain or keyword, on schedules, with a password lock, its own focus timer and usage statistics, all locally. Free with 20 rules; Pro (unlimited rules, schedules, password lock, timer, statistics) is a one-time ¥19.9, no subscription. Edge only — if you only need an occasional timer, this free page is enough and you should not install anything.</p>
+    <p><a class="btn btn-primary" href="https://microsoftedge.microsoft.com/addons/detail/kdpeddhiegpfadpjiaieoaeiloebgdhp">Get FocusBlock on Edge</a></p>
+  </section>
+  <section>
+    <h2>Questions</h2>
+    <p><strong>Does it drift in a background tab?</strong> No. Remaining time is recomputed from timestamps on every tick, so browser timer throttling in background tabs does not accumulate error; when a phase ends while the tab is hidden, the next phase is applied as soon as the tab runs again.</p>
+    <p><strong>Why did the chime not sound?</strong> Browsers only allow audio after you have interacted with the page, and some mute hidden tabs. Pressing Start counts as the interaction; if the tab was muted by the browser, the phase still changes and the tab title shows the new countdown.</p>
+  </section>
+  <footer>Free tool by <a href="https://alapha888.github.io/muse-plugins/">Muse Plugins</a> — small, local-first Microsoft Edge extensions. <a href="https://alapha888.github.io/muse-plugins/free-tools.html">All free tools</a>.</footer>
+</div>
+<script>
+(function () {
+  "use strict";
+  function clampMinutes(v, fallback) {
+    var n = Math.round(Number(v));
+    if (!isFinite(n)) return fallback;
+    return Math.min(480, Math.max(1, n));
+  }
+  function formatClock(totalSeconds) {
+    var s = Math.max(0, Math.ceil(totalSeconds));
+    var m = Math.floor(s / 60), r = s % 60;
+    return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r;
+  }
+  // Pure phase machine: given state and now, advance through elapsed phases.
+  function advance(state, nowMs) {
+    var s = { phase: state.phase, endsAt: state.endsAt, cycles: state.cycles };
+    var guard = 0;
+    while (s.endsAt !== null && nowMs >= s.endsAt && guard < 1000) {
+      guard++;
+      if (s.phase === "focus") { s.cycles++; s.phase = "break"; s.endsAt += state.breakMin * 60000; }
+      else { s.phase = "focus"; s.endsAt += state.focusMin * 60000; }
+    }
+    return s;
+  }
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = { clampMinutes: clampMinutes, formatClock: formatClock, advance: advance };
+    return;
+  }
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { phase: "focus", endsAt: null, remainingMs: 25 * 60000, cycles: 0, focusMin: 25, breakMin: 5, running: false };
+  var timer = null, audioCtx = null;
+  function phaseMinutes() { return state.phase === "focus" ? state.focusMin : state.breakMin; }
+  function render() {
+    var remain = state.running ? Math.max(0, state.endsAt - Date.now()) : state.remainingMs;
+    $("time").textContent = formatClock(remain / 1000);
+    $("phase").textContent = state.phase === "focus" ? "Focus" : "Break";
+    $("cycles").textContent = "Completed focus sessions: " + state.cycles;
+    $("toggle").textContent = state.running ? "Pause" : (state.remainingMs < phaseMinutes() * 60000 ? "Resume" : "Start");
+    document.title = formatClock(remain / 1000) + " " + (state.phase === "focus" ? "Focus" : "Break") + " — Focus timer";
+  }
+  function chime() {
+    if (!$("chime").checked) return;
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      var t = audioCtx.currentTime;
+      [880, 660].forEach(function (freq, i) {
+        var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.frequency.value = freq; o.type = "sine";
+        g.gain.setValueAtTime(0.0001, t + i * 0.25);
+        g.gain.exponentialRampToValueAtTime(0.2, t + i * 0.25 + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.25 + 0.45);
+        o.connect(g).connect(audioCtx.destination);
+        o.start(t + i * 0.25); o.stop(t + i * 0.25 + 0.5);
+      });
+    } catch (e) { /* audio unavailable; phase still changes */ }
+  }
+  function tick() {
+    var before = state.phase;
+    var next = advance(state, Date.now());
+    if (next.phase !== before || next.cycles !== state.cycles) chime();
+    state.phase = next.phase; state.endsAt = next.endsAt; state.cycles = next.cycles;
+    render();
+  }
+  function start() {
+    state.endsAt = Date.now() + state.remainingMs;
+    state.running = true;
+    timer = setInterval(tick, 250);
+    render();
+  }
+  function pause() {
+    state.remainingMs = Math.max(0, state.endsAt - Date.now());
+    state.running = false;
+    clearInterval(timer); timer = null;
+    render();
+  }
+  function applyLengths() {
+    state.focusMin = clampMinutes($("focusMin").value, 25);
+    state.breakMin = clampMinutes($("breakMin").value, 5);
+    $("focusMin").value = state.focusMin;
+    $("breakMin").value = state.breakMin;
+    if (!state.running) state.remainingMs = phaseMinutes() * 60000;
+    render();
+  }
+  $("toggle").addEventListener("click", function () { state.running ? pause() : start(); });
+  $("skip").addEventListener("click", function () {
+    if (state.phase === "focus") state.cycles++;
+    state.phase = state.phase === "focus" ? "break" : "focus";
+    state.remainingMs = phaseMinutes() * 60000;
+    if (state.running) state.endsAt = Date.now() + state.remainingMs;
+    render();
+  });
+  $("reset").addEventListener("click", function () {
+    if (state.running) pause();
+    state.phase = "focus"; state.cycles = 0;
+    state.remainingMs = state.focusMin * 60000;
+    render();
+  });
+  document.querySelectorAll("[data-preset]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var parts = btn.getAttribute("data-preset").split(",");
+      $("focusMin").value = parts[0]; $("breakMin").value = parts[1];
+      if (state.running) pause();
+      state.phase = "focus";
+      applyLengths();
+    });
+  });
+  $("focusMin").addEventListener("change", applyLengths);
+  $("breakMin").addEventListener("change", applyLengths);
+  render();
+})();
+</script>
+</body>
+</html>
