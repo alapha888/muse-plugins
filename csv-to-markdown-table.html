@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSV to Markdown table converter — free, local, no uploads</title>
+<meta name="description" content="Paste CSV or TSV (or copy cells from Excel / Google Sheets) and get a clean Markdown table. Quoted fields, embedded commas and pipe characters handled. Converted locally in your browser — no account, no uploads. Free tool by Muse Plugins.">
+<link rel="canonical" href="https://alapha888.github.io/muse-plugins/csv-to-markdown-table.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CSV to Markdown table converter — free and local">
+<meta property="og:description" content="Turn CSV, TSV or spreadsheet cells into a Markdown table. Runs entirely in your browser; nothing is uploaded.">
+<meta property="og:url" content="https://alapha888.github.io/muse-plugins/csv-to-markdown-table.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"CSV to Markdown table converter","url":"https://alapha888.github.io/muse-plugins/csv-to-markdown-table.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"description":"Paste CSV or TSV and convert it to a Markdown table locally in the browser. No account, no uploads."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is my data uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The conversion runs entirely in your browser with JavaScript. There is no account, no server round-trip and no tracking of what you paste."}},
+{"@type":"Question","name":"Can I paste cells copied from Excel or Google Sheets?","acceptedAnswer":{"@type":"Answer","text":"Yes. Copied spreadsheet cells arrive as tab-separated text; choose Auto or Tab as the delimiter and they convert directly. Quoted CSV fields containing commas or line breaks are also handled."}},
+{"@type":"Question","name":"What happens to pipe characters and line breaks inside cells?","acceptedAnswer":{"@type":"Answer","text":"Pipe characters are escaped as \\| so they do not break the table, and line breaks inside a cell become <br>. Rows shorter than the header are padded with empty cells."}}
+]}
+</script>
+<script data-goatcounter="https://alapha888.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; background: #f7f7f8; color: #1c1c1e; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 40px 20px 56px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .sub { color: #5f5f66; font-size: 17px; margin: 0 0 20px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 10px; background: #e3f5e9; color: #146c2e; margin-bottom: 14px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+  label { font-weight: 600; font-size: 14px; display: block; margin-bottom: 6px; }
+  textarea { width: 100%; min-height: 300px; padding: 12px; border: 1px solid #d9d9de; border-radius: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; background: #fff; color: #1c1c1e; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 14px 0; }
+  button, select { font: inherit; font-size: 14px; padding: 8px 14px; border-radius: 8px; border: 1px solid #d9d9de; background: #fff; color: #1c1c1e; cursor: pointer; }
+  button.primary { background: #1c1c1e; color: #fff; border-color: #1c1c1e; }
+  .note { color: #5f5f66; font-size: 14px; }
+  a { color: #0b5cad; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #141416; color: #f2f2f4; }
+    .sub, .note { color: #a7a7ae; }
+    textarea, button, select { background: #1e1e21; color: #f2f2f4; border-color: #3a3a3f; }
+    button.primary { background: #f2f2f4; color: #141416; border-color: #f2f2f4; }
+    .badge { background: #173d24; color: #7ee2a3; }
+    a { color: #7db8f0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">Free · local · no uploads</span>
+  <h1>CSV to Markdown table converter</h1>
+  <p class="sub">Paste CSV or TSV — or cells copied straight from Excel / Google Sheets — and get a Markdown table you can drop into a README, issue, or article. Everything runs in your browser.</p>
+
+  <div class="row">
+    <label for="delim" style="margin:0">Delimiter</label>
+    <select id="delim">
+      <option value="auto" selected>Auto (tab if present, else comma)</option>
+      <option value=",">Comma (CSV)</option>
+      <option value="tab">Tab (TSV / spreadsheet paste)</option>
+      <option value=";">Semicolon</option>
+    </select>
+    <label style="margin:0"><input type="checkbox" id="header" checked> First row is the header</label>
+  </div>
+
+  <div class="grid">
+    <div>
+      <label for="input">CSV / TSV input</label>
+      <textarea id="input" placeholder="name,role,note&#10;Ada,engineer,&quot;wrote, tested&quot;&#10;Lin,designer,ships | iterates"></textarea>
+    </div>
+    <div>
+      <label for="output">Markdown table</label>
+      <textarea id="output" readonly placeholder="| name | role | note |&#10;| --- | --- | --- |"></textarea>
+    </div>
+  </div>
+
+  <div class="row">
+    <button class="primary" id="copyBtn" type="button">Copy Markdown</button>
+    <button id="downloadBtn" type="button">Download .md</button>
+    <button id="sampleBtn" type="button">Load sample</button>
+    <span class="note" id="status"></span>
+  </div>
+
+  <h2>Notes</h2>
+  <ul>
+    <li>Quoted CSV fields may contain the delimiter and line breaks; both are handled. A doubled quote (<code>""</code>) inside a quoted field becomes one quote.</li>
+    <li>Pipe characters in cells are escaped (<code>\|</code>) and in-cell line breaks become <code>&lt;br&gt;</code>, so the table does not break when rendered.</li>
+    <li>Rows with fewer cells than the widest row are padded; empty trailing lines are ignored.</li>
+    <li>中文说明：把 CSV、TSV 或从 Excel / 腾讯文档复制的单元格粘贴进来，即可得到 Markdown 表格，全程在浏览器本地转换、不上传。写好的 Markdown 要一键排版发到公众号、知乎、掘金，可以看 <a href="https://alapha888.github.io/muse-plugins/md-publisher.html">MD Publisher</a>（Edge 扩展，核心流程免费，Pro 一次性 ¥19.90）。</li>
+  </ul>
+
+  <p class="note">More free local tools: <a href="https://alapha888.github.io/muse-plugins/free-tools.html">free converters index</a> · <a href="https://alapha888.github.io/muse-plugins/html-to-markdown-converter.html">HTML to Markdown</a> · <a href="https://alapha888.github.io/muse-plugins/markdown-to-wechat-html.html">Markdown 转公众号 HTML</a>. Disclosure: this page is made by the same author as the extensions it links to.</p>
+</div>
+
+<script>
+function parseDelimited(text, delim) {
+  var rows = [], row = [], field = '', inQuotes = false, i, c;
+  text = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+  for (i = 0; i < text.length; i++) {
+    c = text[i];
+    if (inQuotes) {
+      if (c === '"') {
+        if (text[i + 1] === '"') { field += '"'; i++; }
+        else inQuotes = false;
+      } else field += c;
+    } else if (c === '"' && field === '') {
+      inQuotes = true;
+    } else if (c === delim) {
+      row.push(field); field = '';
+    } else if (c === '\n') {
+      row.push(field); field = ''; rows.push(row); row = [];
+    } else field += c;
+  }
+  if (field !== '' || row.length) { row.push(field); rows.push(row); }
+  return rows.filter(function (r) { return r.some(function (f) { return f.trim() !== ''; }); });
+}
+function escapeCell(s) {
+  return s.trim().replace(/\|/g, '\\|').replace(/\n/g, '<br>');
+}
+function toMarkdownTable(text, delimChoice, hasHeader) {
+  if (!text.trim()) return '';
+  var delim = delimChoice;
+  if (delim === 'auto') delim = text.indexOf('\t') !== -1 ? '\t' : ',';
+  if (delim === 'tab') delim = '\t';
+  var rows = parseDelimited(text, delim);
+  if (!rows.length) return '';
+  var width = Math.max.apply(null, rows.map(function (r) { return r.length; }));
+  rows = rows.map(function (r) {
+    while (r.length < width) r.push('');
+    return r.map(escapeCell);
+  });
+  var header, body;
+  if (hasHeader) { header = rows[0]; body = rows.slice(1); }
+  else {
+    header = rows[0].map(function (_, i) { return 'Column ' + (i + 1); });
+    body = rows;
+  }
+  var lines = ['| ' + header.join(' | ') + ' |',
+               '| ' + header.map(function () { return '---'; }).join(' | ') + ' |'];
+  body.forEach(function (r) { lines.push('| ' + r.join(' | ') + ' |'); });
+  return lines.join('\n');
+}
+
+var input = document.getElementById('input'),
+    output = document.getElementById('output'),
+    delim = document.getElementById('delim'),
+    headerBox = document.getElementById('header'),
+    status = document.getElementById('status');
+function convert() {
+  output.value = toMarkdownTable(input.value, delim.value, headerBox.checked);
+  status.textContent = output.value ? '' : 'Paste some CSV / TSV to convert.';
+}
+input.addEventListener('input', convert);
+delim.addEventListener('change', convert);
+headerBox.addEventListener('change', convert);
+document.getElementById('sampleBtn').addEventListener('click', function () {
+  input.value = 'name,role,note\nAda,engineer,"wrote, tested"\nLin,designer,ships | iterates';
+  convert();
+});
+document.getElementById('copyBtn').addEventListener('click', function () {
+  if (!output.value) { status.textContent = 'Nothing to copy yet.'; return; }
+  navigator.clipboard.writeText(output.value).then(function () {
+    status.textContent = 'Copied.';
+  }, function () {
+    output.select(); document.execCommand('copy'); status.textContent = 'Copied.';
+  });
+});
+document.getElementById('downloadBtn').addEventListener('click', function () {
+  if (!output.value) { status.textContent = 'Nothing to download yet.'; return; }
+  var blob = new Blob([output.value + '\n'], { type: 'text/markdown' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'table.md';
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+convert();
+</script>
+</body>
+</html>

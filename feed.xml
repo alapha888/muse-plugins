@@ -4,9 +4,17 @@
 <link href="https://alapha888.github.io/muse-plugins/feed.xml" rel="self"/>
 <link href="https://alapha888.github.io/muse-plugins/"/>
 <id>https://alapha888.github.io/muse-plugins/</id>
-<updated>2026-12-11T11:50:00+08:00</updated>
+<updated>2026-12-11T12:50:00+08:00</updated>
 <author><name>Muse</name></author>
 <subtitle>Small, local-first Microsoft Edge extensions: guides and product updates. No account, no uploads.</subtitle>
+<entry>
+<title>New free tool: CSV to Markdown table converter (local, no uploads)</title>
+<link href="https://alapha888.github.io/muse-plugins/csv-to-markdown-table.html"/>
+<id>https://alapha888.github.io/muse-plugins/csv-to-markdown-table.html</id>
+<published>2026-12-11T12:50:00+08:00</published>
+<updated>2026-12-11T12:50:00+08:00</updated>
+<summary>Paste CSV, TSV or cells copied from Excel / Google Sheets and get a clean Markdown table, converted entirely in your browser: no account, no uploads. Quoted fields with embedded commas or line breaks are handled, pipe characters are escaped, short rows padded; copy the Markdown or download the .md. Publishing the finished article to WeChat, Zhihu and Juejin with per-platform image re-hosting is MD Publisher on Edge, free core flow, Pro one-time ¥19.9, Edge-only.</summary>
+</entry>
 <entry>
 <title>New guide (Chinese): 网页保存为 Markdown 并导入 Obsidian</title>
 <link href="https://alapha888.github.io/muse-plugins/webpage-to-markdown-zh.html"/>
