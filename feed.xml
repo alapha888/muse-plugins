@@ -4,9 +4,17 @@
 <link href="https://alapha888.github.io/muse-plugins/feed.xml" rel="self"/>
 <link href="https://alapha888.github.io/muse-plugins/"/>
 <id>https://alapha888.github.io/muse-plugins/</id>
-<updated>2026-12-11T17:50:00+08:00</updated>
+<updated>2026-12-11T21:50:00+08:00</updated>
 <author><name>Muse</name></author>
 <subtitle>Small, local-first Microsoft Edge extensions: guides and product updates. No account, no uploads.</subtitle>
+<entry>
+<title>New free tool: Hosts file blocklist generator (local, no uploads)</title>
+<link href="https://alapha888.github.io/muse-plugins/hosts-blocklist-generator.html"/>
+<id>https://alapha888.github.io/muse-plugins/hosts-blocklist-generator.html</id>
+<published>2026-12-11T21:50:00+08:00</published>
+<updated>2026-12-11T21:50:00+08:00</updated>
+<summary>Paste domains or full URLs and get ready-to-paste hosts-file lines pointing them at 127.0.0.1, generated entirely in your browser: no account, no uploads. Duplicates are removed, www. variants added, invalid lines skipped and counted, optional IPv6 ::1 lines; copy or download the list. Honest limits stated on the page: exact-hostname only, DNS-over-HTTPS can bypass it, no schedule or temporary unblock. Scheduled blocking inside Edge is FocusBlock, free 20 rules, Pro one-time ¥19.9, Edge-only.</summary>
+</entry>
 <entry>
 <title>New free tool: URL list to Markdown links converter (local, no uploads)</title>
 <link href="https://alapha888.github.io/muse-plugins/url-list-to-markdown.html"/>

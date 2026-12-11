@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free local converters — HTML, subtitles, chat JSON | Muse Plugins</title>
-<meta name="description" content="Six free converters that run entirely in your browser, no account and no uploads: HTML or rich text to Markdown, SRT/VTT subtitles to plain text, and ChatGPT/Claude chat export JSON to Markdown. Each points to the matching Edge extension only when you need to convert a live page, video or chat in place.">
+<meta name="description" content="Seven free converters that run entirely in your browser, no account and no uploads: HTML or rich text to Markdown, SRT/VTT subtitles to plain text, and ChatGPT/Claude chat export JSON to Markdown. Each points to the matching Edge extension only when you need to convert a live page, video or chat in place.">
 <link rel="canonical" href="https://alapha888.github.io/muse-plugins/free-tools.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Free local converters — no account, no uploads">
@@ -18,12 +18,13 @@
 {"@type":"ListItem","position":3,"name":"Chat JSON to Markdown converter","url":"https://alapha888.github.io/muse-plugins/chat-json-to-markdown-converter.html"},
 {"@type":"ListItem","position":4,"name":"Markdown 转微信公众号 HTML","url":"https://alapha888.github.io/muse-plugins/markdown-to-wechat-html.html"},
 {"@type":"ListItem","position":5,"name":"CSV to Markdown table converter","url":"https://alapha888.github.io/muse-plugins/csv-to-markdown-table.html"},
-{"@type":"ListItem","position":6,"name":"URL list to Markdown links converter","url":"https://alapha888.github.io/muse-plugins/url-list-to-markdown.html"}
+{"@type":"ListItem","position":6,"name":"URL list to Markdown links converter","url":"https://alapha888.github.io/muse-plugins/url-list-to-markdown.html"},
+{"@type":"ListItem","position":7,"name":"Hosts file blocklist generator","url":"https://alapha888.github.io/muse-plugins/hosts-blocklist-generator.html"}
 ]}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Are these converters really free, and is anything uploaded?","acceptedAnswer":{"@type":"Answer","text":"Yes, all six are free with no account, no sign-up and no usage cap on this page. The conversion runs entirely in your browser with JavaScript; what you paste or open is never sent to a server. The pages count anonymous visits with GoatCounter, which does not receive your input."}},
+{"@type":"Question","name":"Are these converters really free, and is anything uploaded?","acceptedAnswer":{"@type":"Answer","text":"Yes, all seven are free with no account, no sign-up and no usage cap on this page. The conversion runs entirely in your browser with JavaScript; what you paste or open is never sent to a server. The pages count anonymous visits with GoatCounter, which does not receive your input."}},
 {"@type":"Question","name":"When do I need the Edge extension instead of the free page?","acceptedAnswer":{"@type":"Answer","text":"Use the free page when you already have the file or text: HTML source, an .srt/.vtt subtitle file, or a chat export JSON. Use the extension when the source is live in your browser: PageToMD converts the whole webpage you are reading (WeChat articles included), YT Transcript Export downloads the transcript from the YouTube watch page, and ConvoExport exports the ChatGPT, Claude or Gemini conversation open in your tab. The extensions are Microsoft Edge only, free with a one-time ¥19.9 Pro upgrade."}},
 {"@type":"Question","name":"Why local-only?","acceptedAnswer":{"@type":"Answer","text":"Chat exports, subtitle files and copied article HTML are exactly the kind of content you should not paste into a site that uploads it. Local conversion removes that question entirely and keeps working offline once the page is loaded."}}
 ]}
@@ -99,6 +100,12 @@
     <p class="muted">Saving and restoring whole tab sessions instead? <a href="https://alapha888.github.io/muse-plugins/session-snap.html">SessionSnap</a> snapshots your Edge windows locally, free with 14-day retention, Pro one-time ¥19.9.</p>
   </div>
 
+  <div class="card">
+    <h3><a href="https://alapha888.github.io/muse-plugins/hosts-blocklist-generator.html">Hosts file blocklist generator</a></h3>
+    <p>Paste domains or URLs and get deduplicated hosts-file lines (127.0.0.1, www. variants included, optional IPv6) to block distracting sites system-wide.</p>
+    <p class="muted">Want schedules and a focus timer inside Edge instead? <a href="https://alapha888.github.io/muse-plugins/focus-block.html">FocusBlock</a> blocks by domain or keyword on a schedule, free 20 rules, Pro one-time ¥19.9.</p>
+  </div>
+
   <h2>Free page or extension?</h2>
   <table>
     <tr><th>You have…</th><th>Use</th><th>Why</th></tr>
@@ -110,6 +117,8 @@
     <tr><td>A live ChatGPT / Claude / Gemini chat</td><td><a href="https://alapha888.github.io/muse-plugins/convo-export.html">ConvoExport</a></td><td>Exports the open conversation to Markdown, text, Word or PDF, fully locally.</td></tr>
     <tr><td>CSV / TSV or spreadsheet cells</td><td><a href="https://alapha888.github.io/muse-plugins/csv-to-markdown-table.html">CSV to Markdown table</a> (free page)</td><td>Escapes pipes and pads short rows so the table renders.</td></tr>
     <tr><td>A list of URLs / OneTab export</td><td><a href="https://alapha888.github.io/muse-plugins/url-list-to-markdown.html">URL list to Markdown links</a> (free page)</td><td>Dedupes after stripping tracking parameters; group by domain if you like.</td></tr>
+    <tr><td>Domains to block all day, system-wide</td><td><a href="https://alapha888.github.io/muse-plugins/hosts-blocklist-generator.html">Hosts blocklist generator</a> (free page)</td><td>Exact-hostname hard block; no schedule, DNS-over-HTTPS can bypass.</td></tr>
+    <tr><td>Sites to block on a schedule in Edge</td><td><a href="https://alapha888.github.io/muse-plugins/focus-block.html">FocusBlock</a></td><td>Domain/keyword rules, schedules, focus timer, statistics.</td></tr>
     <tr><td>Open windows and tabs</td><td><a href="https://alapha888.github.io/muse-plugins/session-snap.html">SessionSnap</a></td><td>Automatic local snapshots and three restore modes, no copy-paste.</td></tr>
   </table>
   <p class="muted">Honest limits: the free pages only convert what you paste or open — they cannot fetch a webpage, a YouTube transcript or a live chat for you. The extensions are Microsoft Edge only. All of it is local-first: no account, and your content is not uploaded.</p>

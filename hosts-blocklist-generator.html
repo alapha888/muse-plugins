@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hosts file blocklist generator — free, local, no uploads</title>
+<meta name="description" content="Paste domains or URLs and generate hosts-file lines (127.0.0.1 domain + www) to block distracting sites system-wide. Deduplicated and validated locally in your browser — no account, no uploads. Free tool by Muse Plugins.">
+<link rel="canonical" href="https://alapha888.github.io/muse-plugins/hosts-blocklist-generator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hosts file blocklist generator — free and local">
+<meta property="og:description" content="Turn a list of domains into ready-to-paste hosts-file block lines, deduplicated, www variants included. Runs entirely in your browser; nothing is uploaded.">
+<meta property="og:url" content="https://alapha888.github.io/muse-plugins/hosts-blocklist-generator.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Hosts file blocklist generator","url":"https://alapha888.github.io/muse-plugins/hosts-blocklist-generator.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"description":"Generate hosts-file block lines from a domain list locally in the browser. No account, no uploads."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is my list uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The generation runs entirely in your browser with JavaScript. There is no account and no server round-trip."}},
+{"@type":"Question","name":"Where do I paste the result?","acceptedAnswer":{"@type":"Answer","text":"Into your system hosts file: C:\\Windows\\System32\\drivers\\etc\\hosts on Windows, /etc/hosts on macOS and Linux. Editing it needs administrator or sudo rights, and you may need to flush the DNS cache or restart the browser afterwards."}},
+{"@type":"Question","name":"What does a hosts block not cover?","acceptedAnswer":{"@type":"Answer","text":"It blocks by exact hostname only — subdomains are separate entries, apps that use their own DNS-over-HTTPS may bypass it, and there is no schedule or temporary unblock. For scheduled blocking inside Edge, a browser extension is the better fit."}}
+]}
+</script>
+<script data-goatcounter="https://alapha888.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; background: #f7f7f8; color: #1c1c1e; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 40px 20px 56px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .sub { color: #5f5f66; font-size: 17px; margin: 0 0 20px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 10px; background: #e3f5e9; color: #146c2e; margin-bottom: 14px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+  label { font-weight: 600; font-size: 14px; display: block; margin-bottom: 6px; }
+  textarea { width: 100%; min-height: 300px; padding: 12px; border: 1px solid #d9d9de; border-radius: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; background: #fff; color: #1c1c1e; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 14px 0; }
+  button { font: inherit; font-size: 14px; padding: 8px 14px; border-radius: 8px; border: 1px solid #d9d9de; background: #fff; color: #1c1c1e; cursor: pointer; }
+  button.primary { background: #1c1c1e; color: #fff; border-color: #1c1c1e; }
+  .note { color: #5f5f66; font-size: 14px; }
+  a { color: #0b5cad; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #141416; color: #f2f2f4; }
+    .sub, .note { color: #a7a7ae; }
+    textarea, button { background: #1e1e21; color: #f2f2f4; border-color: #3a3a3f; }
+    button.primary { background: #f2f2f4; color: #141416; border-color: #f2f2f4; }
+    .badge { background: #173d24; color: #7ee2a3; }
+    a { color: #7db8f0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">Free · local · no uploads</span>
+  <h1>Hosts file blocklist generator</h1>
+  <p class="sub">Paste the sites you want gone — bare domains or full URLs, one per line — and get ready-to-paste <code>hosts</code> lines that point them at <code>127.0.0.1</code>. Deduplicated, <code>www.</code> variants included, everything runs in your browser.</p>
+
+  <div class="row">
+    <label style="margin:0"><input type="checkbox" id="www" checked> Add www. variant</label>
+    <label style="margin:0"><input type="checkbox" id="v6"> Also add IPv6 <code>::1</code> lines</label>
+    <label style="margin:0"><input type="checkbox" id="comment" checked> Header comment with date</label>
+  </div>
+
+  <div class="grid">
+    <div>
+      <label for="input">Domains or URLs to block</label>
+      <textarea id="input" placeholder="youtube.com&#10;https://www.bilibili.com/video/BV1xx&#10;news.ycombinator.com"></textarea>
+    </div>
+    <div>
+      <label for="output">Hosts lines</label>
+      <textarea id="output" readonly placeholder="127.0.0.1 youtube.com&#10;127.0.0.1 www.youtube.com"></textarea>
+    </div>
+  </div>
+
+  <div class="row">
+    <button class="primary" id="copyBtn" type="button">Copy hosts lines</button>
+    <button id="downloadBtn" type="button">Download .txt</button>
+    <button id="sampleBtn" type="button">Load sample</button>
+    <span class="note" id="status"></span>
+  </div>
+
+  <h2>Notes — read before pasting</h2>
+  <ul>
+    <li>Paste into <code>C:\Windows\System32\drivers\etc\hosts</code> (Windows) or <code>/etc/hosts</code> (macOS/Linux). Editing needs administrator/sudo rights; afterwards flush DNS (<code>ipconfig /flushdns</code> on Windows) or restart the browser. Keep a backup of the original file.</li>
+    <li>Hosts blocking is exact-hostname only: blocking <code>youtube.com</code> does not block <code>m.youtube.com</code> — add each subdomain you actually use. This page adds the <code>www.</code> twin for you, nothing more.</li>
+    <li>Apps and browsers using their own DNS-over-HTTPS can bypass the hosts file, and there is no schedule, no focus timer and no temporary unblock — removing lines is the only way back. That bluntness is sometimes the point; for scheduled blocking inside Edge, see below.</li>
+    <li>Invalid lines (no dot, spaces, plain words) are skipped and counted, never guessed at. Ports and paths in pasted URLs are dropped — hosts entries have neither.</li>
+    <li>中文说明：把想屏蔽的域名或网址粘贴进来，即可生成可直接粘进系统 hosts 文件的屏蔽行（自动去重、补 www.），全程浏览器本地生成、不上传。hosts 是全天候硬屏蔽、没有定时和临时放行；想在 Edge 里按时间段屏蔽、带专注计时，可以看 <a href="https://alapha888.github.io/muse-plugins/focus-block.html">FocusBlock</a>（Edge 扩展，免费版 20 条规则，Pro 一次性 ¥19.90）。偶尔只拦一两个站，hosts 就够了，不必装扩展。</li>
+  </ul>
+
+  <p class="note">More free local tools: <a href="https://alapha888.github.io/muse-plugins/free-tools.html">free converters index</a> · <a href="https://alapha888.github.io/muse-plugins/url-list-to-markdown.html">URL list to Markdown links</a> · <a href="https://alapha888.github.io/muse-plugins/csv-to-markdown-table.html">CSV to Markdown table</a>. Disclosure: this page is made by the same author as the extensions it links to.</p>
+</div>
+
+<script>
+function parseHost(line) {
+  var s = line.trim().toLowerCase();
+  if (!s || s.charAt(0) === '#') return null;
+  s = s.replace(/^https?:\/\//, '');
+  s = s.split(/[\/?#]/)[0];
+  s = s.split('@').pop();
+  s = s.split(':')[0];
+  s = s.replace(/^\.+|\.+$/g, '');
+  if (!/^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/.test(s)) return null;
+  return s;
+}
+function generate(text, opts) {
+  var seen = {}, hosts = [], skipped = 0;
+  text.split(/\r?\n/).forEach(function (line) {
+    if (!line.trim() || line.trim().charAt(0) === '#') return;
+    var h = parseHost(line);
+    if (!h) { skipped++; return; }
+    var variants = [h];
+    if (opts.www) variants.push(h.indexOf('www.') === 0 ? h.slice(4) : 'www.' + h);
+    variants.forEach(function (v) {
+      if (!seen[v]) { seen[v] = 1; hosts.push(v); }
+    });
+  });
+  var lines = [];
+  if (opts.comment && hosts.length) {
+    lines.push('# Blocked ' + hosts.length + ' hostnames — generated ' + opts.date + ' by alapha888.github.io/muse-plugins/hosts-blocklist-generator.html');
+  }
+  hosts.forEach(function (h) {
+    lines.push('127.0.0.1 ' + h);
+    if (opts.v6) lines.push('::1 ' + h);
+  });
+  return { text: lines.join('\n'), hosts: hosts, skipped: skipped };
+}
+function refresh() {
+  var opts = {
+    www: document.getElementById('www').checked,
+    v6: document.getElementById('v6').checked,
+    comment: document.getElementById('comment').checked,
+    date: new Date().toISOString().slice(0, 10)
+  };
+  var r = generate(document.getElementById('input').value, opts);
+  document.getElementById('output').value = r.text;
+  document.getElementById('status').textContent = r.hosts.length
+    ? r.hosts.length + ' hostnames' + (r.skipped ? ', ' + r.skipped + ' invalid lines skipped' : '')
+    : (r.skipped ? r.skipped + ' invalid lines skipped' : '');
+}
+if (typeof document !== 'undefined') {
+  ['input', 'www', 'v6', 'comment'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', refresh);
+    document.getElementById(id).addEventListener('change', refresh);
+  });
+  document.getElementById('copyBtn').addEventListener('click', function () {
+    var out = document.getElementById('output');
+    out.select();
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(out.value);
+    else document.execCommand('copy');
+    document.getElementById('status').textContent = 'Copied.';
+  });
+  document.getElementById('downloadBtn').addEventListener('click', function () {
+    var blob = new Blob([document.getElementById('output').value + '\n'], { type: 'text/plain' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'hosts-blocklist.txt';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+  document.getElementById('sampleBtn').addEventListener('click', function () {
+    document.getElementById('input').value = 'youtube.com\nhttps://www.bilibili.com/video/BV1xx411c7mD\nnews.ycombinator.com\nyoutube.com\nnot a domain';
+    refresh();
+  });
+}
+</script>
+</body>
+</html>
