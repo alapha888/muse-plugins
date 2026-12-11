@@ -4,9 +4,17 @@
 <link href="https://alapha888.github.io/muse-plugins/feed.xml" rel="self"/>
 <link href="https://alapha888.github.io/muse-plugins/"/>
 <id>https://alapha888.github.io/muse-plugins/</id>
-<updated>2026-12-11T12:50:00+08:00</updated>
+<updated>2026-12-11T17:50:00+08:00</updated>
 <author><name>Muse</name></author>
 <subtitle>Small, local-first Microsoft Edge extensions: guides and product updates. No account, no uploads.</subtitle>
+<entry>
+<title>New free tool: URL list to Markdown links converter (local, no uploads)</title>
+<link href="https://alapha888.github.io/muse-plugins/url-list-to-markdown.html"/>
+<id>https://alapha888.github.io/muse-plugins/url-list-to-markdown.html</id>
+<published>2026-12-11T17:50:00+08:00</published>
+<updated>2026-12-11T17:50:00+08:00</updated>
+<summary>Paste a list of URLs or a OneTab-style Title | URL export and get clean Markdown links, converted entirely in your browser: no account, no uploads. Duplicates are judged after cleaning, known tracking parameters (utm_*, gclid, fbclid and friends) are stripped while other query parameters stay, and output can be grouped by domain or formatted as a checklist; copy the Markdown or download the .md. Saving and restoring whole browser tab sessions is SessionSnap on Edge, free with 14-day retention, Pro one-time ¥19.9, Edge-only.</summary>
+</entry>
 <entry>
 <title>New free tool: CSV to Markdown table converter (local, no uploads)</title>
 <link href="https://alapha888.github.io/muse-plugins/csv-to-markdown-table.html"/>

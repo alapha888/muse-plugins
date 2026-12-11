@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>URL list to Markdown links converter — free, local, no uploads</title>
+<meta name="description" content="Paste a list of URLs (or a OneTab-style title | URL export) and get clean Markdown links: duplicates removed, tracking parameters stripped, optionally grouped by domain. Converted locally in your browser — no account, no uploads. Free tool by Muse Plugins.">
+<link rel="canonical" href="https://alapha888.github.io/muse-plugins/url-list-to-markdown.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="URL list to Markdown links converter — free and local">
+<meta property="og:description" content="Turn a pasted list of URLs into deduplicated Markdown links, tracking parameters stripped. Runs entirely in your browser; nothing is uploaded.">
+<meta property="og:url" content="https://alapha888.github.io/muse-plugins/url-list-to-markdown.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"URL list to Markdown links converter","url":"https://alapha888.github.io/muse-plugins/url-list-to-markdown.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"description":"Paste a list of URLs and convert it to deduplicated Markdown links locally in the browser. No account, no uploads."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is my list uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The conversion runs entirely in your browser with JavaScript. There is no account, no server round-trip and no tracking of what you paste."}},
+{"@type":"Question","name":"Which input formats work?","acceptedAnswer":{"@type":"Answer","text":"One URL per line, OneTab-style Title | URL lines, and existing Markdown links. Lines without a URL are skipped and counted in the status line."}},
+{"@type":"Question","name":"What gets stripped from URLs?","acceptedAnswer":{"@type":"Answer","text":"With the tracking option on, utm_* parameters and common click ids (gclid, fbclid, msclkid, mc_cid, mc_eid, igshid, spm) are removed. Other query parameters are kept, because some pages need them to show the right content."}}
+]}
+</script>
+<script data-goatcounter="https://alapha888.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; background: #f7f7f8; color: #1c1c1e; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 40px 20px 56px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .sub { color: #5f5f66; font-size: 17px; margin: 0 0 20px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 10px; background: #e3f5e9; color: #146c2e; margin-bottom: 14px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+  label { font-weight: 600; font-size: 14px; display: block; margin-bottom: 6px; }
+  textarea { width: 100%; min-height: 300px; padding: 12px; border: 1px solid #d9d9de; border-radius: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; background: #fff; color: #1c1c1e; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 14px 0; }
+  button { font: inherit; font-size: 14px; padding: 8px 14px; border-radius: 8px; border: 1px solid #d9d9de; background: #fff; color: #1c1c1e; cursor: pointer; }
+  button.primary { background: #1c1c1e; color: #fff; border-color: #1c1c1e; }
+  .note { color: #5f5f66; font-size: 14px; }
+  a { color: #0b5cad; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #141416; color: #f2f2f4; }
+    .sub, .note { color: #a7a7ae; }
+    textarea, button { background: #1e1e21; color: #f2f2f4; border-color: #3a3a3f; }
+    button.primary { background: #f2f2f4; color: #141416; border-color: #f2f2f4; }
+    .badge { background: #173d24; color: #7ee2a3; }
+    a { color: #7db8f0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">Free · local · no uploads</span>
+  <h1>URL list to Markdown links converter</h1>
+  <p class="sub">Paste a pile of URLs — one per line, or a OneTab-style <code>Title | URL</code> export — and get a clean Markdown link list: duplicates removed, tracking parameters stripped, optionally grouped by domain. Everything runs in your browser.</p>
+
+  <div class="row">
+    <label style="margin:0"><input type="checkbox" id="strip" checked> Strip tracking parameters</label>
+    <label style="margin:0"><input type="checkbox" id="group"> Group by domain</label>
+    <label style="margin:0"><input type="checkbox" id="checklist"> Checklist (<code>- [ ]</code>)</label>
+  </div>
+
+  <div class="grid">
+    <div>
+      <label for="input">URL list input</label>
+      <textarea id="input" placeholder="https://example.com/article?utm_source=newsletter&#10;Reading notes | https://example.com/notes&#10;https://example.com/article"></textarea>
+    </div>
+    <div>
+      <label for="output">Markdown links</label>
+      <textarea id="output" readonly placeholder="- [example.com/article](https://example.com/article)"></textarea>
+    </div>
+  </div>
+
+  <div class="row">
+    <button class="primary" id="copyBtn" type="button">Copy Markdown</button>
+    <button id="downloadBtn" type="button">Download .md</button>
+    <button id="sampleBtn" type="button">Load sample</button>
+    <span class="note" id="status"></span>
+  </div>
+
+  <h2>Notes</h2>
+  <ul>
+    <li>Duplicates are judged <em>after</em> cleaning, so the same page pasted once with <code>utm_source</code> and once without collapses to one link. The first title seen for a URL wins.</li>
+    <li>Only known tracking parameters are stripped (<code>utm_*</code>, <code>gclid</code>, <code>fbclid</code>, <code>msclkid</code>, <code>mc_cid</code>, <code>mc_eid</code>, <code>igshid</code>, <code>spm</code>). Other query parameters stay — some pages need them.</li>
+    <li>Lines with no URL are skipped, not guessed at. A bare domain like <code>example.com/page</code> is accepted and gets <code>https://</code> added.</li>
+    <li>中文说明：把一堆网址（或 OneTab 导出的「标题 | 网址」）粘贴进来，即可得到去重、去追踪参数的 Markdown 链接列表，可按域名分组，全程在浏览器本地转换、不上传。想自动保存和恢复整组浏览器标签页，可以看 <a href="https://alapha888.github.io/muse-plugins/session-snap.html">SessionSnap</a>（Edge 扩展，免费版保留 14 天，Pro 一次性 ¥19.90）。</li>
+  </ul>
+
+  <p class="note">More free local tools: <a href="https://alapha888.github.io/muse-plugins/free-tools.html">free converters index</a> · <a href="https://alapha888.github.io/muse-plugins/csv-to-markdown-table.html">CSV to Markdown table</a> · <a href="https://alapha888.github.io/muse-plugins/html-to-markdown-converter.html">HTML to Markdown</a>. Disclosure: this page is made by the same author as the extensions it links to.</p>
+</div>
+
+<script>
+var TRACKING = ['gclid', 'fbclid', 'msclkid', 'mc_cid', 'mc_eid', 'igshid', 'spm'];
+function cleanUrl(raw, strip) {
+  var s = raw.trim().replace(/[)\].,;]+$/, '');
+  if (!/^https?:\/\//i.test(s)) s = 'https://' + s;
+  var u;
+  try { u = new URL(s); } catch (e) { return null; }
+  if (!u.hostname || u.hostname.indexOf('.') === -1) return null;
+  if (strip) {
+    var drop = [];
+    u.searchParams.forEach(function (_, k) {
+      if (/^utm_/i.test(k) || TRACKING.indexOf(k.toLowerCase()) !== -1) drop.push(k);
+    });
+    drop.forEach(function (k) { u.searchParams.delete(k); });
+  }
+  return u;
+}
+function parseLine(line, strip) {
+  line = line.trim();
+  if (!line) return null;
+  var md = line.match(/\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)/);
+  if (md) {
+    var mu = cleanUrl(md[2], strip);
+    return mu ? { title: md[1].trim(), url: mu } : null;
+  }
+  var m = line.match(/(https?:\/\/\S+|[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?)/i);
+  if (!m) return null;
+  var u = cleanUrl(m[0], strip);
+  if (!u) return null;
+  var before = line.slice(0, m.index).replace(/[|\-–—:：\s]+$/, '').trim();
+  return { title: before, url: u };
+}
+function escapeTitle(s) {
+  return s.replace(/([\[\]])/g, '\\$1');
+}
+function defaultTitle(u) {
+  var p = u.pathname === '/' ? '' : u.pathname.replace(/\/$/, '');
+  try { p = decodeURIComponent(p); } catch (e) {}
+  return u.hostname.replace(/^www\./, '') + p;
+}
+function toMarkdownLinks(text, opts) {
+  var seen = {}, items = [], skipped = 0, dupes = 0;
+  text.split(/\r?\n/).forEach(function (line) {
+    if (!line.trim()) return;
+    var it = parseLine(line, opts.strip);
+    if (!it) { skipped++; return; }
+    var key = it.url.href;
+    if (seen[key]) { dupes++; return; }
+    seen[key] = true;
+    items.push(it);
+  });
+  var prefix = opts.checklist ? '- [ ] ' : '- ';
+  function render(it) {
+    return prefix + '[' + escapeTitle(it.title || defaultTitle(it.url)) + '](' + it.url.href + ')';
+  }
+  var out;
+  if (opts.group) {
+    var groups = {}, order = [];
+    items.forEach(function (it) {
+      var host = it.url.hostname.replace(/^www\./, '');
+      if (!groups[host]) { groups[host] = []; order.push(host); }
+      groups[host].push(it);
+    });
+    out = order.map(function (host) {
+      return '## ' + host + '\n\n' + groups[host].map(render).join('\n');
+    }).join('\n\n');
+  } else {
+    out = items.map(render).join('\n');
+  }
+  return { markdown: out, count: items.length, skipped: skipped, dupes: dupes };
+}
+
+var input = document.getElementById('input'),
+    output = document.getElementById('output'),
+    stripBox = document.getElementById('strip'),
+    groupBox = document.getElementById('group'),
+    checklistBox = document.getElementById('checklist'),
+    status = document.getElementById('status');
+function convert() {
+  var r = toMarkdownLinks(input.value, {
+    strip: stripBox.checked, group: groupBox.checked, checklist: checklistBox.checked
+  });
+  output.value = r.markdown;
+  status.textContent = r.count
+    ? r.count + ' link(s)' + (r.dupes ? ', ' + r.dupes + ' duplicate(s) removed' : '') +
+      (r.skipped ? ', ' + r.skipped + ' line(s) skipped' : '') + '.'
+    : 'Paste some URLs to convert.';
+}
+input.addEventListener('input', convert);
+[stripBox, groupBox, checklistBox].forEach(function (b) { b.addEventListener('change', convert); });
+document.getElementById('sampleBtn').addEventListener('click', function () {
+  input.value = 'https://example.com/article?utm_source=newsletter\nReading notes | https://example.com/notes\nhttps://example.com/article\nhttps://developer.mozilla.org/en-US/docs/Web/API/URL';
+  convert();
+});
+document.getElementById('copyBtn').addEventListener('click', function () {
+  if (!output.value) { status.textContent = 'Nothing to copy yet.'; return; }
+  navigator.clipboard.writeText(output.value).then(function () {
+    status.textContent = 'Copied.';
+  }, function () {
+    output.select(); document.execCommand('copy'); status.textContent = 'Copied.';
+  });
+});
+document.getElementById('downloadBtn').addEventListener('click', function () {
+  if (!output.value) { status.textContent = 'Nothing to download yet.'; return; }
+  var blob = new Blob([output.value + '\n'], { type: 'text/markdown' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'links.md';
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+convert();
+</script>
+</body>
+</html>
