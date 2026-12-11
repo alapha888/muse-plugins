@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>网页怎么保存为 Markdown 并导入 Obsidian（本地转换教程）</title>
+<meta name="description" content="把当前网页（含公众号文章）一键转成干净的 Markdown 存进 Obsidian、Logseq 或笔记文件夹：用 Edge 扩展 PageToMD 在浏览器本地提取正文并转换，无账号、不上传。免费每天 3 次，Pro 一次性 ¥19.9。">
+<link rel="canonical" href="https://alapha888.github.io/muse-plugins/webpage-to-markdown-zh.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="网页保存为 Markdown 并导入 Obsidian">
+<meta property="og:description" content="本地转换、无账号、不上传：当前网页一键变干净 .md，公众号文章直接读正文。">
+<meta property="og:url" content="https://alapha888.github.io/muse-plugins/webpage-to-markdown-zh.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HowTo","name":"把网页保存为 Markdown","description":"用 Microsoft Edge 扩展 PageToMD 在本地把当前网页转换为 Markdown 文件并存入笔记。","step":[{"@type":"HowToStep","name":"安装扩展","text":"在 Microsoft Edge 商店安装 PageToMD。"},{"@type":"HowToStep","name":"打开网页","text":"在 Edge 中打开要保存的网页或公众号文章，等内容加载完成。"},{"@type":"HowToStep","name":"一键转换","text":"点击扩展图标，把当前页转换为 Markdown 文件。"},{"@type":"HowToStep","name":"存入笔记","text":"把 .md 文件放入 Obsidian 仓库、Logseq 图谱或任意笔记文件夹。"}]}
+</script>
+<script data-goatcounter="https://alapha888.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; background: #f7f7f8; color: #1c1c1e; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 56px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .sub { color: #5f5f66; font-size: 17px; margin: 0 0 20px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 10px; background: #e3f5e9; color: #146c2e; margin-bottom: 14px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 28px; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 15px; border-radius: 8px; padding: 10px 16px; }
+  .btn-primary { background: #0b57d0; color: #fff; }
+  .btn-secondary { background: #f0f0f2; color: #1c1c1e; border: 1px solid #d9d9de; }
+  section { margin: 28px 0; }
+  h2 { font-size: 20px; margin: 0 0 8px; }
+  h3 { font-size: 16px; margin: 16px 0 2px; }
+  p, li { color: #3a3a3e; }
+  ol, ul { padding-left: 22px; }
+  footer { margin-top: 36px; color: #5f5f66; font-size: 14px; }
+  footer a, p a, li a { color: #0b57d0; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #121214; color: #ececec; }
+    .sub, footer { color: #a9a9b0; }
+    p, li { color: #c9c9cf; }
+    .btn-secondary { background: #26262a; color: #ececec; border-color: #3a3a40; }
+    footer a, p a, li a { color: #8ab4f8; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">教程 · 本地转换</span>
+  <h1>网页怎么保存为 Markdown 并导入 Obsidian</h1>
+  <p class="sub">复制粘贴整页会把导航、广告和排版垃圾一起带进笔记，收藏夹只存链接、原文删了就没了。下面这条本地路线把当前页正文提取成干净的 <code>.md</code>，转换在浏览器里完成，无账号、不上传；公众号文章直接读取文章正文，不靠猜版式。</p>
+  <div class="links">
+    <a class="btn btn-primary" href="https://microsoftedge.microsoft.com/addons/detail/oeffejidgackdoldkcnkekgbmcpmbmdd">在 Edge 商店安装 PageToMD</a>
+    <a class="btn btn-secondary" href="https://alapha888.github.io/muse-plugins/page-to-md.html">PageToMD 产品页</a>
+  </div>
+  <section>
+    <h2>步骤</h2>
+    <ol>
+      <li><strong>安装扩展。</strong>在 Microsoft Edge 商店安装 <a href="https://alapha888.github.io/muse-plugins/page-to-md.html">PageToMD</a>（目前仅 Edge 版）。</li>
+      <li><strong>打开网页。</strong>在 Edge 中打开要保存的网页或公众号文章，等正文加载完成再点扩展——懒加载的图片和段落没出来时，转换结果也会缺。</li>
+      <li><strong>一键转换。</strong>点击扩展图标，当前页即转成 Markdown 文件：标题层级、链接、列表、引用、代码块和表格保留结构，导航与页脚等非正文内容被剥掉。</li>
+      <li><strong>存入笔记。</strong>把 <code>.md</code> 放进 Obsidian 仓库、Logseq 图谱或任意文件夹，之后全文可搜、可双链，不依赖原站是否还活着。</li>
+    </ol>
+  </section>
+  <section>
+    <h2>为什么用本地转换</h2>
+    <ul>
+      <li><strong>不上传：</strong>页面内容不发往任何服务器，提取与转换全程在本机浏览器完成，登录后才能看的页面也能转。</li>
+      <li><strong>存正文而非链接：</strong>和稍后读/收藏夹不同，存下来的是文章本身，原文改版或删除都不影响你的笔记。</li>
+      <li><strong>公众号专用路径：</strong>公众号文章页直接读取文章正文；专讲这条线的步骤见<a href="https://alapha888.github.io/muse-plugins/wechat-to-markdown-guide.html">公众号文章保存为 Markdown 教程</a>。</li>
+    </ul>
+  </section>
+  <section>
+    <h2>只有一段 HTML 或富文本？</h2>
+    <p>如果手里已经是 HTML 源码，或从页面、文档、邮件里复制的一段富文本，不用装扩展：免费的 <a href="https://alapha888.github.io/muse-plugins/html-to-markdown-converter.html">HTML 转 Markdown 工具页</a>在浏览器本地转换，复制或下载 <code>.md</code>。扩展适合整页一键转，工具页适合已有片段。</p>
+  </section>
+  <section>
+    <h2>免费与 Pro</h2>
+    <p>免费版每天可转换 3 次（含公众号文章）。经常剪藏的话，Pro 为爱发电一次性 ¥19.9（非订阅），解锁无限次转换与批量／多页导出；付款后激活码经爱发电订单私信发送，粘贴进扩展即可，校验在本地完成。细则见<a href="https://alapha888.github.io/muse-plugins/page-to-md.html">产品页</a>。</p>
+  </section>
+  <section>
+    <h2>常见问题</h2>
+    <h3>转换结果缺了后半段怎么办？</h3>
+    <p>多半是页面还没加载完或正文是滚动懒加载。先把页面滚到底、确认内容都在，再重新转换。</p>
+    <h3>图片会一起下载吗？</h3>
+    <p>Markdown 里保留图片的原始链接，不把图片文件下载到本地；原图被删时图片会失效，正文不受影响。</p>
+    <h3>有 Chrome / Firefox 版吗？</h3>
+    <p>目前仅上架 Microsoft Edge，暂无 Chrome 应用商店或 Firefox Add-ons 版本；有变化会在 <a href="https://alapha888.github.io/muse-plugins/">Muse Plugins 合集页</a>说明。</p>
+  </section>
+  <section lang="en">
+    <h2>English summary</h2>
+    <p>To save a webpage as Markdown for Obsidian: install the PageToMD Edge extension, open the page (WeChat articles included), let it finish loading, and convert it to a clean <code>.md</code> file with headings, links, lists, code blocks and tables intact. Everything runs locally — no account, no uploads. Free for 3 conversions a day; Pro is a one-time ¥19.9 for unlimited conversions plus batch/multi-page export. Edge only for now.</p>
+  </section>
+  <footer>
+    <p>PageToMD 是 <a href="https://alapha888.github.io/muse-plugins/">Muse Plugins</a> 七款本地优先扩展之一。本页用 GoatCounter 计数（无 cookie、无个人数据），扩展本身不做跟踪。页面发布于 2026 年 12 月 11 日。</p>
+  </footer>
+</div>
+</body>
+</html>
