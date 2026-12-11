@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subtitle time shifter — fix SRT / VTT sync, free and local</title>
+<meta name="description" content="Shift every timestamp in an .srt or .vtt subtitle file earlier or later by a fixed offset to fix out-of-sync subtitles. Runs locally in your browser — no account, no uploads. Free tool by Muse Plugins; to download transcripts straight from YouTube use YT Transcript Export on Edge.">
+<link rel="canonical" href="https://alapha888.github.io/muse-plugins/subtitle-time-shifter.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Subtitle time shifter — fix SRT / VTT sync, free and local">
+<meta property="og:description" content="Move all subtitle timestamps by a fixed offset. Runs entirely in your browser; nothing is uploaded.">
+<meta property="og:url" content="https://alapha888.github.io/muse-plugins/subtitle-time-shifter.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Subtitle time shifter","url":"https://alapha888.github.io/muse-plugins/subtitle-time-shifter.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"description":"Shift all timestamps in an SRT or VTT subtitle file earlier or later by a fixed offset, locally in the browser. No account, no uploads."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is my subtitle file uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The shifting runs entirely in your browser with JavaScript. There is no account, no server round-trip and no tracking of what you paste or open."}},
+{"@type":"Question","name":"Which offset do I need?","acceptedAnswer":{"@type":"Answer","text":"If subtitles appear before the speech, shift them later with a positive offset. If they appear after the speech, shift them earlier with a negative offset. Cues that would move before 00:00:00 are clamped to zero and counted, so you can see whether the offset was too large."}},
+{"@type":"Question","name":"Will this fix subtitles that drift further out of sync over time?","acceptedAnswer":{"@type":"Answer","text":"No. This page applies one fixed offset to every cue, which fixes a constant delay. Drift that grows over the runtime is a frame-rate mismatch and needs rescaling, not shifting."}},
+{"@type":"Question","name":"How is this different from YT Transcript Export?","acceptedAnswer":{"@type":"Answer","text":"This page retimes a subtitle file you already have. YT Transcript Export is a Microsoft Edge extension that downloads the transcript of the YouTube video open in your browser as TXT, Markdown, SRT or VTT, fully locally. Single videos are free; Pro (playlist batch and bilingual export) is a one-time ¥19.9. Edge only."}}
+]}
+</script>
+<script data-goatcounter="https://alapha888.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; background: #f7f7f8; color: #1c1c1e; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 40px 20px 56px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .sub { color: #5f5f66; font-size: 17px; margin: 0 0 20px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 10px; background: #e3f5e9; color: #146c2e; margin-bottom: 14px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+  label { font-weight: 600; font-size: 14px; display: block; margin-bottom: 6px; }
+  textarea { width: 100%; min-height: 320px; padding: 12px; border: 1px solid #d9d9de; border-radius: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; background: #fff; color: #1c1c1e; resize: vertical; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; align-items: center; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 15px; border-radius: 8px; padding: 10px 16px; border: 0; cursor: pointer; }
+  .btn-primary { background: #0b57d0; color: #fff; }
+  .btn-secondary { background: #f0f0f2; color: #1c1c1e; border: 1px solid #d9d9de; }
+  .opt { font-size: 14px; display: inline-flex; gap: 6px; align-items: center; margin-right: 6px; }
+  .opt input { width: 90px; padding: 8px; border: 1px solid #d9d9de; border-radius: 8px; font-size: 15px; background: #fff; color: #1c1c1e; }
+  .status { color: #5f5f66; font-size: 14px; }
+  section { margin: 28px 0; }
+  h2 { font-size: 20px; margin: 0 0 8px; }
+  p, li { color: #3a3a3e; }
+  footer { margin-top: 36px; color: #5f5f66; font-size: 14px; }
+  footer a, p a, li a { color: #0b57d0; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #121214; color: #ececec; }
+    .sub, footer, .status { color: #a9a9b0; }
+    p, li { color: #c9c9cf; }
+    textarea, .opt input { background: #1b1b1e; color: #ececec; border-color: #3a3a40; }
+    .btn-secondary { background: #26262a; color: #ececec; border-color: #3a3a40; }
+    footer a, p a, li a { color: #8ab4f8; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">Free tool · runs locally</span>
+  <h1>Subtitle time shifter (SRT / VTT)</h1>
+  <p class="sub">Subtitles consistently a second or two early or late? Paste the file — or open an <code>.srt</code> / <code>.vtt</code> — set one offset, and every cue moves by that amount. Everything happens in your browser: no account, no uploads, nothing you paste leaves this page.</p>
+  <div class="row">
+    <span class="opt"><label for="offset" style="margin:0">Offset (seconds)</label>
+    <input type="number" id="offset" value="1.5" step="0.1"></span>
+    <span class="status">Positive = subtitles later (they showed too early). Negative = earlier.</span>
+  </div>
+  <div class="grid">
+    <div>
+      <label for="input">Subtitles in (SRT or VTT)</label>
+      <textarea id="input" placeholder="Paste SRT or VTT here, e.g.&#10;&#10;1&#10;00:00:01,000 --&gt; 00:00:04,000&#10;Hello and welcome back." spellcheck="false"></textarea>
+    </div>
+    <div>
+      <label for="output">Shifted subtitles out</label>
+      <textarea id="output" placeholder="Your shifted subtitles will appear here." readonly spellcheck="false"></textarea>
+    </div>
+  </div>
+  <div class="row">
+    <button class="btn btn-primary" id="copyBtn" type="button">Copy result</button>
+    <button class="btn btn-secondary" id="downloadBtn" type="button">Download file</button>
+    <button class="btn btn-secondary" id="openBtn" type="button">Open .srt / .vtt file</button>
+    <input type="file" id="fileInput" accept=".srt,.vtt,text/plain" hidden>
+    <button class="btn btn-secondary" id="sampleBtn" type="button">Try a sample</button>
+    <button class="btn btn-secondary" id="clearBtn" type="button">Clear</button>
+    <span class="status" id="status" role="status"></span>
+  </div>
+
+  <section>
+    <h2>What it does, and what it does not</h2>
+    <ul>
+      <li>Only timing lines (the ones with <code>--&gt;</code>) are touched. Cue text, numbers, VTT headers and cue settings are left exactly as they were — a time mentioned in the dialogue is never shifted.</li>
+      <li>Both timestamp shapes are handled: <code>00:01:23,456</code> (SRT comma) and <code>01:23.456</code> (VTT dot, hours optional). The original separator style is preserved.</li>
+      <li>Cues that would move before <code>00:00:00</code> are clamped to zero and counted in the status line, so an oversized negative offset is visible instead of silent.</li>
+      <li>One fixed offset fixes a constant delay. If the gap grows the longer the video runs, that is a frame-rate mismatch (23.976 vs 25 fps and friends) and needs rescaling — this page will not pretend otherwise.</li>
+    </ul>
+    <p>字幕整体提前或延后一两秒时，用这个页面把所有时间轴统一平移即可：正数延后、负数提前，本地处理不上传。只是偶尔修一个字幕文件，用这个免费页就够了，不用装任何东西。如果你的字幕来自 YouTube 视频本身——想把当前视频的字幕直接下载成 TXT / Markdown / SRT / VTT——那是 <a href="https://alapha888.github.io/muse-plugins/yt-transcript-export.html">YT Transcript Export</a>（Edge 扩展，单视频免费，Pro 一次性 ¥19.90 解锁播放列表批量与双语导出）。已有字幕文件只想转纯文本，见 <a href="https://alapha888.github.io/muse-plugins/srt-to-text-converter.html">SRT / VTT 转纯文本</a>。</p>
+  </section>
+
+  <section>
+    <h2>Questions</h2>
+    <p><strong>Is anything uploaded?</strong> No. The shifting is JavaScript in this tab. The page counts anonymous visits with GoatCounter; your input is never sent anywhere.</p>
+    <p><strong>How do I pick the offset?</strong> Note one line where speech clearly starts, compare with when its subtitle appears, and use that difference. Half-second steps are usually enough to judge; refine from there.</p>
+  </section>
+
+  <footer>Part of <a href="https://alapha888.github.io/muse-plugins/">Muse Plugins</a> — small, local-first Microsoft Edge extensions, free with one-time Pro upgrades. More free pages: <a href="https://alapha888.github.io/muse-plugins/free-tools.html">free local converters</a>.</footer>
+</div>
+<script>
+"use strict";
+// Pure function, also exercised by the build-time tests.
+function shiftSubtitles(text, offsetMs) {
+  var cues = 0, clamped = 0;
+  var tsRe = /(?:(\d{1,2}):)?(\d{2}):(\d{2})([,.])(\d{3})/g;
+  function fmt(totalMs, sep, hadHours) {
+    var ms = totalMs % 1000;
+    var s = Math.floor(totalMs / 1000) % 60;
+    var m = Math.floor(totalMs / 60000) % 60;
+    var h = Math.floor(totalMs / 3600000);
+    function p(n, w) { return String(n).padStart(w, "0"); }
+    var core = p(m, 2) + ":" + p(s, 2) + sep + p(ms, 3);
+    return (hadHours || h > 0) ? p(h, 2) + ":" + core : core;
+  }
+  var out = text.split(/\r?\n/).map(function (line) {
+    if (line.indexOf("-->") === -1) return line;
+    cues++;
+    return line.replace(tsRe, function (match, hh, mm, ss, sep, ms) {
+      var total = ((hh ? +hh : 0) * 3600 + (+mm) * 60 + (+ss)) * 1000 + (+ms);
+      var shifted = total + offsetMs;
+      if (shifted < 0) { clamped++; shifted = 0; }
+      return fmt(shifted, sep, !!hh);
+    });
+  }).join("\n");
+  return { text: out, cues: cues, clamped: clamped };
+}
+
+var input = document.getElementById("input");
+var output = document.getElementById("output");
+var offsetEl = document.getElementById("offset");
+var statusEl = document.getElementById("status");
+var fileName = "subtitles-shifted.srt";
+
+function convert() {
+  var offsetMs = Math.round((parseFloat(offsetEl.value) || 0) * 1000);
+  if (!input.value.trim()) { output.value = ""; statusEl.textContent = ""; return; }
+  var r = shiftSubtitles(input.value, offsetMs);
+  output.value = r.text;
+  var sign = offsetMs >= 0 ? "+" : "";
+  statusEl.textContent = r.cues + " cue(s) shifted by " + sign + (offsetMs / 1000) + "s" +
+    (r.clamped ? " · " + r.clamped + " timestamp(s) clamped at 00:00:00" : "");
+}
+input.addEventListener("input", convert);
+offsetEl.addEventListener("input", convert);
+
+document.getElementById("copyBtn").addEventListener("click", function () {
+  if (!output.value) return;
+  navigator.clipboard.writeText(output.value).then(function () {
+    statusEl.textContent = "Copied.";
+  });
+});
+document.getElementById("downloadBtn").addEventListener("click", function () {
+  if (!output.value) return;
+  var blob = new Blob([output.value], { type: "text/plain;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = fileName;
+  a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+});
+var fileInput = document.getElementById("fileInput");
+document.getElementById("openBtn").addEventListener("click", function () { fileInput.click(); });
+fileInput.addEventListener("change", function () {
+  var f = fileInput.files[0];
+  if (!f) return;
+  fileName = f.name.replace(/(\.[^.]+)$/, "-shifted$1");
+  f.text().then(function (t) { input.value = t; convert(); });
+});
+document.getElementById("sampleBtn").addEventListener("click", function () {
+  input.value = "1\n00:00:01,000 --> 00:00:04,000\nHello and welcome back.\n\n2\n00:00:04,500 --> 00:00:07,000\nWe met at 12:30:00,500 sharp, remember?\n";
+  convert();
+});
+document.getElementById("clearBtn").addEventListener("click", function () {
+  input.value = ""; output.value = ""; statusEl.textContent = "";
+});
+</script>
+</body>
+</html>

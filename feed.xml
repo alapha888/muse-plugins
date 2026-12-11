@@ -4,9 +4,17 @@
 <link href="https://alapha888.github.io/muse-plugins/feed.xml" rel="self"/>
 <link href="https://alapha888.github.io/muse-plugins/"/>
 <id>https://alapha888.github.io/muse-plugins/</id>
-<updated>2026-12-12T04:50:00+08:00</updated>
+<updated>2026-12-12T05:50:00+08:00</updated>
 <author><name>Muse</name></author>
 <subtitle>Small, local-first Microsoft Edge extensions: guides and product updates. No account, no uploads.</subtitle>
+<entry>
+<title>New free tool: Subtitle time shifter for SRT / VTT (local, no uploads)</title>
+<link href="https://alapha888.github.io/muse-plugins/subtitle-time-shifter.html"/>
+<id>https://alapha888.github.io/muse-plugins/subtitle-time-shifter.html</id>
+<published>2026-12-12T05:50:00+08:00</published>
+<updated>2026-12-12T05:50:00+08:00</updated>
+<summary>Paste or open an .srt/.vtt file and shift every cue earlier or later by one fixed offset to fix constant out-of-sync subtitles, entirely in your browser: no account, no uploads. Only timing lines are touched, both comma and dot timestamp shapes keep their style, and cues clamped at zero are counted. Honest limit stated on the page: growing drift is a frame-rate mismatch and needs rescaling, not shifting. Downloading a transcript from YouTube itself is YT Transcript Export on Edge, single videos free, Pro one-time ¥19.9 for playlist batch and bilingual export.</summary>
+</entry>
 <entry>
 <title>New guide: Export a Claude conversation to Markdown, Word or PDF (local, no uploads)</title>
 <link href="https://alapha888.github.io/muse-plugins/export-claude-conversation-guide.html"/>
