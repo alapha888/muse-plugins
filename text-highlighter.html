@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text highlighter online — highlight pasted text, export Markdown (free, local)</title>
+<meta name="description" content="Paste text, select the passages that matter, highlight them in color and export Markdown with ==highlight== marks or plain HTML. Runs entirely in your browser: no account, no uploads. To highlight in place on live web pages and keep highlights across visits, use Highlighter on Edge.">
+<link rel="canonical" href="https://alapha888.github.io/muse-plugins/text-highlighter.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Text highlighter online — highlight pasted text, export Markdown (free, local)">
+<meta property="og:description" content="Highlight pasted text in your browser and export Markdown or HTML; nothing is uploaded.">
+<meta property="og:url" content="https://alapha888.github.io/muse-plugins/text-highlighter.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Text highlighter online","url":"https://alapha888.github.io/muse-plugins/text-highlighter.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"description":"Highlight pasted text locally in the browser and export Markdown or HTML. No account, no uploads."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is my text uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Highlighting and export run entirely in your browser with JavaScript. There is no account and no server round-trip; closing the tab discards the text."}},
+{"@type":"Question","name":"What does the Markdown export look like?","acceptedAnswer":{"@type":"Answer","text":"Highlighted passages are wrapped in double equals signs, like ==this passage==, which Obsidian and several other Markdown tools render as a highlight. The HTML export uses standard mark elements instead. Colors are kept in the HTML export and dropped in Markdown, which has no standard color syntax."}},
+{"@type":"Question","name":"Can it highlight a web page directly?","acceptedAnswer":{"@type":"Answer","text":"No — this page only works on text you paste into it, and highlights last only until you close the tab. To highlight in place on live web pages, add notes, see all highlights in a side panel and keep them across visits, use the Highlighter extension on Microsoft Edge. Highlighting, notes and export are free; Pro is a one-time ¥19.90 for custom colors and folder/tag editing. Edge only."}}
+]}
+</script>
+<script data-goatcounter="https://alapha888.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; background: #f7f7f8; color: #1c1c1e; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 40px 20px 56px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .sub { color: #5f5f66; font-size: 17px; margin: 0 0 20px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 10px; background: #e3f5e9; color: #146c2e; margin-bottom: 14px; }
+  label { font-weight: 600; font-size: 14px; display: block; margin-bottom: 6px; }
+  textarea { width: 100%; min-height: 160px; padding: 12px; border: 1px solid #d9d9de; border-radius: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; background: #fff; color: #1c1c1e; resize: vertical; }
+  #stage { min-height: 180px; padding: 14px; border: 1px solid #d9d9de; border-radius: 8px; background: #fff; color: #1c1c1e; white-space: pre-wrap; word-break: break-word; }
+  #stage:empty::before { content: "Your text will appear here. Select a passage, then press Highlight selection."; color: #8a8a92; }
+  mark { padding: 0 1px; border-radius: 2px; color: inherit; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; align-items: center; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 15px; border-radius: 8px; padding: 10px 16px; border: 0; cursor: pointer; }
+  .btn-primary { background: #0b57d0; color: #fff; }
+  .btn-secondary { background: #f0f0f2; color: #1c1c1e; border: 1px solid #d9d9de; }
+  .swatch { width: 30px; height: 30px; border-radius: 8px; border: 2px solid transparent; cursor: pointer; padding: 0; }
+  .swatch[aria-pressed="true"] { border-color: #0b57d0; }
+  .status { color: #5f5f66; font-size: 14px; }
+  section { margin: 28px 0; }
+  h2 { font-size: 20px; margin: 0 0 8px; }
+  p, li { color: #3a3a3e; }
+  footer { margin-top: 36px; color: #5f5f66; font-size: 14px; }
+  footer a, p a, li a { color: #0b57d0; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #121214; color: #ececec; }
+    .sub, footer, .status { color: #a9a9b0; }
+    p, li { color: #c9c9cf; }
+    textarea, #stage { background: #1b1b1e; color: #ececec; border-color: #3a3a40; }
+    .btn-secondary { background: #26262a; color: #ececec; border-color: #3a3a40; }
+    footer a, p a, li a { color: #8ab4f8; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">Free · runs locally · no account</span>
+  <h1>Text highlighter online</h1>
+  <p class="sub">Paste text, select the passages that matter, highlight them, then export Markdown (<code>==highlight==</code>) or HTML. Everything happens in this tab — nothing is uploaded, and closing the tab discards the text.</p>
+
+  <label for="input">1. Paste your text</label>
+  <textarea id="input" placeholder="Paste an article excerpt, meeting notes, study material…"></textarea>
+  <div class="row">
+    <button class="btn btn-secondary" id="loadBtn" type="button">Load text below</button>
+    <span class="status" id="loadStatus"></span>
+  </div>
+
+  <label>2. Select a passage and highlight it</label>
+  <div id="stage" aria-label="Highlighting area"></div>
+  <div class="row">
+    <button class="swatch" type="button" data-color="#fff3a3" style="background:#fff3a3" aria-pressed="true" title="Yellow"></button>
+    <button class="swatch" type="button" data-color="#b7e4c7" style="background:#b7e4c7" aria-pressed="false" title="Green"></button>
+    <button class="swatch" type="button" data-color="#ffc9d6" style="background:#ffc9d6" aria-pressed="false" title="Pink"></button>
+    <button class="swatch" type="button" data-color="#bde0fe" style="background:#bde0fe" aria-pressed="false" title="Blue"></button>
+    <button class="btn btn-primary" id="hlBtn" type="button">Highlight selection</button>
+    <button class="btn btn-secondary" id="undoBtn" type="button">Remove last highlight</button>
+    <span class="status" id="hlStatus"></span>
+  </div>
+
+  <label for="output">3. Export</label>
+  <textarea id="output" readonly placeholder="Markdown export appears here"></textarea>
+  <div class="row">
+    <button class="btn btn-primary" id="mdBtn" type="button">Export Markdown</button>
+    <button class="btn btn-secondary" id="htmlBtn" type="button">Export HTML</button>
+    <button class="btn btn-secondary" id="copyBtn" type="button">Copy export</button>
+    <span class="status" id="outStatus"></span>
+  </div>
+
+  <section>
+    <h2>Honest limits</h2>
+    <ul>
+      <li>This page highlights <strong>pasted text only</strong>. It cannot mark up a live web page, and highlights do not survive closing the tab — there is no storage here by design.</li>
+      <li>Markdown export uses <code>==passage==</code> (Obsidian-style). Colors are dropped in Markdown; the HTML export keeps them as <code>&lt;mark&gt;</code> background colors.</li>
+      <li>Overlapping selections are merged into the existing highlight rather than nested, so exports stay clean.</li>
+      <li>For a one-off passage, this free page is enough — you do not need to install anything.</li>
+    </ul>
+    <p>Highlighting while you read, on the page itself, is <a href="https://alapha888.github.io/muse-plugins/highlighter.html">Highlighter for Microsoft Edge</a>: select text on any page, keep highlights and notes in a side panel, export them as Markdown, all stored locally with no account and no uploads. Highlighting, notes and export are free; Pro is a one-time ¥19.90 for custom colors and folder/tag editing. Edge only.</p>
+  </section>
+
+  <footer>Part of <a href="https://alapha888.github.io/muse-plugins/">Muse Plugins</a> — small, local-first Microsoft Edge extensions, free with one-time Pro upgrades. More free pages: <a href="https://alapha888.github.io/muse-plugins/free-tools.html">free local converters</a>.</footer>
+</div>
+<script>
+"use strict";
+// Pure helpers (also exercised by the build-time tests).
+function escapeHtml(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+// parts: [{text, hl, color}] in document order.
+function buildMarkdown(parts) {
+  return parts.map(function (p) {
+    if (!p.hl) return p.text;
+    var m = p.text.match(/^(\s*)([\s\S]*?)(\s*)$/);
+    if (!m[2]) return p.text;
+    return m[1] + "==" + m[2] + "==" + m[3];
+  }).join("");
+}
+function buildHtml(parts) {
+  return parts.map(function (p) {
+    if (!p.hl) return escapeHtml(p.text);
+    return '<mark style="background:' + p.color + '">' + escapeHtml(p.text) + "</mark>";
+  }).join("");
+}
+function countHighlights(parts) {
+  return parts.filter(function (p) { return p.hl && p.text.trim(); }).length;
+}
+
+var stage = document.getElementById("stage");
+var input = document.getElementById("input");
+var output = document.getElementById("output");
+var color = "#fff3a3";
+var history = [];
+
+document.querySelectorAll(".swatch").forEach(function (b) {
+  b.addEventListener("click", function () {
+    color = b.getAttribute("data-color");
+    document.querySelectorAll(".swatch").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+  });
+});
+document.getElementById("loadBtn").addEventListener("click", function () {
+  stage.textContent = input.value;
+  history = [];
+  document.getElementById("loadStatus").textContent = input.value ? input.value.length + " characters loaded." : "Nothing to load yet.";
+  document.getElementById("hlStatus").textContent = "";
+});
+function collectParts() {
+  var parts = [];
+  stage.childNodes.forEach(function (n) {
+    if (n.nodeType === 3) parts.push({ text: n.textContent, hl: false });
+    else if (n.nodeName === "MARK") parts.push({ text: n.textContent, hl: true, color: n.style.backgroundColor || color });
+    else parts.push({ text: n.textContent, hl: false });
+  });
+  return parts;
+}
+document.getElementById("hlBtn").addEventListener("click", function () {
+  var sel = window.getSelection();
+  var status = document.getElementById("hlStatus");
+  if (!sel || sel.isCollapsed || !stage.contains(sel.anchorNode) || !stage.contains(sel.focusNode)) {
+    status.textContent = "Select a passage in the box above first.";
+    return;
+  }
+  history.push(stage.innerHTML);
+  var range = sel.getRangeAt(0);
+  var mark = document.createElement("mark");
+  mark.style.backgroundColor = color;
+  try {
+    range.surroundContents(mark);
+  } catch (e) {
+    // Selection crosses an existing highlight: extract and re-wrap as one mark.
+    mark.appendChild(range.extractContents());
+    mark.querySelectorAll("mark").forEach(function (inner) {
+      inner.replaceWith(document.createTextNode(inner.textContent));
+    });
+    range.insertNode(mark);
+  }
+  sel.removeAllRanges();
+  status.textContent = countHighlights(collectParts()) + " highlight(s).";
+});
+document.getElementById("undoBtn").addEventListener("click", function () {
+  if (!history.length) { document.getElementById("hlStatus").textContent = "Nothing to undo."; return; }
+  stage.innerHTML = history.pop();
+  document.getElementById("hlStatus").textContent = countHighlights(collectParts()) + " highlight(s).";
+});
+document.getElementById("mdBtn").addEventListener("click", function () {
+  output.value = buildMarkdown(collectParts());
+  document.getElementById("outStatus").textContent = "Markdown ready (" + countHighlights(collectParts()) + " highlight(s)).";
+});
+document.getElementById("htmlBtn").addEventListener("click", function () {
+  output.value = buildHtml(collectParts());
+  document.getElementById("outStatus").textContent = "HTML ready (" + countHighlights(collectParts()) + " highlight(s)).";
+});
+document.getElementById("copyBtn").addEventListener("click", function () {
+  if (!output.value) { document.getElementById("outStatus").textContent = "Export first, then copy."; return; }
+  navigator.clipboard.writeText(output.value).then(function () {
+    document.getElementById("outStatus").textContent = "Copied.";
+  });
+});
+</script>
+</body>
+</html>
