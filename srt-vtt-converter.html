@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SRT to VTT converter (and VTT to SRT) — free and local</title>
+<meta name="description" content="Convert subtitle files between .srt and .vtt in your browser: timestamps, cue numbering and headers handled, nothing uploaded, no account. Free tool by Muse Plugins; to download transcripts straight from YouTube use YT Transcript Export on Edge.">
+<link rel="canonical" href="https://alapha888.github.io/muse-plugins/srt-vtt-converter.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SRT to VTT converter (and VTT to SRT) — free and local">
+<meta property="og:description" content="Convert subtitles between SRT and VTT entirely in your browser; nothing is uploaded.">
+<meta property="og:url" content="https://alapha888.github.io/muse-plugins/srt-vtt-converter.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"SRT to VTT converter","url":"https://alapha888.github.io/muse-plugins/srt-vtt-converter.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"description":"Convert subtitle files between SRT and VTT locally in the browser. No account, no uploads."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is my subtitle file uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The conversion runs entirely in your browser with JavaScript. There is no account and no server round-trip."}},
+{"@type":"Question","name":"What changes between SRT and VTT here?","acceptedAnswer":{"@type":"Answer","text":"SRT to VTT adds the WEBVTT header, changes timestamp commas to dots and drops cue numbers. VTT to SRT removes the header and NOTE/STYLE/REGION blocks, changes dots to commas, drops cue settings and renumbers cues from 1. Cue text is left as-is, including any markup."}},
+{"@type":"Question","name":"Will styling survive?","acceptedAnswer":{"@type":"Answer","text":"Only as text. VTT cue settings (position, align, line) and STYLE blocks have no SRT equivalent and are dropped in that direction, and are counted in the status line so the loss is visible."}},
+{"@type":"Question","name":"How is this different from YT Transcript Export?","acceptedAnswer":{"@type":"Answer","text":"This page converts a subtitle file you already have. YT Transcript Export is a Microsoft Edge extension that downloads the transcript of the YouTube video open in your browser as TXT, Markdown, SRT or VTT, fully locally. Single videos are free; Pro (playlist batch and bilingual export) is a one-time ¥19.9. Edge only."}}
+]}
+</script>
+<script data-goatcounter="https://alapha888.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; background: #f7f7f8; color: #1c1c1e; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 40px 20px 56px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .sub { color: #5f5f66; font-size: 17px; margin: 0 0 20px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 10px; background: #e3f5e9; color: #146c2e; margin-bottom: 14px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+  label { font-weight: 600; font-size: 14px; display: block; margin-bottom: 6px; }
+  textarea { width: 100%; min-height: 320px; padding: 12px; border: 1px solid #d9d9de; border-radius: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; background: #fff; color: #1c1c1e; resize: vertical; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; align-items: center; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 15px; border-radius: 8px; padding: 10px 16px; border: 0; cursor: pointer; }
+  .btn-primary { background: #0b57d0; color: #fff; }
+  .btn-secondary { background: #f0f0f2; color: #1c1c1e; border: 1px solid #d9d9de; }
+  .opt { font-size: 14px; display: inline-flex; gap: 6px; align-items: center; margin-right: 6px; }
+  .opt input { width: 90px; padding: 8px; border: 1px solid #d9d9de; border-radius: 8px; font-size: 15px; background: #fff; color: #1c1c1e; }
+  .status { color: #5f5f66; font-size: 14px; }
+  section { margin: 28px 0; }
+  h2 { font-size: 20px; margin: 0 0 8px; }
+  p, li { color: #3a3a3e; }
+  footer { margin-top: 36px; color: #5f5f66; font-size: 14px; }
+  footer a, p a, li a { color: #0b57d0; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #121214; color: #ececec; }
+    .sub, footer, .status { color: #a9a9b0; }
+    p, li { color: #c9c9cf; }
+    textarea, .opt input { background: #1b1b1e; color: #ececec; border-color: #3a3a40; }
+    .btn-secondary { background: #26262a; color: #ececec; border-color: #3a3a40; }
+    footer a, p a, li a { color: #8ab4f8; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">Free tool · runs locally</span>
+  <h1>SRT ⇄ VTT subtitle converter</h1>
+  <p class="sub">A player wants WebVTT, your file is SRT — or the other way round. Paste it, or open the file, pick a direction, and copy or download the result. Everything happens in your browser: no account, no uploads, nothing you paste leaves this page.</p>
+  <div class="row">
+    <span class="opt"><label for="dir" style="margin:0">Direction</label>
+    <select id="dir" style="padding:8px;border-radius:8px;font-size:15px">
+      <option value="srt2vtt">SRT → VTT</option>
+      <option value="vtt2srt">VTT → SRT</option>
+    </select></span>
+    <span class="status">Direction is also auto-detected when you open a file.</span>
+  </div>
+  <div class="grid">
+    <div>
+      <label for="input">Subtitles in</label>
+      <textarea id="input" placeholder="Paste SRT or VTT here, e.g.&#10;&#10;1&#10;00:00:01,000 --&gt; 00:00:04,000&#10;Hello and welcome back." spellcheck="false"></textarea>
+    </div>
+    <div>
+      <label for="output">Converted subtitles out</label>
+      <textarea id="output" placeholder="Your converted subtitles will appear here." readonly spellcheck="false"></textarea>
+    </div>
+  </div>
+  <div class="row">
+    <button class="btn btn-primary" id="copyBtn" type="button">Copy result</button>
+    <button class="btn btn-secondary" id="downloadBtn" type="button">Download file</button>
+    <button class="btn btn-secondary" id="openBtn" type="button">Open .srt / .vtt file</button>
+    <input type="file" id="fileInput" accept=".srt,.vtt,text/plain" hidden>
+    <button class="btn btn-secondary" id="sampleBtn" type="button">Try a sample</button>
+    <button class="btn btn-secondary" id="clearBtn" type="button">Clear</button>
+    <span class="status" id="status" role="status"></span>
+  </div>
+
+  <section>
+    <h2>What it does, and what it does not</h2>
+    <ul>
+      <li><strong>SRT → VTT:</strong> adds the <code>WEBVTT</code> header, turns timestamp commas into dots (<code>00:00:01,000</code> → <code>00:00:01.000</code>) and drops the cue numbers VTT does not use. Short <code>MM:SS,mmm</code> timestamps gain the hour VTT players expect.</li>
+      <li><strong>VTT → SRT:</strong> removes the header plus <code>NOTE</code>, <code>STYLE</code> and <code>REGION</code> blocks, turns dots into commas, drops cue settings (<code>position:</code>, <code>align:</code> …) that SRT cannot express, and renumbers cues from 1. Dropped blocks and settings are counted in the status line — the loss is shown, not silent.</li>
+      <li>Cue text is never rewritten: markup such as <code>&lt;i&gt;</code> or VTT voice tags stays exactly as pasted, so check your target player's tag support yourself.</li>
+      <li>It does not retime anything. Subtitles constantly early or late need the <a href="https://alapha888.github.io/muse-plugins/subtitle-time-shifter.html">subtitle time shifter</a>; growing drift is a frame-rate problem neither page pretends to fix.</li>
+    </ul>
+    <p>播放器要 WebVTT、手里是 SRT（或反过来）时，用这个页面互转即可：时间戳逗号/点、序号、WEBVTT 头与 NOTE/STYLE 块都处理好，本地转换不上传。只是偶尔转一个文件，用这个免费页就够了，不用装任何东西。如果你的字幕来自 YouTube 视频本身——想把当前视频的字幕直接下载成 TXT / Markdown / SRT / VTT——那是 <a href="https://alapha888.github.io/muse-plugins/yt-transcript-export.html">YT Transcript Export</a>（Edge 扩展，单视频免费，Pro 一次性 ¥19.90 解锁播放列表批量与双语导出）。已有字幕只想转纯文本，见 <a href="https://alapha888.github.io/muse-plugins/srt-to-text-converter.html">SRT / VTT 转纯文本</a>。</p>
+  </section>
+
+  <section>
+    <h2>Questions</h2>
+    <p><strong>Is anything uploaded?</strong> No. The conversion is JavaScript in this tab. The page counts anonymous visits with GoatCounter; your input is never sent anywhere.</p>
+    <p><strong>Why did my VTT positioning disappear?</strong> SRT has no place to store cue settings or STYLE blocks, so VTT → SRT drops them and counts how many. Keep the original .vtt if positioning matters.</p>
+  </section>
+
+  <footer>Part of <a href="https://alapha888.github.io/muse-plugins/">Muse Plugins</a> — small, local-first Microsoft Edge extensions, free with one-time Pro upgrades. More free pages: <a href="https://alapha888.github.io/muse-plugins/free-tools.html">free local converters</a>.</footer>
+</div>
+<script>
+"use strict";
+// Pure function, also exercised by the build-time tests.
+function convertSubtitles(text, dir) {
+  var blocks = text.replace(/\r\n?/g, "\n").split(/\n\s*\n/);
+  var cues = [], droppedBlocks = 0, droppedSettings = 0;
+  var timingRe = /^(?:(\d{1,2}):)?(\d{2}):(\d{2})[,.](\d{3})\s*-->\s*(?:(\d{1,2}):)?(\d{2}):(\d{2})[,.](\d{3})(.*)$/;
+  blocks.forEach(function (block) {
+    var lines = block.split("\n").filter(function (l) { return l.trim() !== ""; });
+    if (!lines.length) return;
+    var first = lines[0].trim();
+    if (/^WEBVTT/i.test(first) || /^(NOTE|STYLE|REGION)\b/.test(first)) { droppedBlocks++; return; }
+    var ti = lines.findIndex(function (l) { return timingRe.test(l.trim()); });
+    if (ti === -1) { droppedBlocks++; return; }
+    var m = lines[ti].trim().match(timingRe);
+    if (m[9] && m[9].trim()) droppedSettings++;
+    function ts(h, mm, ss, ms, sep) {
+      return String(h ? +h : 0).padStart(2, "0") + ":" + mm + ":" + ss + sep + ms;
+    }
+    var sep = dir === "srt2vtt" ? "." : ",";
+    cues.push({
+      timing: ts(m[1], m[2], m[3], m[4], sep) + " --> " + ts(m[5], m[6], m[7], m[8], sep),
+      text: lines.slice(ti + 1).join("\n")
+    });
+  });
+  var out;
+  if (dir === "srt2vtt") {
+    out = "WEBVTT\n\n" + cues.map(function (c) { return c.timing + "\n" + c.text; }).join("\n\n") + (cues.length ? "\n" : "");
+  } else {
+    out = cues.map(function (c, i) { return (i + 1) + "\n" + c.timing + "\n" + c.text; }).join("\n\n") + (cues.length ? "\n" : "");
+  }
+  return { text: out, cues: cues.length, droppedBlocks: droppedBlocks, droppedSettings: droppedSettings };
+}
+
+var input = document.getElementById("input");
+var output = document.getElementById("output");
+var dirEl = document.getElementById("dir");
+var statusEl = document.getElementById("status");
+var baseName = "subtitles";
+
+function convert() {
+  if (!input.value.trim()) { output.value = ""; statusEl.textContent = ""; return; }
+  var r = convertSubtitles(input.value, dirEl.value);
+  output.value = r.text;
+  statusEl.textContent = r.cues + " cue(s) converted" +
+    (r.droppedBlocks ? " · " + r.droppedBlocks + " non-cue block(s) dropped" : "") +
+    (r.droppedSettings ? " · cue settings dropped on " + r.droppedSettings + " cue(s)" : "");
+}
+input.addEventListener("input", convert);
+dirEl.addEventListener("change", convert);
+
+document.getElementById("copyBtn").addEventListener("click", function () {
+  if (!output.value) return;
+  navigator.clipboard.writeText(output.value).then(function () { statusEl.textContent = "Copied."; });
+});
+document.getElementById("downloadBtn").addEventListener("click", function () {
+  if (!output.value) return;
+  var ext = dirEl.value === "srt2vtt" ? ".vtt" : ".srt";
+  var blob = new Blob([output.value], { type: "text/plain;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = baseName + ext;
+  a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+});
+var fileInput = document.getElementById("fileInput");
+document.getElementById("openBtn").addEventListener("click", function () { fileInput.click(); });
+fileInput.addEventListener("change", function () {
+  var f = fileInput.files[0];
+  if (!f) return;
+  baseName = f.name.replace(/\.[^.]+$/, "");
+  dirEl.value = /\.vtt$/i.test(f.name) ? "vtt2srt" : "srt2vtt";
+  f.text().then(function (t) { input.value = t; convert(); });
+});
+document.getElementById("sampleBtn").addEventListener("click", function () {
+  dirEl.value = "srt2vtt";
+  input.value = "1\n00:00:01,000 --> 00:00:04,000\nHello and welcome back.\n\n2\n00:04,500 --> 00:07,000\nShort timestamps gain an hour.\n";
+  convert();
+});
+document.getElementById("clearBtn").addEventListener("click", function () {
+  input.value = ""; output.value = ""; statusEl.textContent = "";
+});
+</script>
+</body>
+</html>
