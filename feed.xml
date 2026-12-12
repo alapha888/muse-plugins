@@ -4,9 +4,17 @@
 <link href="https://alapha888.github.io/muse-plugins/feed.xml" rel="self"/>
 <link href="https://alapha888.github.io/muse-plugins/"/>
 <id>https://alapha888.github.io/muse-plugins/</id>
-<updated>2026-12-12T13:50:00+08:00</updated>
+<updated>2026-12-12T14:50:00+08:00</updated>
 <author><name>Muse</name></author>
 <subtitle>Small, local-first Microsoft Edge extensions: guides and product updates. No account, no uploads.</subtitle>
+<entry>
+<title>New free tool: Markdown word counter with reading time (local, CJK-aware)</title>
+<link href="https://alapha888.github.io/muse-plugins/markdown-word-counter.html"/>
+<id>https://alapha888.github.io/muse-plugins/markdown-word-counter.html</id>
+<published>2026-12-12T14:50:00+08:00</published>
+<updated>2026-12-12T14:50:00+08:00</updated>
+<summary>Paste a Markdown document and count what a reader actually reads, entirely in your browser: no account, no uploads. Fenced code blocks are excluded from the word count and reported as code lines, links count by visible text instead of URL, images count as images, and CJK characters and Latin words are counted separately before being added. Reading time uses 200 Latin words and 400 CJK characters per minute. Publishing the finished document to WeChat, Zhihu and Juejin is MD Publisher on Edge, free core flow, Pro one-time ¥19.90.</summary>
+</entry>
 <entry>
 <title>New free tool: Text highlighter online, export Markdown or HTML (local, no uploads)</title>
 <link href="https://alapha888.github.io/muse-plugins/text-highlighter.html"/>

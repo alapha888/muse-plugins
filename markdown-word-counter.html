@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markdown word counter & reading time — free, local, CJK-aware</title>
+<meta name="description" content="Paste Markdown and count words the way readers see them: code fences excluded and reported separately, links counted by their text, CJK characters and Latin words counted separately, plus reading time. Runs entirely in your browser — no account, no uploads.">
+<link rel="canonical" href="https://alapha888.github.io/muse-plugins/markdown-word-counter.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Markdown word counter & reading time — free, local, CJK-aware">
+<meta property="og:description" content="Count Markdown words without counting code fences or link URLs. CJK and Latin counted separately; nothing is uploaded.">
+<meta property="og:url" content="https://alapha888.github.io/muse-plugins/markdown-word-counter.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Markdown word counter","url":"https://alapha888.github.io/muse-plugins/markdown-word-counter.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"description":"Count words in Markdown locally: code fences excluded, link text counted instead of URLs, CJK characters and Latin words separate, with reading time. No account, no uploads."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is my document uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Counting runs entirely in your browser with JavaScript. There is no account and no server round-trip; closing the tab discards the text."}},
+{"@type":"Question","name":"How are code blocks and links counted?","acceptedAnswer":{"@type":"Answer","text":"Fenced code blocks are excluded from the word count and reported separately as code lines, because readers skim code differently from prose. Links count by their visible text, not their URL; images count as images, not words. Inline code counts as words, since it sits inside a sentence."}},
+{"@type":"Question","name":"How is reading time estimated?","acceptedAnswer":{"@type":"Answer","text":"Latin words at 200 words per minute plus CJK characters at 400 characters per minute, added together. It is a rough planning number, not a promise about any individual reader."}}
+]}
+</script>
+<script data-goatcounter="https://alapha888.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; background: #f7f7f8; color: #1c1c1e; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 40px 20px 56px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .sub { color: #5f5f66; font-size: 17px; margin: 0 0 20px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 10px; background: #e3f5e9; color: #146c2e; margin-bottom: 14px; }
+  label { font-weight: 600; font-size: 14px; display: block; margin-bottom: 6px; }
+  textarea { width: 100%; min-height: 220px; padding: 12px; border: 1px solid #d9d9de; border-radius: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; background: #fff; color: #1c1c1e; resize: vertical; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 16px 0; }
+  .stat { background: #fff; border: 1px solid #d9d9de; border-radius: 8px; padding: 12px; }
+  .stat b { display: block; font-size: 24px; line-height: 1.2; }
+  .stat span { color: #5f5f66; font-size: 13px; }
+  section { margin: 28px 0; }
+  h2 { font-size: 20px; margin: 0 0 8px; }
+  p, li { color: #3a3a3e; }
+  footer { margin-top: 36px; color: #5f5f66; font-size: 14px; }
+  footer a, p a, li a { color: #0b57d0; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #121214; color: #ececec; }
+    .sub, footer, .stat span { color: #a9a9b0; }
+    p, li { color: #c9c9cf; }
+    textarea, .stat { background: #1b1b1e; color: #ececec; border-color: #3a3a40; }
+    footer a, p a, li a { color: #8ab4f8; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">Free · runs locally · no account</span>
+  <h1>Markdown word counter</h1>
+  <p class="sub">Paste a Markdown document and count what a reader actually reads: fenced code excluded (and reported separately), links counted by their text instead of their URL, CJK characters and Latin words counted separately. Everything happens in this tab — nothing is uploaded.</p>
+
+  <label for="input">Paste your Markdown</label>
+  <textarea id="input" placeholder="# Title&#10;&#10;Paste a draft, README, or article…"></textarea>
+
+  <div class="grid" aria-live="polite">
+    <div class="stat"><b id="sUnits">0</b><span>words + CJK chars</span></div>
+    <div class="stat"><b id="sReading">0 min</b><span>reading time</span></div>
+    <div class="stat"><b id="sLatin">0</b><span>Latin words</span></div>
+    <div class="stat"><b id="sCjk">0</b><span>CJK characters</span></div>
+    <div class="stat"><b id="sChars">0</b><span>characters (prose)</span></div>
+    <div class="stat"><b id="sParas">0</b><span>paragraphs</span></div>
+    <div class="stat"><b id="sHeadings">0</b><span>headings</span></div>
+    <div class="stat"><b id="sLinks">0</b><span>links · <span id="sImages">0</span> images</span></div>
+    <div class="stat"><b id="sCode">0</b><span>code lines (excluded)</span></div>
+    <div class="stat"><b id="sSentences">0</b><span>sentences</span></div>
+  </div>
+
+  <section>
+    <h2>How the count works</h2>
+    <ul>
+      <li><strong>Fenced code blocks</strong> (<code>```</code> or <code>~~~</code>) are excluded from the word count and reported as code lines — readers skim code, they do not read it word by word. Inline <code>code</code> inside a sentence still counts.</li>
+      <li><strong>Links</strong> count by visible text; the URL is not counted. <strong>Images</strong> are counted as images, not words (alt text included).</li>
+      <li><strong>CJK characters</strong> (Chinese, Japanese kana, Korean) and <strong>Latin words</strong> are counted separately, then added for the headline number — the convention most Chinese writing tools use.</li>
+      <li><strong>Reading time</strong> = Latin words ÷ 200/min + CJK characters ÷ 400/min. A planning estimate, not a promise.</li>
+      <li>For a one-off count, this free page is enough — you do not need to install anything.</li>
+    </ul>
+    <p>When the draft is ready to publish, <a href="https://alapha888.github.io/muse-plugins/md-publisher.html">MD Publisher for Microsoft Edge</a> formats one Markdown file for WeChat Official Accounts, Zhihu and Juejin, locally with no account and no uploads of your document. The core flow is free; Pro is a one-time ¥19.90. Edge only.</p>
+  </section>
+
+  <footer>Part of <a href="https://alapha888.github.io/muse-plugins/">Muse Plugins</a> — small, local-first Microsoft Edge extensions, free with one-time Pro upgrades. More free pages: <a href="https://alapha888.github.io/muse-plugins/free-tools.html">free local converters</a>.</footer>
+</div>
+<script>
+"use strict";
+// Pure helper (also exercised by the build-time tests).
+function analyzeMarkdown(text) {
+  var lines = String(text || "").split(/\r?\n/);
+  var inFence = false, fenceMark = "", codeLines = 0, headings = 0;
+  var prose = [];
+  lines.forEach(function (line) {
+    var m = line.match(/^\s*(```|~~~)/);
+    if (m) {
+      if (!inFence) { inFence = true; fenceMark = m[1]; }
+      else if (m[1] === fenceMark) { inFence = false; }
+      return;
+    }
+    if (inFence) { codeLines++; return; }
+    if (/^\s{0,3}#{1,6}\s/.test(line)) headings++;
+    prose.push(line);
+  });
+  var body = prose.join("\n");
+  var images = (body.match(/!\[[^\]]*\]\([^)]*\)/g) || []).length;
+  var links = (body.match(/(^|[^!])\[[^\]]*\]\([^)]*\)/g) || []).length;
+  var clean = body
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/^\s{0,3}#{1,6}\s+/gm, "")
+    .replace(/^\s*>\s?/gm, "")
+    .replace(/(\*\*|__|~~|\*|_)/g, "")
+    .replace(/`([^`]*)`/g, "$1");
+  var cjk = (clean.match(/[\u4e00-\u9fff\u3400-\u4dbf\u3040-\u30ff\uac00-\ud7af]/g) || []).length;
+  var latinText = clean.replace(/[\u4e00-\u9fff\u3400-\u4dbf\u3040-\u30ff\uac00-\ud7af]/g, " ");
+  var latin = (latinText.match(/[A-Za-z0-9]+(?:['-][A-Za-z0-9]+)*/g) || []).length;
+  var paragraphs = clean.split(/\n\s*\n/).filter(function (p) { return p.trim(); }).length;
+  var sentences = (clean.match(/[.!?。！？]+(?=\s|$)/g) || []).length;
+  var readingMinutes = latin / 200 + cjk / 400;
+  return {
+    units: latin + cjk, latin: latin, cjk: cjk,
+    chars: clean.replace(/\s/g, "").length,
+    paragraphs: paragraphs, headings: headings,
+    links: links, images: images, codeLines: codeLines,
+    sentences: sentences, readingMinutes: readingMinutes
+  };
+}
+var input = document.getElementById("input");
+function fmt(n) { return n.toLocaleString("en-US"); }
+function render() {
+  var s = analyzeMarkdown(input.value);
+  document.getElementById("sUnits").textContent = fmt(s.units);
+  document.getElementById("sReading").textContent = s.units === 0 ? "0 min" : (s.readingMinutes < 1 ? "<1 min" : Math.round(s.readingMinutes) + " min");
+  document.getElementById("sLatin").textContent = fmt(s.latin);
+  document.getElementById("sCjk").textContent = fmt(s.cjk);
+  document.getElementById("sChars").textContent = fmt(s.chars);
+  document.getElementById("sParas").textContent = fmt(s.paragraphs);
+  document.getElementById("sHeadings").textContent = fmt(s.headings);
+  document.getElementById("sLinks").textContent = fmt(s.links);
+  document.getElementById("sImages").textContent = fmt(s.images);
+  document.getElementById("sCode").textContent = fmt(s.codeLines);
+  document.getElementById("sSentences").textContent = fmt(s.sentences);
+}
+input.addEventListener("input", render);
+render();
+</script>
+</body>
+</html>
