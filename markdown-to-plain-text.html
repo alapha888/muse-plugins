@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markdown to plain text converter — free, local, strip formatting</title>
+<meta name="description" content="Paste Markdown and get clean plain text: headings, emphasis, links and tables unwrapped, code blocks kept or dropped, link URLs optionally kept. Runs entirely in your browser — no account, no uploads.">
+<link rel="canonical" href="https://alapha888.github.io/muse-plugins/markdown-to-plain-text.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Markdown to plain text converter — free, local, strip formatting">
+<meta property="og:description" content="Strip Markdown formatting to clean plain text locally. Links by text (URLs optional), tables unwrapped, nothing uploaded.">
+<meta property="og:url" content="https://alapha888.github.io/muse-plugins/markdown-to-plain-text.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Markdown to plain text converter","url":"https://alapha888.github.io/muse-plugins/markdown-to-plain-text.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"description":"Convert Markdown to plain text locally: formatting stripped, links kept as text with optional URLs, tables unwrapped, code blocks kept or dropped. No account, no uploads."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is my document uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Conversion runs entirely in your browser with JavaScript. There is no account and no server round-trip; closing the tab discards the text."}},
+{"@type":"Question","name":"What happens to links, images and tables?","acceptedAnswer":{"@type":"Answer","text":"Links become their visible text; tick the option to keep each URL in parentheses after the text. Images become their alt text. Table separator rows are removed and cells are joined with ' | ' so the rows stay readable."}},
+{"@type":"Question","name":"What happens to code blocks?","acceptedAnswer":{"@type":"Answer","text":"By default fenced code is kept as plain lines without the fence markers, since code is already plain text. Untick the option to drop code blocks entirely, for example when pasting prose into a plain-text form."}}
+]}
+</script>
+<script data-goatcounter="https://alapha888.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; background: #f7f7f8; color: #1c1c1e; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 40px 20px 56px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .sub { color: #5f5f66; font-size: 17px; margin: 0 0 20px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 10px; background: #e3f5e9; color: #146c2e; margin-bottom: 14px; }
+  label { font-weight: 600; font-size: 14px; display: block; margin-bottom: 6px; }
+  textarea { width: 100%; min-height: 200px; padding: 12px; border: 1px solid #d9d9de; border-radius: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; background: #fff; color: #1c1c1e; resize: vertical; }
+  .opts { display: flex; flex-wrap: wrap; gap: 16px; margin: 12px 0; font-size: 14px; }
+  .opts label { font-weight: 400; display: inline-flex; gap: 6px; align-items: center; margin: 0; }
+  button { font: inherit; font-size: 14px; padding: 6px 14px; border-radius: 8px; border: 1px solid #d9d9de; background: #fff; color: inherit; cursor: pointer; }
+  section { margin: 28px 0; }
+  h2 { font-size: 20px; margin: 0 0 8px; }
+  p, li { color: #3a3a3e; }
+  footer { margin-top: 36px; color: #5f5f66; font-size: 14px; }
+  footer a, p a, li a { color: #0b57d0; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #121214; color: #ececec; }
+    .sub, footer { color: #a9a9b0; }
+    p, li { color: #c9c9cf; }
+    textarea, button { background: #1b1b1e; color: #ececec; border-color: #3a3a40; }
+    footer a, p a, li a { color: #8ab4f8; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">Free · runs locally · no account</span>
+  <h1>Markdown to plain text</h1>
+  <p class="sub">Paste Markdown — a README, an AI chat export, a draft — and get clean plain text for a form, an email, or a system that shows <code>**</code> and <code>#</code> literally. Everything happens in this tab; nothing is uploaded.</p>
+
+  <label for="input">Paste your Markdown</label>
+  <textarea id="input" placeholder="# Title&#10;&#10;Some **bold** text with a [link](https://example.com)…"></textarea>
+  <div class="opts">
+    <label><input type="checkbox" id="keepUrls"> Keep link URLs in (parentheses)</label>
+    <label><input type="checkbox" id="keepCode" checked> Keep code blocks as plain lines</label>
+  </div>
+  <label for="output">Plain text</label>
+  <textarea id="output" readonly placeholder="Plain text appears here…"></textarea>
+  <p><button id="copy" type="button">Copy plain text</button> <span id="copied" aria-live="polite"></span></p>
+
+  <section>
+    <h2>How the stripping works</h2>
+    <ul>
+      <li><strong>Headings, blockquotes, emphasis, strikethrough and inline code</strong> lose their markers; the words stay. List bullets and numbers are kept, so structure survives.</li>
+      <li><strong>Links</strong> become their visible text (tick the box to keep each URL after it). <strong>Images</strong> become their alt text.</li>
+      <li><strong>Tables</strong> lose the separator row; cells are joined with <code> | </code> so rows stay readable in plain text.</li>
+      <li><strong>Code blocks</strong> are kept as plain lines by default, or dropped entirely if you untick the box. Horizontal rules are removed.</li>
+      <li>Honest limits: this is a formatting stripper, not a renderer — reference-style link definitions are dropped, and footnotes keep only their text. For a one-off conversion, this free page is enough; you do not need to install anything.</li>
+    </ul>
+    <p>Going the other way — publishing Markdown with its formatting intact — <a href="https://alapha888.github.io/muse-plugins/md-publisher.html">MD Publisher for Microsoft Edge</a> formats one Markdown file for WeChat Official Accounts, Zhihu and Juejin, locally with no account and no uploads of your document. The core flow is free; Pro is a one-time ¥19.90. Edge only.</p>
+  </section>
+
+  <footer>Part of <a href="https://alapha888.github.io/muse-plugins/">Muse Plugins</a> — small, local-first Microsoft Edge extensions, free with one-time Pro upgrades. More free pages: <a href="https://alapha888.github.io/muse-plugins/free-tools.html">free local converters</a>.</footer>
+</div>
+<script>
+"use strict";
+// Pure helper (also exercised by the build-time tests).
+function markdownToPlainText(text, opts) {
+  opts = opts || {};
+  var keepUrls = !!opts.keepUrls, keepCode = opts.keepCode !== false;
+  var lines = String(text || "").split(/\r?\n/);
+  var out = [], inFence = false, fenceMark = "";
+  lines.forEach(function (line) {
+    var fence = line.match(/^\s*(```|~~~)/);
+    if (fence) {
+      if (!inFence) { inFence = true; fenceMark = fence[1]; }
+      else if (fence[1] === fenceMark) { inFence = false; }
+      return;
+    }
+    if (inFence) { if (keepCode) out.push(line); return; }
+    if (/^\s{0,3}(\*\*\*+|---+|___+)\s*$/.test(line)) return; // horizontal rule
+    if (/^\s*\|?[\s:|-]+\|?\s*$/.test(line) && line.indexOf("-") !== -1 && line.indexOf("|") !== -1) return; // table separator
+    if (/^\s*\[[^\]]+\]:\s*\S+/.test(line)) return; // reference link definition
+    var s = line;
+    if (/^\s*\|.*\|\s*$/.test(s)) { // table row
+      s = s.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(function (c) { return c.trim(); }).join(" | ");
+    }
+    s = s.replace(/^\s{0,3}#{1,6}\s+/, "")          // heading
+         .replace(/^(\s*)>\s?/, "$1")               // blockquote
+         .replace(/^(\s*)[-*+]\s+/, "$1- ")         // bullet list, normalized
+         .replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1")  // image -> alt
+         .replace(/\[([^\]]*)\]\(([^)\s]+)[^)]*\)/g, function (m, t, url) {
+           return keepUrls && url !== t ? t + " (" + url + ")" : t;
+         })
+         .replace(/\[([^\]]*)\]\[[^\]]*\]/g, "$1")  // reference link -> text
+         .replace(/`([^`]*)`/g, "$1")               // inline code
+         .replace(/(\*\*|__)(.+?)\1/g, "$2")        // bold
+         .replace(/(\*|_)(.+?)\1/g, "$2")           // italic
+         .replace(/~~(.+?)~~/g, "$1")               // strikethrough
+         .replace(/<[^>]+>/g, "")                   // inline HTML tags
+         .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+         .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'");
+    out.push(s.replace(/\s+$/, ""));
+  });
+  return out.join("\n").replace(/\n{3,}/g, "\n\n").replace(/^\n+/, "").replace(/\n+$/, "") + (out.some(function (l) { return l.trim(); }) ? "\n" : "");
+}
+var input = document.getElementById("input"), output = document.getElementById("output");
+var keepUrlsEl = document.getElementById("keepUrls"), keepCodeEl = document.getElementById("keepCode");
+function render() {
+  output.value = markdownToPlainText(input.value, { keepUrls: keepUrlsEl.checked, keepCode: keepCodeEl.checked });
+}
+[input, keepUrlsEl, keepCodeEl].forEach(function (el) { el.addEventListener("input", render); el.addEventListener("change", render); });
+document.getElementById("copy").addEventListener("click", function () {
+  output.select();
+  var done = function () { document.getElementById("copied").textContent = "Copied."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(output.value).then(done, function () { document.execCommand("copy"); done(); });
+  else { document.execCommand("copy"); done(); }
+});
+render();
+</script>
+</body>
+</html>

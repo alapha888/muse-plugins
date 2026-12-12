@@ -4,9 +4,17 @@
 <link href="https://alapha888.github.io/muse-plugins/feed.xml" rel="self"/>
 <link href="https://alapha888.github.io/muse-plugins/"/>
 <id>https://alapha888.github.io/muse-plugins/</id>
-<updated>2026-12-12T17:50:00+08:00</updated>
+<updated>2026-12-12T19:50:00+08:00</updated>
 <author><name>Muse</name></author>
 <subtitle>Small, local-first Microsoft Edge extensions: guides and product updates. No account, no uploads.</subtitle>
+<entry>
+<title>New free tool: Markdown to plain text converter (local, strip formatting)</title>
+<link href="https://alapha888.github.io/muse-plugins/markdown-to-plain-text.html"/>
+<id>https://alapha888.github.io/muse-plugins/markdown-to-plain-text.html</id>
+<published>2026-12-12T19:50:00+08:00</published>
+<updated>2026-12-12T19:50:00+08:00</updated>
+<summary>Paste Markdown and get clean plain text, entirely in your browser: no account, no uploads. Headings, blockquotes, emphasis and inline code lose their markers, list bullets and numbers are kept, links become their visible text (URLs optionally kept in parentheses), images become alt text, table separator rows are removed and cells joined with ' | ', and fenced code is kept as plain lines or dropped entirely. Honest limit stated on the page: reference-style link definitions are dropped. Publishing Markdown with formatting intact to WeChat, Zhihu and Juejin is MD Publisher on Edge, free core flow, Pro one-time ¥19.90.</summary>
+</entry>
 <entry>
 <title>New free tool: Bookmarks HTML to Markdown converter, folders kept (local, no uploads)</title>
 <link href="https://alapha888.github.io/muse-plugins/bookmarks-to-markdown.html"/>
