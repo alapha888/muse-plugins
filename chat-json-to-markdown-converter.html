@@ -17,7 +17,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Is my chat JSON uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The conversion runs entirely in your browser with JavaScript. There is no account, no server round-trip and no tracking of what you paste or open — which matters, because chat exports are exactly the kind of file you should not paste into a random website that uploads it."}},
-{"@type":"Question","name":"Which JSON shapes does it understand?","acceptedAnswer":{"@type":"Answer","text":"A generic array of {role, content} messages (content as a string or as text parts), OpenAI-style {messages: [...]}, a Claude data export (chat_messages with sender/text), and ChatGPT's conversations.json mapping tree (the first conversation is converted; system and tool nodes are skipped). Unknown shapes produce an error message instead of a guess."}},
+{"@type":"Question","name":"Which JSON shapes does it understand?","acceptedAnswer":{"@type":"Answer","text":"A generic array of {role, content} messages (content as a string or as text parts), OpenAI-style {messages: [...]}, a Claude data export (chat_messages with sender/text), and ChatGPT's conversations.json mapping tree (the first conversation is converted; when current_node is present only the active branch is kept, so regenerated or edited-away replies are excluded; system and tool nodes are skipped). Unknown shapes produce an error message instead of a guess."}},
 {"@type":"Question","name":"How is this different from ConvoExport?","acceptedAnswer":{"@type":"Answer","text":"This page converts a JSON file you already have. ConvoExport is a Microsoft Edge extension that exports the ChatGPT, Claude or Gemini conversation open in your browser to Markdown, plain text, Word or PDF, fully locally with no network requests. Free 3 exports a day; Pro (unlimited) is a one-time ¥19.9. Edge only."}}
 ]}
 </script>
@@ -78,7 +78,7 @@
     <li>Generic message arrays: <code>[{role, content}]</code>, content as a string or as <code>[{type:"text", text:"…"}]</code> parts</li>
     <li>OpenAI-style objects: <code>{messages: [...]}</code></li>
     <li>Claude data exports: <code>chat_messages</code> with <code>sender</code> / <code>text</code> (first conversation if the file holds several)</li>
-    <li>ChatGPT <code>conversations.json</code>: the <code>mapping</code> tree is walked in order, system/tool nodes skipped (first conversation)</li>
+    <li>ChatGPT <code>conversations.json</code>: only the active branch is kept — the parent chain from <code>current_node</code> — so regenerated or edited-away replies do not leak in; system/tool nodes skipped (first conversation)</li>
   </ul>
   <p>Speaker names are normalized (<code>human</code> → User, <code>assistant</code> → Assistant). Anything it cannot recognize produces an error rather than a silent guess.</p>
 
@@ -118,7 +118,23 @@
   }
   function fromChatGPT(conv) {
     var mapping = conv.mapping, out = [], seen = {};
-    // Walk from roots following children in order; fall back to create_time sort.
+    // Active branch only: walk the parent chain from current_node so
+    // regenerated/edited (abandoned) branches do not leak into the export.
+    if (conv.current_node && mapping[conv.current_node]) {
+      var chain = [], guard = {}, cur = conv.current_node;
+      while (cur && mapping[cur] && !guard[cur]) { guard[cur] = 1; chain.push(mapping[cur]); cur = mapping[cur].parent; }
+      chain.reverse();
+      chain.forEach(function (n) {
+        if (!n.message || !n.message.author || !n.message.content) return;
+        var role = n.message.author.role;
+        if (role === 'system' || role === 'tool') return;
+        var text = textOf(n.message.content);
+        if (text.trim() && !seen[n.id]) { seen[n.id] = 1; out.push({ role: role, text: text.trim() }); }
+      });
+      if (out.length) return { title: conv.title || '', messages: out };
+      out = []; seen = {};
+    }
+    // No usable current_node: fall back to create_time sort over all nodes.
     var nodes = Object.keys(mapping).map(function (k) { return mapping[k]; });
     var withMsg = nodes.filter(function (n) { return n && n.message && n.message.author && n.message.content; });
     withMsg.sort(function (a, b) { return (a.message.create_time || 0) - (b.message.create_time || 0); });
