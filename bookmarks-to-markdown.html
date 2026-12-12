@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bookmarks HTML to Markdown converter — free, local, folders kept</title>
+<meta name="description" content="Paste or open the bookmarks.html file Edge, Chrome or Firefox exports and get a Markdown link list with your folder structure kept as headings. Bookmarklets and internal pages are skipped and counted. Runs entirely in your browser — no account, no uploads.">
+<link rel="canonical" href="https://alapha888.github.io/muse-plugins/bookmarks-to-markdown.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bookmarks HTML to Markdown converter — free, local, folders kept">
+<meta property="og:description" content="Turn an exported bookmarks.html into a Markdown link list with folders as headings. Nothing is uploaded.">
+<meta property="og:url" content="https://alapha888.github.io/muse-plugins/bookmarks-to-markdown.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Bookmarks HTML to Markdown converter","url":"https://alapha888.github.io/muse-plugins/bookmarks-to-markdown.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"description":"Convert an exported bookmarks.html (Netscape format from Edge, Chrome or Firefox) to a Markdown link list locally, folder structure kept as headings, bookmarklets skipped and counted. No account, no uploads."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Where do I get the bookmarks HTML file?","acceptedAnswer":{"@type":"Answer","text":"In Edge: Settings, Profiles, Import browser data, or the favorites page menu, Export favorites. In Chrome: Bookmark Manager, three-dot menu, Export bookmarks. In Firefox: Bookmarks, Manage bookmarks, Import and Backup, Export Bookmarks to HTML. All three produce the same Netscape bookmark format this page reads."}},
+{"@type":"Question","name":"Is my bookmark file uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Parsing runs entirely in your browser with JavaScript. There is no account and no server round-trip; closing the tab discards the file. The page counts anonymous visits with GoatCounter, which never receives your bookmarks."}},
+{"@type":"Question","name":"What is skipped or changed?","acceptedAnswer":{"@type":"Answer","text":"Bookmarklets (javascript: URLs), browser-internal pages (edge://, chrome://, about:) and Firefox place: queries are skipped and counted, because they are not portable links. Folder names become Markdown headings, titles have brackets escaped so links do not break, and duplicate URLs can be removed with the checkbox. Add dates and icons from the export are not carried over."}}
+]}
+</script>
+<script data-goatcounter="https://alapha888.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; background: #f7f7f8; color: #1c1c1e; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 40px 20px 56px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .sub { color: #5f5f66; font-size: 17px; margin: 0 0 20px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 10px; background: #e3f5e9; color: #146c2e; margin-bottom: 14px; }
+  label { font-weight: 600; font-size: 14px; display: block; margin-bottom: 6px; }
+  textarea { width: 100%; min-height: 180px; padding: 12px; border: 1px solid #d9d9de; border-radius: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; background: #fff; color: #1c1c1e; resize: vertical; }
+  .row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin: 12px 0; }
+  .row label { font-weight: 400; margin: 0; }
+  button { font: inherit; font-size: 14px; padding: 8px 16px; border-radius: 8px; border: 1px solid #d9d9de; background: #fff; color: #1c1c1e; cursor: pointer; }
+  .stats { color: #5f5f66; font-size: 14px; margin: 8px 0 0; }
+  section { margin: 28px 0; }
+  h2 { font-size: 20px; margin: 0 0 8px; }
+  p, li { color: #3a3a3e; }
+  footer { margin-top: 36px; color: #5f5f66; font-size: 14px; }
+  footer a, p a, li a { color: #0b57d0; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #121214; color: #ececec; }
+    .sub, footer, .stats { color: #a9a9b0; }
+    p, li { color: #c9c9cf; }
+    textarea, button { background: #1b1b1e; color: #ececec; border-color: #3a3a40; }
+    footer a, p a, li a { color: #8ab4f8; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">Free · runs locally · no account</span>
+  <h1>Bookmarks HTML to Markdown</h1>
+  <p class="sub">Every browser can export bookmarks as one <code>bookmarks.html</code> file — and almost nothing else can read it. Paste or open that file here and get a Markdown link list instead, folder structure kept as headings, ready for Obsidian, a README or a notes repo. Everything happens in this tab — nothing is uploaded.</p>
+
+  <label for="input">Paste the exported bookmarks HTML, or open the file</label>
+  <textarea id="input" placeholder="&lt;!DOCTYPE NETSCAPE-Bookmark-file-1&gt; …"></textarea>
+  <div class="row">
+    <input type="file" id="file" accept=".html,.htm,text/html">
+    <label><input type="checkbox" id="dedupe" checked> Remove duplicate URLs</label>
+    <label><input type="checkbox" id="folders" checked> Keep folders as headings</label>
+  </div>
+
+  <label for="output">Markdown</label>
+  <textarea id="output" readonly placeholder="Your Markdown link list appears here."></textarea>
+  <div class="row">
+    <button id="copy" type="button">Copy Markdown</button>
+    <button id="download" type="button">Download .md</button>
+  </div>
+  <p class="stats" id="stats" aria-live="polite"></p>
+
+  <section>
+    <h2>How it works, and its limits</h2>
+    <ul>
+      <li><strong>Folders become headings</strong> (##, ###, … by nesting depth) and bookmarks become <code>- [title](url)</code> lines under them. Titles with <code>[ ]</code> are escaped so the links do not break.</li>
+      <li><strong>Skipped and counted:</strong> bookmarklets (<code>javascript:</code>), browser-internal pages (<code>edge://</code>, <code>chrome://</code>, <code>about:</code>) and Firefox <code>place:</code> queries — none of them are portable links, so they are reported instead of silently dropped.</li>
+      <li><strong>Not carried over:</strong> add dates and favicon data from the export. This page makes a readable list, not a re-importable backup — keep the original HTML if you might import it back into a browser.</li>
+      <li>For a one-off conversion, this free page is enough — you do not need to install anything.</li>
+    </ul>
+    <p>Bookmarks are the pages you meant to keep; open tabs are the ones you are still using. <a href="https://alapha888.github.io/muse-plugins/session-snap.html">SessionSnap for Microsoft Edge</a> snapshots your open windows and tabs automatically and restores them three ways, fully locally with no account and no uploads. Free with 14-day snapshot retention; Pro (365 days plus a daily backup file) is a one-time ¥19.9. Edge only.</p>
+  </section>
+
+  <footer>Part of <a href="https://alapha888.github.io/muse-plugins/">Muse Plugins</a> — small, local-first Microsoft Edge extensions, free with one-time Pro upgrades. More free pages: <a href="https://alapha888.github.io/muse-plugins/free-tools.html">free local converters</a>.</footer>
+</div>
+<script>
+"use strict";
+// Pure helper (also exercised by the build-time tests).
+function decodeEntities(s) {
+  return String(s)
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&#(\d+);/g, function (_, n) { return String.fromCodePoint(Number(n)); })
+    .replace(/&amp;/g, "&");
+}
+function cleanText(s) {
+  return decodeEntities(String(s).replace(/<[^>]*>/g, "")).replace(/\s+/g, " ").trim();
+}
+function convertBookmarks(html, opts) {
+  opts = opts || {};
+  var dedupe = opts.dedupe !== false, keepFolders = opts.folders !== false;
+  var tokenRe = /<h3\b[^>]*>([\s\S]*?)<\/h3>|<a\b[^>]*\bhref\s*=\s*(?:"([^"]*)"|'([^']*)')[^>]*>([\s\S]*?)<\/a>|<dl\b[^>]*>|<\/dl\s*>/gi;
+  var lines = [], stack = [], pendingFolder = null, seen = {};
+  var stats = { links: 0, folders: 0, skipped: 0, duplicates: 0 };
+  var m;
+  while ((m = tokenRe.exec(String(html || ""))) !== null) {
+    var tok = m[0].toLowerCase();
+    if (m[1] !== undefined) { pendingFolder = cleanText(m[1]); continue; }
+    if (tok.indexOf("<dl") === 0) {
+      stack.push(pendingFolder);
+      if (pendingFolder) {
+        stats.folders++;
+        if (keepFolders) {
+          var depth = stack.filter(Boolean).length;
+          lines.push("", "#".repeat(Math.min(6, depth + 1)) + " " + pendingFolder.replace(/([\\`*_[\]])/g, "\\$1"), "");
+        }
+      }
+      pendingFolder = null;
+      continue;
+    }
+    if (tok.indexOf("</dl") === 0) { stack.pop(); continue; }
+    var url = decodeEntities(m[2] !== undefined ? m[2] : (m[3] || "")).trim();
+    var title = cleanText(m[4]) || url;
+    if (!/^(https?|ftp):/i.test(url)) { stats.skipped++; continue; }
+    if (dedupe && seen[url]) { stats.duplicates++; continue; }
+    seen[url] = true;
+    stats.links++;
+    lines.push("- [" + title.replace(/([\\[\]])/g, "\\$1") + "](" + url.replace(/\(/g, "%28").replace(/\)/g, "%29").replace(/ /g, "%20") + ")");
+  }
+  var md = lines.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+  return { markdown: md ? md + "\n" : "", stats: stats };
+}
+var input = document.getElementById("input"), output = document.getElementById("output");
+var statsEl = document.getElementById("stats");
+function render() {
+  var r = convertBookmarks(input.value, {
+    dedupe: document.getElementById("dedupe").checked,
+    folders: document.getElementById("folders").checked
+  });
+  output.value = r.markdown;
+  statsEl.textContent = input.value.trim()
+    ? r.stats.links + " links · " + r.stats.folders + " folders · " + r.stats.skipped + " skipped (bookmarklets/internal) · " + r.stats.duplicates + " duplicates removed"
+    : "";
+}
+input.addEventListener("input", render);
+document.getElementById("dedupe").addEventListener("change", render);
+document.getElementById("folders").addEventListener("change", render);
+document.getElementById("file").addEventListener("change", function (e) {
+  var f = e.target.files[0];
+  if (!f) return;
+  f.text().then(function (t) { input.value = t; render(); });
+});
+document.getElementById("copy").addEventListener("click", function () {
+  if (output.value) navigator.clipboard.writeText(output.value);
+});
+document.getElementById("download").addEventListener("click", function () {
+  if (!output.value) return;
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([output.value], { type: "text/markdown" }));
+  a.download = "bookmarks.md";
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+render();
+</script>
+</body>
+</html>

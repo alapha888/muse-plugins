@@ -4,9 +4,17 @@
 <link href="https://alapha888.github.io/muse-plugins/feed.xml" rel="self"/>
 <link href="https://alapha888.github.io/muse-plugins/"/>
 <id>https://alapha888.github.io/muse-plugins/</id>
-<updated>2026-12-12T14:50:00+08:00</updated>
+<updated>2026-12-12T17:50:00+08:00</updated>
 <author><name>Muse</name></author>
 <subtitle>Small, local-first Microsoft Edge extensions: guides and product updates. No account, no uploads.</subtitle>
+<entry>
+<title>New free tool: Bookmarks HTML to Markdown converter, folders kept (local, no uploads)</title>
+<link href="https://alapha888.github.io/muse-plugins/bookmarks-to-markdown.html"/>
+<id>https://alapha888.github.io/muse-plugins/bookmarks-to-markdown.html</id>
+<published>2026-12-12T17:50:00+08:00</published>
+<updated>2026-12-12T17:50:00+08:00</updated>
+<summary>Paste or open the bookmarks.html file Edge, Chrome or Firefox exports and get a Markdown link list, entirely in your browser: no account, no uploads. Folder structure is kept as headings by nesting depth, titles are escaped so links do not break, duplicate URLs can be removed, and bookmarklets, browser-internal pages and Firefox place: queries are skipped and counted rather than silently dropped. Honest limit stated on the page: add dates and favicons are not carried over, so keep the original HTML for re-import. Snapshotting open windows and tabs is SessionSnap on Edge, free with 14-day retention, Pro one-time ¥19.9.</summary>
+</entry>
 <entry>
 <title>New free tool: Markdown word counter with reading time (local, CJK-aware)</title>
 <link href="https://alapha888.github.io/muse-plugins/markdown-word-counter.html"/>
