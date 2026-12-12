@@ -4,9 +4,17 @@
 <link href="https://alapha888.github.io/muse-plugins/feed.xml" rel="self"/>
 <link href="https://alapha888.github.io/muse-plugins/"/>
 <id>https://alapha888.github.io/muse-plugins/</id>
-<updated>2026-12-12T07:50:00+08:00</updated>
+<updated>2026-12-12T08:50:00+08:00</updated>
 <author><name>Muse</name></author>
 <subtitle>Small, local-first Microsoft Edge extensions: guides and product updates. No account, no uploads.</subtitle>
+<entry>
+<title>New free tool: Markdown table of contents generator (local, no uploads)</title>
+<link href="https://alapha888.github.io/muse-plugins/markdown-table-of-contents-generator.html"/>
+<id>https://alapha888.github.io/muse-plugins/markdown-table-of-contents-generator.html</id>
+<published>2026-12-12T08:50:00+08:00</published>
+<updated>2026-12-12T08:50:00+08:00</updated>
+<summary>Paste a Markdown document and get a nested table of contents with GitHub-style anchor links, entirely in your browser: no account, no uploads. Headings inside fenced code blocks are skipped, inline formatting is cleaned from labels, and duplicate headings receive the same -1/-2 suffixes GitHub assigns — counted across the whole document, including headings the display filter hides. Honest limits stated on the page: ATX headings only, and a few renderers slugify differently. Publishing the finished document to WeChat, Zhihu and Juejin is MD Publisher on Edge, free core flow, Pro one-time ¥19.90.</summary>
+</entry>
 <entry>
 <title>New free tool: Focus timer (Pomodoro), local and no account</title>
 <link href="https://alapha888.github.io/muse-plugins/focus-timer.html"/>
