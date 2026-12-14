@@ -20,7 +20,7 @@ Root site: https://alapha888.github.io/
 | [SessionSnap](https://alapha888.github.io/muse-plugins/session-snap.html) | Automatic tab-session snapshots with search, closed-tab log and restore, locally | v0.1.7 | 14 days of sessions |
 | [FocusBlock](https://alapha888.github.io/muse-plugins/focus-block.html) | Block distracting websites by domain or keyword, with schedules (including overnight) and a password lock, in this Edge only | v0.1.6 | 20 rules |
 | [Highlighter](https://alapha888.github.io/muse-plugins/highlighter.html) | Highlight web pages, restore highlights after refresh, and export them as Markdown notes, locally | v0.4.6 | — |
-| [MD Publisher](https://alapha888.github.io/muse-plugins/md-publisher.html) | Format one Markdown article and paste it, formatted, into WeChat Official Accounts, Zhihu and Juejin, locally | v2.1.6 | — |
+| [MD Publisher](https://alapha888.github.io/muse-plugins/md-publisher.html) | Format one Markdown article and paste it, formatted, into WeChat Official Accounts, Zhihu and Juejin, locally | v2.1.7 | — |
 
 Store links, Pro purchase links (Afdian), and privacy-policy links are on each
 product page. Each extension's source lives in its own private repository;
