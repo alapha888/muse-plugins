@@ -56,7 +56,7 @@
 </head>
 <body>
 <div class="wrap">
-  <span class="badge">Live on Edge · v0.4.8</span>
+  <span class="badge">Live on Edge · v0.4.9</span>
   <h1>Highlighter: highlight text on web pages and keep it</h1>
   <p class="sub">Mark the passages that matter while you read, add a note, and find them again later in the side panel. Highlights live only in your browser — no account, no uploads, no analytics in the extension.</p>
   <div class="links">
@@ -72,7 +72,7 @@
       <li>Select text on any page in Edge and highlight it, including from the right-click &ldquo;Highlight selection&rdquo; menu.</li>
       <li>Add a note if you want one. The highlight, its color, the page URL and title, and a short snippet of surrounding context are saved in your browser&rsquo;s local storage.</li>
       <li>Revisit the page and the highlight is restored in place; the context snippet is what lets it find the same spot again after a refresh.</li>
-      <li>Browse everything in the side panel, jump back to a highlight, or export your highlights as JSON, CSV or Markdown. Import reads a CSV file you choose; v0.4.9, now in Edge review, also imports the JSON backup export, so a full backup can actually be restored.</li>
+      <li>Browse everything in the side panel, jump back to a highlight, or export your highlights as JSON, CSV or Markdown. Import reads a CSV file or the JSON backup export you choose, so a full backup can actually be restored; deduplication includes anchor context, so two highlights of the same sentence at different places on a page both survive a restore (v0.4.10, in Edge review).</li>
     </ol>
     <p>Nothing is sent to a server at any step. If you never activate Pro, the extension makes no network requests at all.</p>
   </section>
