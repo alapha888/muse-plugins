@@ -15,10 +15,10 @@ Root site: https://alapha888.github.io/
 | Extension | What it does | Edge Live version | Free tier |
 |---|---|---|---|
 | [ConvoExport](https://alapha888.github.io/muse-plugins/convo-export.html) | Export one ChatGPT, Claude or Gemini conversation as Markdown, Word or PDF, locally | v1.0.7 | 3 exports/day |
-| [PageToMD](https://alapha888.github.io/muse-plugins/page-to-md.html) | Save a web page, including WeChat articles, as a clean Markdown file for Obsidian/Logseq, locally | v0.1.2 | 3 conversions/day |
+| [PageToMD](https://alapha888.github.io/muse-plugins/page-to-md.html) | Save a web page, including WeChat articles, as a clean Markdown file for Obsidian/Logseq, locally | v0.1.5 | 3 conversions/day |
 | [YT Transcript Export](https://alapha888.github.io/muse-plugins/yt-transcript-export.html) | Download a YouTube video's own subtitle track as TXT, Markdown, SRT or VTT, locally | v0.1.9 | — |
 | [SessionSnap](https://alapha888.github.io/muse-plugins/session-snap.html) | Automatic tab-session snapshots with search, closed-tab log and restore, locally | v0.1.8 | 14 days of sessions |
-| [FocusBlock](https://alapha888.github.io/muse-plugins/focus-block.html) | Block distracting websites by domain or keyword, with schedules (including overnight) and a password lock, in this Edge only | v0.1.6 | 20 rules |
+| [FocusBlock](https://alapha888.github.io/muse-plugins/focus-block.html) | Block distracting websites by domain or keyword, with schedules (including overnight) and a password lock, in this Edge only | v0.1.8 | 20 rules |
 | [Highlighter](https://alapha888.github.io/muse-plugins/highlighter.html) | Highlight web pages, restore highlights after refresh, and export them as Markdown notes, locally | v0.4.9 | — |
 | [MD Publisher](https://alapha888.github.io/muse-plugins/md-publisher.html) | Format one Markdown article and paste it, formatted, into WeChat Official Accounts, Zhihu and Juejin, locally | v2.1.7 | — |
 
