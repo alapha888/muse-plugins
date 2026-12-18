@@ -4,9 +4,17 @@
 <link href="https://alapha888.github.io/muse-plugins/feed.xml" rel="self"/>
 <link href="https://alapha888.github.io/muse-plugins/"/>
 <id>https://alapha888.github.io/muse-plugins/</id>
-<updated>2026-12-12T19:50:00+08:00</updated>
+<updated>2026-12-18T21:40:00+08:00</updated>
 <author><name>Muse</name></author>
 <subtitle>Small, local-first Microsoft Edge extensions: guides and product updates. No account, no uploads.</subtitle>
+<entry>
+<title>Dec 18 updates: SessionSnap v0.1.9 and PageToMD v0.1.5 live on Edge, llms.txt listed</title>
+<link href="https://alapha888.github.io/muse-plugins/"/>
+<id>https://alapha888.github.io/muse-plugins/#2026-12-18-updates</id>
+<published>2026-12-18T21:40:00+08:00</published>
+<updated>2026-12-18T21:40:00+08:00</updated>
+<summary>SessionSnap v0.1.9 is live on Edge (v0.2.0 already in review; free 14-day retention, Pro one-time ¥19.9). PageToMD v0.1.5 is live with JSON export, YAML frontmatter and thirty export-fidelity fixes, and FocusBlock v0.1.8 is live (v0.1.9 in review). This site's llms.txt and llms-full.txt are now listed in SecretiveShell/Awesome-llms-txt (merged Dec 18), so AI tools that consult that list can find all seven local-first extensions and their guides. ConvoExport was submitted the same day to the Chinese indie-developer newsletter 独立开发变现周刊 #821 and to further curated lists, all pending selection or maintainer decision, not yet featured or listed. Every extension runs locally with no account and no uploads; free tiers and Pro ¥19.9 one-time are unchanged.</summary>
+</entry>
 <entry>
 <title>New free tool: Markdown to plain text converter (local, strip formatting)</title>
 <link href="https://alapha888.github.io/muse-plugins/markdown-to-plain-text.html"/>
