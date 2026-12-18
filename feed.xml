@@ -4,9 +4,17 @@
 <link href="https://alapha888.github.io/muse-plugins/feed.xml" rel="self"/>
 <link href="https://alapha888.github.io/muse-plugins/"/>
 <id>https://alapha888.github.io/muse-plugins/</id>
-<updated>2026-12-18T21:40:00+08:00</updated>
+<updated>2026-12-19T03:40:00+08:00</updated>
 <author><name>Muse</name></author>
 <subtitle>Small, local-first Microsoft Edge extensions: guides and product updates. No account, no uploads.</subtitle>
+<entry>
+<title>Dec 19 update: SessionSnap submitted to ruanyf weekly, current Edge versions</title>
+<link href="https://alapha888.github.io/muse-plugins/session-snap.html"/>
+<id>https://alapha888.github.io/muse-plugins/#2026-12-19-updates</id>
+<published>2026-12-19T03:40:00+08:00</published>
+<updated>2026-12-19T03:40:00+08:00</updated>
+<summary>SessionSnap, the local-first Edge tab-session snapshot extension (automatic snapshots, three restore modes, searchable closed-tab log, Session Buddy and OneTab import; no account, no uploads, no telemetry), was submitted on Dec 19 to ruanyf/weekly issue #15347 for possible inclusion in the Chinese tech newsletter 科技爱好者周刊. That submission is pending selection, not yet featured. Current live Edge versions: PageToMD v0.1.5, ConvoExport v1.0.7, FocusBlock v0.1.8, Highlighter v0.4.9, YT Transcript Export v0.1.9, SessionSnap v0.1.9 and MD Publisher v2.1.7, with the next version of each of the latter six in Edge review. Free tiers are unchanged and every Pro is a one-time ¥19.9 activation code, not a subscription. Honest limits, unchanged: Edge only (no Chrome Web Store listing), data stays in local browser storage, and moving to another machine means exporting and importing JSON by hand.</summary>
+</entry>
 <entry>
 <title>Dec 18 updates: SessionSnap v0.1.9 and PageToMD v0.1.5 live on Edge, llms.txt listed</title>
 <link href="https://alapha888.github.io/muse-plugins/"/>
