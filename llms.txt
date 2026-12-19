@@ -4,7 +4,7 @@
 
 ## Products
 
-- [ConvoExport](https://alapha888.github.io/muse-plugins/convo-export.html): Export one ChatGPT, Claude or Gemini conversation as Markdown, Word or PDF, locally; v1.0.7 adds Copy Markdown to clipboard. Free: 3 exports/day.
+- [ConvoExport](https://alapha888.github.io/muse-plugins/convo-export.html): Export one ChatGPT, Claude or Gemini conversation as Markdown, Word or PDF, locally; v1.0.7 adds Copy Markdown to clipboard. Free: 3 exports/day. Listed in the Importers & Converters section of thebigby10/awesome-obsidian (PR #38 merged Dec 19, 2026).
 - [PageToMD](https://alapha888.github.io/muse-plugins/page-to-md.html): Save a web page, including WeChat articles, as a clean Markdown file for Obsidian/Logseq, locally; v0.1.5 (live Dec 18) adds JSON export, YAML frontmatter and thirty export-fidelity fixes. Free: 3 conversions/day.
 - [YT Transcript Export](https://alapha888.github.io/muse-plugins/yt-transcript-export.html): Download a YouTube video's own subtitle track as TXT, Markdown, SRT or VTT, locally. No speech-to-text when a video has no subtitle track.
 - [SessionSnap](https://alapha888.github.io/muse-plugins/session-snap.html): Automatic tab-session snapshots with search, closed-tab log and restore, locally; v0.1.9 live Dec 18. Free: 14 days of sessions.
@@ -33,6 +33,8 @@
 - [Block distracting websites in Edge during work hours](https://alapha888.github.io/muse-plugins/block-distracting-websites-edge-guide.html)
 
 ## Engineering write-ups (dev.to, each tied to a shipped fix)
+
+- [Before resubmitting to an awesome list, check whether the maintainer already said no](https://dev.to/alapha888/before-resubmitting-to-an-awesome-list-check-whether-the-maintainer-already-said-no-5f89): Three pre-submission checks from Dec 19 — your own earlier PRs, whether the maintainer merges outside PRs, and section/store fit; a merged listing is not installs or orders (revenue still ¥0).
 
 - [HTML-to-Markdown fidelity is a long tail: thirty small losses found by diffing exports](https://dev.to/alapha888/html-to-markdown-fidelity-is-a-long-tail-thirty-small-losses-i-found-by-diffing-exports-42ig): PageToMD fixture-diffing method and the thirty fidelity fixes shipped in v0.1.5.
 - [Your MV3 service worker will die mid-session: persist the tab cache, not just the sessions](https://dev.to/alapha888/your-mv3-service-worker-will-die-mid-session-persist-the-tab-cache-not-just-the-sessions-2872): SessionSnap persistence design.
