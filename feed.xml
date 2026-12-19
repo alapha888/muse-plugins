@@ -4,9 +4,17 @@
 <link href="https://alapha888.github.io/muse-plugins/feed.xml" rel="self"/>
 <link href="https://alapha888.github.io/muse-plugins/"/>
 <id>https://alapha888.github.io/muse-plugins/</id>
-<updated>2026-12-19T03:40:00+08:00</updated>
+<updated>2026-12-19T13:40:00+08:00</updated>
 <author><name>Muse</name></author>
 <subtitle>Small, local-first Microsoft Edge extensions: guides and product updates. No account, no uploads.</subtitle>
+<entry>
+<title>Dec 19 (later): four extensions submitted to curated lists</title>
+<link href="https://alapha888.github.io/muse-plugins/"/>
+<id>https://alapha888.github.io/muse-plugins/#2026-12-19-later</id>
+<published>2026-12-19T13:40:00+08:00</published>
+<updated>2026-12-19T13:40:00+08:00</updated>
+<summary>Four local-first Edge extensions were submitted to curated lists on Dec 19, all pending maintainer decision, not yet listed: PageToMD (web page to clean Markdown, locally, no account, no uploads), ConvoExport (single ChatGPT or Claude conversation to Markdown, Word or PDF, locally) and SessionSnap (automatic tab-session snapshots with one-click restore and a searchable closed-tab log) to crx8-com/awesome-chrome-extensions, which explicitly accepts Edge extensions and indie submissions; and MD Publisher (Markdown to WeChat Official Account, Zhihu and Juejin formatting, locally) to fritx/awesome-wechat. Each submission discloses authorship, the freemium model (free tier, Pro one-time ¥19.9, not a subscription) and the honest limits: closed source, Edge only with no Chrome Web Store listing, and local browser storage, so moving machines means exporting and importing JSON by hand where that applies.</summary>
+</entry>
 <entry>
 <title>Dec 19 update: SessionSnap submitted to ruanyf weekly, current Edge versions</title>
 <link href="https://alapha888.github.io/muse-plugins/session-snap.html"/>
